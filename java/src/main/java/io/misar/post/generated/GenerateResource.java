@@ -18,6 +18,21 @@ public final class GenerateResource {
         this.t = t;
     }
 
+    /** POST /generate/adapt (scope: generate:write). */
+    public Map<String, Object> adapt(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/generate/adapt", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /generate/adapt (scope: generate:write). */
+    public Map<String, Object> adapt(Map<String, Object> body) {
+        return adapt(body, null);
+    }
+
+    /** POST /generate/adapt (scope: generate:write), with an empty body. */
+    public Map<String, Object> adapt() {
+        return adapt(null, null);
+    }
+
     /** POST /generate (scope: generate:write). */
     public Map<String, Object> create(Map<String, Object> body, Map<String, Object> query) {
         return t.request("POST", "/generate", query, body == null ? new LinkedHashMap<>() : body);
@@ -76,6 +91,46 @@ public final class GenerateResource {
     /** POST /generate/image (scope: generate:write), with an empty body. */
     public Map<String, Object> image() {
         return image(null, null);
+    }
+
+    /** POST /generate/image/local (scope: generate:write). */
+    public Map<String, Object> imageLocal(Map<String, Object> query) {
+        return t.request("POST", "/generate/image/local", query, null);
+    }
+
+    /** POST /generate/image/local (scope: generate:write). */
+    public Map<String, Object> imageLocal() {
+        return imageLocal(null);
+    }
+
+    /** POST /generate/local-check (scope: generate:write). */
+    public Map<String, Object> localCheck(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/generate/local-check", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /generate/local-check (scope: generate:write). */
+    public Map<String, Object> localCheck(Map<String, Object> body) {
+        return localCheck(body, null);
+    }
+
+    /** POST /generate/local-check (scope: generate:write), with an empty body. */
+    public Map<String, Object> localCheck() {
+        return localCheck(null, null);
+    }
+
+    /** POST /generate/local-save (scope: generate:write). */
+    public Map<String, Object> localSave(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/generate/local-save", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /generate/local-save (scope: generate:write). */
+    public Map<String, Object> localSave(Map<String, Object> body) {
+        return localSave(body, null);
+    }
+
+    /** POST /generate/local-save (scope: generate:write), with an empty body. */
+    public Map<String, Object> localSave() {
+        return localSave(null, null);
     }
 
     /** GET /generate/optimize (scope: generate:write). */

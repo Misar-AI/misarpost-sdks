@@ -16,6 +16,7 @@ public class Resources {
     public final DraftsResource drafts;
     public final GenerateResource generate;
     public final GrowthResource growth;
+    public final ListingsResource listings;
     public final MediaResource media;
     public final NotificationsResource notifications;
     public final PersonaforgeResource personaforge;
@@ -35,6 +36,7 @@ public class Resources {
         this.drafts = new DraftsResource(t);
         this.generate = new GenerateResource(t);
         this.growth = new GrowthResource(t);
+        this.listings = new ListingsResource(t);
         this.media = new MediaResource(t);
         this.notifications = new NotificationsResource(t);
         this.personaforge = new PersonaforgeResource(t);

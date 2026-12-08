@@ -46,6 +46,11 @@ impl Client {
         Growth { c: self }
     }
 
+    /// The `listings` resource group.
+    pub fn listings(&self) -> Listings<'_> {
+        Listings { c: self }
+    }
+
     /// The `media` resource group.
     pub fn media(&self) -> Media<'_> {
         Media { c: self }
@@ -284,6 +289,11 @@ pub struct Generate<'a> {
 }
 
 impl<'a> Generate<'a> {
+    /// POST /generate/adapt — requires API-key scope `generate:write`.
+    pub async fn adapt(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/generate/adapt", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
     /// POST /generate — requires API-key scope `generate:write`.
     pub async fn create(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, "/generate", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
@@ -302,6 +312,21 @@ impl<'a> Generate<'a> {
     /// POST /generate/image — requires API-key scope `generate:write`.
     pub async fn image(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, "/generate/image", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
+    /// POST /generate/image/local — requires API-key scope `generate:write`.
+    pub async fn image_local(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/generate/image/local", query, None).await
+    }
+
+    /// POST /generate/local-check — requires API-key scope `generate:write`.
+    pub async fn local_check(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/generate/local-check", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
+    /// POST /generate/local-save — requires API-key scope `generate:write`.
+    pub async fn local_save(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/generate/local-save", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 
     /// GET /generate/optimize — requires API-key scope `generate:write`.
@@ -340,6 +365,39 @@ impl<'a> Growth<'a> {
     /// GET /growth/playbooks — requires API-key scope `analytics:read`.
     pub async fn playbooks(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/growth/playbooks", query, None).await
+    }
+}
+
+/// The `listings` resource group.
+#[derive(Debug, Clone, Copy)]
+pub struct Listings<'a> {
+    c: &'a Client,
+}
+
+impl<'a> Listings<'a> {
+    /// POST /listings/:slug/kit — requires API-key scope `listings:write`.
+    pub async fn kit(&self, slug: &str, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, &format!("/listings/{}/kit", enc(slug)), query, None).await
+    }
+
+    /// GET /listings — requires API-key scope `listings:read`.
+    pub async fn list(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, "/listings", query, None).await
+    }
+
+    /// GET /listings/profile — requires API-key scope `listings:read`.
+    pub async fn list_profile(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, "/listings/profile", query, None).await
+    }
+
+    /// PATCH /listings/:slug — requires API-key scope `listings:write`.
+    pub async fn update(&self, slug: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::PATCH, &format!("/listings/{}", enc(slug)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
+    /// PUT /listings/profile — requires API-key scope `listings:write`.
+    pub async fn update_profile(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::PUT, "/listings/profile", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 }
 

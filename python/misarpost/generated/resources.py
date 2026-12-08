@@ -275,6 +275,14 @@ class GenerateResource:
     def __init__(self, transport: Transport) -> None:
         self._t = transport
 
+    def adapt(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/adapt (scope: generate:write)."""
+        return self._t.request("POST", f"/generate/adapt", params=query, json=body if body is not None else {})
+
+    async def aadapt(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/adapt (scope: generate:write) — async."""
+        return await self._t.arequest("POST", f"/generate/adapt", params=query, json=body if body is not None else {})
+
     def create(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /generate (scope: generate:write)."""
         return self._t.request("POST", f"/generate", params=query, json=body if body is not None else {})
@@ -306,6 +314,30 @@ class GenerateResource:
     async def aimage(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /generate/image (scope: generate:write) — async."""
         return await self._t.arequest("POST", f"/generate/image", params=query, json=body if body is not None else {})
+
+    def image_local(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/image/local (scope: generate:write)."""
+        return self._t.request("POST", f"/generate/image/local", params=query)
+
+    async def aimage_local(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/image/local (scope: generate:write) — async."""
+        return await self._t.arequest("POST", f"/generate/image/local", params=query)
+
+    def local_check(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/local-check (scope: generate:write)."""
+        return self._t.request("POST", f"/generate/local-check", params=query, json=body if body is not None else {})
+
+    async def alocal_check(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/local-check (scope: generate:write) — async."""
+        return await self._t.arequest("POST", f"/generate/local-check", params=query, json=body if body is not None else {})
+
+    def local_save(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/local-save (scope: generate:write)."""
+        return self._t.request("POST", f"/generate/local-save", params=query, json=body if body is not None else {})
+
+    async def alocal_save(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/local-save (scope: generate:write) — async."""
+        return await self._t.arequest("POST", f"/generate/local-save", params=query, json=body if body is not None else {})
 
     def optimize(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /generate/optimize (scope: generate:write)."""
@@ -361,6 +393,53 @@ class GrowthResource:
     async def aplaybooks(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /growth/playbooks (scope: analytics:read) — async."""
         return await self._t.arequest("GET", f"/growth/playbooks", params=query)
+
+
+class ListingsResource:
+    """The `listings` resource group."""
+
+    def __init__(self, transport: Transport) -> None:
+        self._t = transport
+
+    def kit(self, slug: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /listings/:slug/kit (scope: listings:write)."""
+        return self._t.request("POST", f"/listings/{enc(slug)}/kit", params=query)
+
+    async def akit(self, slug: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /listings/:slug/kit (scope: listings:write) — async."""
+        return await self._t.arequest("POST", f"/listings/{enc(slug)}/kit", params=query)
+
+    def list(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /listings (scope: listings:read)."""
+        return self._t.request("GET", f"/listings", params=query)
+
+    async def alist(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /listings (scope: listings:read) — async."""
+        return await self._t.arequest("GET", f"/listings", params=query)
+
+    def list_profile(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /listings/profile (scope: listings:read)."""
+        return self._t.request("GET", f"/listings/profile", params=query)
+
+    async def alist_profile(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /listings/profile (scope: listings:read) — async."""
+        return await self._t.arequest("GET", f"/listings/profile", params=query)
+
+    def update(self, slug: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /listings/:slug (scope: listings:write)."""
+        return self._t.request("PATCH", f"/listings/{enc(slug)}", params=query, json=body if body is not None else {})
+
+    async def aupdate(self, slug: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /listings/:slug (scope: listings:write) — async."""
+        return await self._t.arequest("PATCH", f"/listings/{enc(slug)}", params=query, json=body if body is not None else {})
+
+    def update_profile(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PUT /listings/profile (scope: listings:write)."""
+        return self._t.request("PUT", f"/listings/profile", params=query, json=body if body is not None else {})
+
+    async def aupdate_profile(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PUT /listings/profile (scope: listings:write) — async."""
+        return await self._t.arequest("PUT", f"/listings/profile", params=query, json=body if body is not None else {})
 
 
 class MediaResource:
@@ -956,6 +1035,7 @@ class GeneratedResources:
         self.drafts = DraftsResource(transport)
         self.generate = GenerateResource(transport)
         self.growth = GrowthResource(transport)
+        self.listings = ListingsResource(transport)
         self.media = MediaResource(transport)
         self.notifications = NotificationsResource(transport)
         self.personaforge = PersonaforgeResource(transport)

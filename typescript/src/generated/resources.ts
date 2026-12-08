@@ -168,6 +168,11 @@ export class DraftsResource {
 export class GenerateResource {
   constructor(private readonly t: Transport) {}
 
+  /** POST /generate/adapt — requires API-key scope `generate:write`. */
+  adapt<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/generate/adapt`, { query: query, body, options });
+  }
+
   /** POST /generate — requires API-key scope `generate:write`. */
   create<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("POST", `/generate`, { query: query, body, options });
@@ -186,6 +191,21 @@ export class GenerateResource {
   /** POST /generate/image — requires API-key scope `generate:write`. */
   image<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("POST", `/generate/image`, { query: query, body, options });
+  }
+
+  /** POST /generate/image/local — requires API-key scope `generate:write`. */
+  imageLocal<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/generate/image/local`, { query: query, options });
+  }
+
+  /** POST /generate/local-check — requires API-key scope `generate:write`. */
+  localCheck<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/generate/local-check`, { query: query, body, options });
+  }
+
+  /** POST /generate/local-save — requires API-key scope `generate:write`. */
+  localSave<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/generate/local-save`, { query: query, body, options });
   }
 
   /** GET /generate/optimize — requires API-key scope `generate:write`. */
@@ -220,6 +240,35 @@ export class GrowthResource {
   /** GET /growth/playbooks — requires API-key scope `analytics:read`. */
   playbooks<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/growth/playbooks`, { query: query, options });
+  }
+}
+
+export class ListingsResource {
+  constructor(private readonly t: Transport) {}
+
+  /** POST /listings/:slug/kit — requires API-key scope `listings:write`. */
+  kit<T = unknown>(slug: string, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/listings/${enc(slug)}/kit`, { query: query, options });
+  }
+
+  /** GET /listings — requires API-key scope `listings:read`. */
+  list<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/listings`, { query: query, options });
+  }
+
+  /** GET /listings/profile — requires API-key scope `listings:read`. */
+  listProfile<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/listings/profile`, { query: query, options });
+  }
+
+  /** PATCH /listings/:slug — requires API-key scope `listings:write`. */
+  update<T = unknown>(slug: string, body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("PATCH", `/listings/${enc(slug)}`, { query: query, body, options });
+  }
+
+  /** PUT /listings/profile — requires API-key scope `listings:write`. */
+  updateProfile<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("PUT", `/listings/profile`, { query: query, body, options });
   }
 }
 
@@ -592,6 +641,7 @@ export class GeneratedResources {
   readonly drafts: DraftsResource;
   readonly generate: GenerateResource;
   readonly growth: GrowthResource;
+  readonly listings: ListingsResource;
   readonly media: MediaResource;
   readonly notifications: NotificationsResource;
   readonly personaforge: PersonaforgeResource;
@@ -611,6 +661,7 @@ export class GeneratedResources {
     this.drafts = new DraftsResource(t);
     this.generate = new GenerateResource(t);
     this.growth = new GrowthResource(t);
+    this.listings = new ListingsResource(t);
     this.media = new MediaResource(t);
     this.notifications = new NotificationsResource(t);
     this.personaforge = new PersonaforgeResource(t);

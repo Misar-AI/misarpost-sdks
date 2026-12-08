@@ -6,7 +6,7 @@
 [![docs.rs](https://img.shields.io/docsrs/misarpost)](https://docs.rs/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**17 resource groups · 102 methods · rustls, no OpenSSL**
+**18 resource groups · 111 methods · rustls, no OpenSSL**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -50,8 +50,9 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 | `client.connections()` | `list`, `plugs`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `client.contentripple()` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.drafts()` | `create`, `list` | `posts:write`, `posts:read` |
-| `client.generate()` | `create`, `enhance`, `hashtags`, `image`, `optimize`, `plan` | `generate:write` |
+| `client.generate()` | `adapt`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `local_check`, `local_save`, `optimize`, `plan` | `generate:write` |
 | `client.growth()` | `next_opportunity`, `opportunities`, `overview`, `playbooks` | `analytics:read` |
+| `client.listings()` | `kit`, `list`, `list_profile`, `update`, `update_profile` | `listings:write`, `listings:read` |
 | `client.media()` | `delete`, `list` | `media:write`, `media:read` |
 | `client.notifications()` | `list`, `read_all`, `update` | `notifications:read`, `notifications:write` |
 | `client.personaforge()` | `approve_replies`, `bio`, `create_competitors`, `create_persona`, `create_replies`, `create_voice`, `delete_persona`, `generate`, `get_persona`, `get_voice`, `list_competitors`, `list_personas`, `list_replies`, `persona_status`, `update_persona` | `personas:write`, `generate:write`, `personas:read` |
@@ -170,16 +171,25 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 | `client.contentripple().usage(…)` | `GET /contentripple` | `posts:read` |
 | `client.drafts().create(…)` | `POST /drafts` | `posts:write` |
 | `client.drafts().list(…)` | `GET /drafts` | `posts:read` |
+| `client.generate().adapt(…)` | `POST /generate/adapt` | `generate:write` |
 | `client.generate().create(…)` | `POST /generate` | `generate:write` |
 | `client.generate().enhance(…)` | `POST /generate/enhance` | `generate:write` |
 | `client.generate().hashtags(…)` | `POST /generate/hashtags` | `generate:write` |
 | `client.generate().image(…)` | `POST /generate/image` | `generate:write` |
+| `client.generate().image_local(…)` | `POST /generate/image/local` | `generate:write` |
+| `client.generate().local_check(…)` | `POST /generate/local-check` | `generate:write` |
+| `client.generate().local_save(…)` | `POST /generate/local-save` | `generate:write` |
 | `client.generate().optimize(…)` | `GET /generate/optimize` | `generate:write` |
 | `client.generate().plan(…)` | `POST /generate/plan` | `generate:write` |
 | `client.growth().next_opportunity(…)` | `GET /growth/next-opportunity` | `analytics:read` |
 | `client.growth().opportunities(…)` | `GET /growth/opportunities` | `analytics:read` |
 | `client.growth().overview(…)` | `GET /growth/overview` | `analytics:read` |
 | `client.growth().playbooks(…)` | `GET /growth/playbooks` | `analytics:read` |
+| `client.listings().kit(…)` | `POST /listings/:slug/kit` | `listings:write` |
+| `client.listings().list(…)` | `GET /listings` | `listings:read` |
+| `client.listings().list_profile(…)` | `GET /listings/profile` | `listings:read` |
+| `client.listings().update(…)` | `PATCH /listings/:slug` | `listings:write` |
+| `client.listings().update_profile(…)` | `PUT /listings/profile` | `listings:write` |
 | `client.media().delete(…)` | `DELETE /media/:id` | `media:write` |
 | `client.media().list(…)` | `GET /media` | `media:read` |
 | `client.notifications().list(…)` | `GET /notifications` | `notifications:read` |

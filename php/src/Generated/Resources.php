@@ -21,6 +21,7 @@ abstract class Resources
     public readonly DraftsResource $drafts;
     public readonly GenerateResource $generate;
     public readonly GrowthResource $growth;
+    public readonly ListingsResource $listings;
     public readonly MediaResource $media;
     public readonly NotificationsResource $notifications;
     public readonly PersonaforgeResource $personaforge;
@@ -41,6 +42,7 @@ abstract class Resources
         $this->drafts = new DraftsResource($t);
         $this->generate = new GenerateResource($t);
         $this->growth = new GrowthResource($t);
+        $this->listings = new ListingsResource($t);
         $this->media = new MediaResource($t);
         $this->notifications = new NotificationsResource($t);
         $this->personaforge = new PersonaforgeResource($t);

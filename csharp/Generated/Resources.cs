@@ -222,6 +222,12 @@ public sealed class GenerateResource
 
     public GenerateResource(Transport t) => _t = t;
 
+    /// <summary>POST /generate/adapt (scope: generate:write).</summary>
+    public Task<JsonElement> Adapt(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/generate/adapt", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
     /// <summary>POST /generate (scope: generate:write).</summary>
     public Task<JsonElement> Create(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
@@ -244,6 +250,24 @@ public sealed class GenerateResource
     public Task<JsonElement> Image(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("POST", $"/generate/image", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
+    /// <summary>POST /generate/image/local (scope: generate:write).</summary>
+    public Task<JsonElement> ImageLocal(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/generate/image/local", query, null, ct);
+    }
+
+    /// <summary>POST /generate/local-check (scope: generate:write).</summary>
+    public Task<JsonElement> LocalCheck(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/generate/local-check", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
+    /// <summary>POST /generate/local-save (scope: generate:write).</summary>
+    public Task<JsonElement> LocalSave(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/generate/local-save", query, body ?? new Dictionary<string, object>(), ct);
     }
 
     /// <summary>GET /generate/optimize (scope: generate:write).</summary>
@@ -288,6 +312,44 @@ public sealed class GrowthResource
     public Task<JsonElement> Playbooks(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("GET", $"/growth/playbooks", query, null, ct);
+    }
+}
+
+/// <summary>The <c>listings</c> resource group.</summary>
+public sealed class ListingsResource
+{
+    private readonly Transport _t;
+
+    public ListingsResource(Transport t) => _t = t;
+
+    /// <summary>POST /listings/:slug/kit (scope: listings:write).</summary>
+    public Task<JsonElement> Kit(string slug, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/listings/{Transport.Enc(slug)}/kit", query, null, ct);
+    }
+
+    /// <summary>GET /listings (scope: listings:read).</summary>
+    public Task<JsonElement> List(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/listings", query, null, ct);
+    }
+
+    /// <summary>GET /listings/profile (scope: listings:read).</summary>
+    public Task<JsonElement> ListProfile(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/listings/profile", query, null, ct);
+    }
+
+    /// <summary>PATCH /listings/:slug (scope: listings:write).</summary>
+    public Task<JsonElement> Update(string slug, object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("PATCH", $"/listings/{Transport.Enc(slug)}", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
+    /// <summary>PUT /listings/profile (scope: listings:write).</summary>
+    public Task<JsonElement> UpdateProfile(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("PUT", $"/listings/profile", query, body ?? new Dictionary<string, object>(), ct);
     }
 }
 
@@ -767,6 +829,7 @@ public abstract class Resources
     public DraftsResource Drafts { get; }
     public GenerateResource Generate { get; }
     public GrowthResource Growth { get; }
+    public ListingsResource Listings { get; }
     public MediaResource Media { get; }
     public NotificationsResource Notifications { get; }
     public PersonaforgeResource Personaforge { get; }
@@ -787,6 +850,7 @@ public abstract class Resources
         Drafts = new DraftsResource(t);
         Generate = new GenerateResource(t);
         Growth = new GrowthResource(t);
+        Listings = new ListingsResource(t);
         Media = new MediaResource(t);
         Notifications = new NotificationsResource(t);
         Personaforge = new PersonaforgeResource(t);

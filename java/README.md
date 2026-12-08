@@ -5,7 +5,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/io.misar/misarpost)](https://central.sonatype.com/artifact/io.misar/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**17 resource groups · 102 methods · java.net.http + Jackson**
+**18 resource groups · 111 methods · java.net.http + Jackson**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -55,8 +55,9 @@ MisarPostClient post = new MisarPostClient(System.getenv("MISARPOST_API_KEY"));
 | `post.connections` | `list`, `plugs`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
-| `post.generate` | `create`, `enhance`, `hashtags`, `image`, `optimize`, `plan` | `generate:write` |
+| `post.generate` | `adapt`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `localCheck`, `localSave`, `optimize`, `plan` | `generate:write` |
 | `post.growth` | `nextOpportunity`, `opportunities`, `overview`, `playbooks` | `analytics:read` |
+| `post.listings` | `kit`, `list`, `listProfile`, `update`, `updateProfile` | `listings:write`, `listings:read` |
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `readAll`, `update` | `notifications:read`, `notifications:write` |
 | `post.personaforge` | `approveReplies`, `bio`, `createCompetitors`, `createPersona`, `createReplies`, `createVoice`, `deletePersona`, `generate`, `getPersona`, `getVoice`, `listCompetitors`, `listPersonas`, `listReplies`, `personaStatus`, `updatePersona` | `personas:write`, `generate:write`, `personas:read` |
@@ -160,16 +161,25 @@ boolean ok = Webhooks.verifyWebhookSignature(secret, rawBody, request.getHeader(
 | `post.contentripple.usage(…)` | `GET /contentripple` | `posts:read` |
 | `post.drafts.create(…)` | `POST /drafts` | `posts:write` |
 | `post.drafts.list(…)` | `GET /drafts` | `posts:read` |
+| `post.generate.adapt(…)` | `POST /generate/adapt` | `generate:write` |
 | `post.generate.create(…)` | `POST /generate` | `generate:write` |
 | `post.generate.enhance(…)` | `POST /generate/enhance` | `generate:write` |
 | `post.generate.hashtags(…)` | `POST /generate/hashtags` | `generate:write` |
 | `post.generate.image(…)` | `POST /generate/image` | `generate:write` |
+| `post.generate.imageLocal(…)` | `POST /generate/image/local` | `generate:write` |
+| `post.generate.localCheck(…)` | `POST /generate/local-check` | `generate:write` |
+| `post.generate.localSave(…)` | `POST /generate/local-save` | `generate:write` |
 | `post.generate.optimize(…)` | `GET /generate/optimize` | `generate:write` |
 | `post.generate.plan(…)` | `POST /generate/plan` | `generate:write` |
 | `post.growth.nextOpportunity(…)` | `GET /growth/next-opportunity` | `analytics:read` |
 | `post.growth.opportunities(…)` | `GET /growth/opportunities` | `analytics:read` |
 | `post.growth.overview(…)` | `GET /growth/overview` | `analytics:read` |
 | `post.growth.playbooks(…)` | `GET /growth/playbooks` | `analytics:read` |
+| `post.listings.kit(…)` | `POST /listings/:slug/kit` | `listings:write` |
+| `post.listings.list(…)` | `GET /listings` | `listings:read` |
+| `post.listings.listProfile(…)` | `GET /listings/profile` | `listings:read` |
+| `post.listings.update(…)` | `PATCH /listings/:slug` | `listings:write` |
+| `post.listings.updateProfile(…)` | `PUT /listings/profile` | `listings:write` |
 | `post.media.delete(…)` | `DELETE /media/:id` | `media:write` |
 | `post.media.list(…)` | `GET /media` | `media:read` |
 | `post.notifications.list(…)` | `GET /notifications` | `notifications:read` |

@@ -399,6 +399,19 @@
   {
     "resource": "generate",
     "resourceKebab": "generate",
+    "method": "adapt",
+    "command": "adapt",
+    "verb": "POST",
+    "path": "/generate/adapt",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "generate",
+    "resourceKebab": "generate",
     "method": "create",
     "command": "create",
     "verb": "POST",
@@ -442,6 +455,45 @@
     "command": "image",
     "verb": "POST",
     "path": "/generate/image",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "generate",
+    "resourceKebab": "generate",
+    "method": "imageLocal",
+    "command": "image-local",
+    "verb": "POST",
+    "path": "/generate/image/local",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "generate",
+    "resourceKebab": "generate",
+    "method": "localCheck",
+    "command": "local-check",
+    "verb": "POST",
+    "path": "/generate/local-check",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "generate",
+    "resourceKebab": "generate",
+    "method": "localSave",
+    "command": "local-save",
+    "verb": "POST",
+    "path": "/generate/local-save",
     "pathParams": [],
     "requiredQuery": [],
     "queryParams": [],
@@ -529,6 +581,75 @@
     "queryParams": [],
     "hasBody": false,
     "scope": "analytics:read"
+  },
+  {
+    "resource": "listings",
+    "resourceKebab": "listings",
+    "method": "kit",
+    "command": "kit",
+    "verb": "POST",
+    "path": "/listings/:slug/kit",
+    "pathParams": [
+      "slug"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "listings:write"
+  },
+  {
+    "resource": "listings",
+    "resourceKebab": "listings",
+    "method": "list",
+    "command": "list",
+    "verb": "GET",
+    "path": "/listings",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "listings:read"
+  },
+  {
+    "resource": "listings",
+    "resourceKebab": "listings",
+    "method": "listProfile",
+    "command": "list-profile",
+    "verb": "GET",
+    "path": "/listings/profile",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "listings:read"
+  },
+  {
+    "resource": "listings",
+    "resourceKebab": "listings",
+    "method": "update",
+    "command": "update",
+    "verb": "PATCH",
+    "path": "/listings/:slug",
+    "pathParams": [
+      "slug"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "listings:write"
+  },
+  {
+    "resource": "listings",
+    "resourceKebab": "listings",
+    "method": "updateProfile",
+    "command": "update-profile",
+    "verb": "PUT",
+    "path": "/listings/profile",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "listings:write"
   },
   {
     "resource": "media",

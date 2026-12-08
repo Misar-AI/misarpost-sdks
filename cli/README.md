@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**17 resource groups · 102 commands · zero dependencies**
+**18 resource groups · 111 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -79,16 +79,25 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost contentripple usage` | `GET /contentripple` | `posts:read` |
 | `misarpost drafts create --body '{…}'` | `POST /drafts` | `posts:write` |
 | `misarpost drafts list` | `GET /drafts` | `posts:read` |
+| `misarpost generate adapt --body '{…}'` | `POST /generate/adapt` | `generate:write` |
 | `misarpost generate create --body '{…}'` | `POST /generate` | `generate:write` |
 | `misarpost generate enhance --body '{…}'` | `POST /generate/enhance` | `generate:write` |
 | `misarpost generate hashtags --body '{…}'` | `POST /generate/hashtags` | `generate:write` |
 | `misarpost generate image --body '{…}'` | `POST /generate/image` | `generate:write` |
+| `misarpost generate image-local` | `POST /generate/image/local` | `generate:write` |
+| `misarpost generate local-check --body '{…}'` | `POST /generate/local-check` | `generate:write` |
+| `misarpost generate local-save --body '{…}'` | `POST /generate/local-save` | `generate:write` |
 | `misarpost generate optimize` | `GET /generate/optimize` | `generate:write` |
 | `misarpost generate plan --body '{…}'` | `POST /generate/plan` | `generate:write` |
 | `misarpost growth next-opportunity` | `GET /growth/next-opportunity` | `analytics:read` |
 | `misarpost growth opportunities` | `GET /growth/opportunities` | `analytics:read` |
 | `misarpost growth overview` | `GET /growth/overview` | `analytics:read` |
 | `misarpost growth playbooks` | `GET /growth/playbooks` | `analytics:read` |
+| `misarpost listings kit <slug>` | `POST /listings/:slug/kit` | `listings:write` |
+| `misarpost listings list` | `GET /listings` | `listings:read` |
+| `misarpost listings list-profile` | `GET /listings/profile` | `listings:read` |
+| `misarpost listings update <slug> --body '{…}'` | `PATCH /listings/:slug` | `listings:write` |
+| `misarpost listings update-profile --body '{…}'` | `PUT /listings/profile` | `listings:write` |
 | `misarpost media delete <id>` | `DELETE /media/:id` | `media:write` |
 | `misarpost media list` | `GET /media` | `media:read` |
 | `misarpost notifications list` | `GET /notifications` | `notifications:read` |

@@ -174,6 +174,11 @@ public struct DraftsResource {
 public struct GenerateResource {
     let t: Transport
 
+    /// POST /generate/adapt — requires API-key scope `generate:write`.
+    public func adapt(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/generate/adapt", query: query, body: body)
+    }
+
     /// POST /generate — requires API-key scope `generate:write`.
     public func create(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("POST", "/generate", query: query, body: body)
@@ -192,6 +197,21 @@ public struct GenerateResource {
     /// POST /generate/image — requires API-key scope `generate:write`.
     public func image(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("POST", "/generate/image", query: query, body: body)
+    }
+
+    /// POST /generate/image/local — requires API-key scope `generate:write`.
+    public func imageLocal(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/generate/image/local", query: query)
+    }
+
+    /// POST /generate/local-check — requires API-key scope `generate:write`.
+    public func localCheck(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/generate/local-check", query: query, body: body)
+    }
+
+    /// POST /generate/local-save — requires API-key scope `generate:write`.
+    public func localSave(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/generate/local-save", query: query, body: body)
     }
 
     /// GET /generate/optimize — requires API-key scope `generate:write`.
@@ -227,6 +247,36 @@ public struct GrowthResource {
     /// GET /growth/playbooks — requires API-key scope `analytics:read`.
     public func playbooks(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/growth/playbooks", query: query)
+    }
+}
+
+/// The `listings` resource group.
+public struct ListingsResource {
+    let t: Transport
+
+    /// POST /listings/:slug/kit — requires API-key scope `listings:write`.
+    public func kit(_ slug: String, query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/listings/\(Transport.enc(slug))/kit", query: query)
+    }
+
+    /// GET /listings — requires API-key scope `listings:read`.
+    public func list(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/listings", query: query)
+    }
+
+    /// GET /listings/profile — requires API-key scope `listings:read`.
+    public func listProfile(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/listings/profile", query: query)
+    }
+
+    /// PATCH /listings/:slug — requires API-key scope `listings:write`.
+    public func update(_ slug: String, body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("PATCH", "/listings/\(Transport.enc(slug))", query: query, body: body)
+    }
+
+    /// PUT /listings/profile — requires API-key scope `listings:write`.
+    public func updateProfile(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("PUT", "/listings/profile", query: query, body: body)
     }
 }
 
@@ -611,6 +661,7 @@ open class Resources {
     public let drafts: DraftsResource
     public let generate: GenerateResource
     public let growth: GrowthResource
+    public let listings: ListingsResource
     public let media: MediaResource
     public let notifications: NotificationsResource
     public let personaforge: PersonaforgeResource
@@ -630,6 +681,7 @@ open class Resources {
         drafts = DraftsResource(t: t)
         generate = GenerateResource(t: t)
         growth = GrowthResource(t: t)
+        listings = ListingsResource(t: t)
         media = MediaResource(t: t)
         notifications = NotificationsResource(t: t)
         personaforge = PersonaforgeResource(t: t)

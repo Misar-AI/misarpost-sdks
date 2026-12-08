@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**17 resource groups · 102 async methods · System.Text.Json, no other dependencies**
+**18 resource groups · 111 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -53,8 +53,9 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | `post.Connections` | `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
-| `post.Generate` | `Create`, `Enhance`, `Hashtags`, `Image`, `Optimize`, `Plan` | `generate:write` |
+| `post.Generate` | `Adapt`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
 | `post.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
+| `post.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `post.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `post.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
 | `post.Personaforge` | `ApproveReplies`, `Bio`, `CreateCompetitors`, `CreatePersona`, `CreateReplies`, `CreateVoice`, `DeletePersona`, `Generate`, `GetPersona`, `GetVoice`, `ListCompetitors`, `ListPersonas`, `ListReplies`, `PersonaStatus`, `UpdatePersona` | `personas:write`, `generate:write`, `personas:read` |
@@ -165,16 +166,25 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Contentripple.Usage(…)` | `GET /contentripple` | `posts:read` |
 | `post.Drafts.Create(…)` | `POST /drafts` | `posts:write` |
 | `post.Drafts.List(…)` | `GET /drafts` | `posts:read` |
+| `post.Generate.Adapt(…)` | `POST /generate/adapt` | `generate:write` |
 | `post.Generate.Create(…)` | `POST /generate` | `generate:write` |
 | `post.Generate.Enhance(…)` | `POST /generate/enhance` | `generate:write` |
 | `post.Generate.Hashtags(…)` | `POST /generate/hashtags` | `generate:write` |
 | `post.Generate.Image(…)` | `POST /generate/image` | `generate:write` |
+| `post.Generate.ImageLocal(…)` | `POST /generate/image/local` | `generate:write` |
+| `post.Generate.LocalCheck(…)` | `POST /generate/local-check` | `generate:write` |
+| `post.Generate.LocalSave(…)` | `POST /generate/local-save` | `generate:write` |
 | `post.Generate.Optimize(…)` | `GET /generate/optimize` | `generate:write` |
 | `post.Generate.Plan(…)` | `POST /generate/plan` | `generate:write` |
 | `post.Growth.NextOpportunity(…)` | `GET /growth/next-opportunity` | `analytics:read` |
 | `post.Growth.Opportunities(…)` | `GET /growth/opportunities` | `analytics:read` |
 | `post.Growth.Overview(…)` | `GET /growth/overview` | `analytics:read` |
 | `post.Growth.Playbooks(…)` | `GET /growth/playbooks` | `analytics:read` |
+| `post.Listings.Kit(…)` | `POST /listings/:slug/kit` | `listings:write` |
+| `post.Listings.List(…)` | `GET /listings` | `listings:read` |
+| `post.Listings.ListProfile(…)` | `GET /listings/profile` | `listings:read` |
+| `post.Listings.Update(…)` | `PATCH /listings/:slug` | `listings:write` |
+| `post.Listings.UpdateProfile(…)` | `PUT /listings/profile` | `listings:write` |
 | `post.Media.Delete(…)` | `DELETE /media/:id` | `media:write` |
 | `post.Media.List(…)` | `GET /media` | `media:read` |
 | `post.Notifications.List(…)` | `GET /notifications` | `notifications:read` |

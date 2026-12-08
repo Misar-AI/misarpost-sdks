@@ -187,6 +187,11 @@ module MisarPost
         @transport = transport
       end
 
+      # POST /generate/adapt (scope: generate:write)
+      def adapt(body = {}, query: nil, **fields)
+        @transport.request("POST", "/generate/adapt", query: query, body: Transport.body(body, fields))
+      end
+
       # POST /generate (scope: generate:write)
       def create(body = {}, query: nil, **fields)
         @transport.request("POST", "/generate", query: query, body: Transport.body(body, fields))
@@ -205,6 +210,21 @@ module MisarPost
       # POST /generate/image (scope: generate:write)
       def image(body = {}, query: nil, **fields)
         @transport.request("POST", "/generate/image", query: query, body: Transport.body(body, fields))
+      end
+
+      # POST /generate/image/local (scope: generate:write)
+      def image_local(query: nil)
+        @transport.request("POST", "/generate/image/local", query: query)
+      end
+
+      # POST /generate/local-check (scope: generate:write)
+      def local_check(body = {}, query: nil, **fields)
+        @transport.request("POST", "/generate/local-check", query: query, body: Transport.body(body, fields))
+      end
+
+      # POST /generate/local-save (scope: generate:write)
+      def local_save(body = {}, query: nil, **fields)
+        @transport.request("POST", "/generate/local-save", query: query, body: Transport.body(body, fields))
       end
 
       # GET /generate/optimize (scope: generate:write)
@@ -242,6 +262,38 @@ module MisarPost
       # GET /growth/playbooks (scope: analytics:read)
       def playbooks(query: nil)
         @transport.request("GET", "/growth/playbooks", query: query)
+      end
+    end
+
+    # The `listings` resource group.
+    class ListingsResource
+      def initialize(transport)
+        @transport = transport
+      end
+
+      # POST /listings/:slug/kit (scope: listings:write)
+      def kit(slug, query: nil)
+        @transport.request("POST", "/listings/#{Transport.enc(slug)}/kit", query: query)
+      end
+
+      # GET /listings (scope: listings:read)
+      def list(query: nil)
+        @transport.request("GET", "/listings", query: query)
+      end
+
+      # GET /listings/profile (scope: listings:read)
+      def list_profile(query: nil)
+        @transport.request("GET", "/listings/profile", query: query)
+      end
+
+      # PATCH /listings/:slug (scope: listings:write)
+      def update(slug, body = {}, query: nil, **fields)
+        @transport.request("PATCH", "/listings/#{Transport.enc(slug)}", query: query, body: Transport.body(body, fields))
+      end
+
+      # PUT /listings/profile (scope: listings:write)
+      def update_profile(body = {}, query: nil, **fields)
+        @transport.request("PUT", "/listings/profile", query: query, body: Transport.body(body, fields))
       end
     end
 
@@ -637,7 +689,7 @@ module MisarPost
 
     # Every resource group, generated from sdks/manifest.json.
     class Resources
-      attr_reader :analytics, :composer, :connections, :contentripple, :drafts, :generate, :growth, :media, :notifications, :personaforge, :posts, :post_tags, :post_templates, :trendpulse, :video, :webhooks, :workspaces
+      attr_reader :analytics, :composer, :connections, :contentripple, :drafts, :generate, :growth, :listings, :media, :notifications, :personaforge, :posts, :post_tags, :post_templates, :trendpulse, :video, :webhooks, :workspaces
 
       def initialize(transport)
         @analytics = AnalyticsResource.new(transport)
@@ -647,6 +699,7 @@ module MisarPost
         @drafts = DraftsResource.new(transport)
         @generate = GenerateResource.new(transport)
         @growth = GrowthResource.new(transport)
+        @listings = ListingsResource.new(transport)
         @media = MediaResource.new(transport)
         @notifications = NotificationsResource.new(transport)
         @personaforge = PersonaforgeResource.new(transport)

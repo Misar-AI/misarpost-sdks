@@ -158,6 +158,10 @@ class GenerateResource {
 
   GenerateResource(this._t);
 
+  /// POST /generate/adapt — requires API-key scope `generate:write`.
+  Future<Map<String, dynamic>> adapt({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/generate/adapt', query: query, body: body ?? const <String, dynamic>{});
+
   /// POST /generate — requires API-key scope `generate:write`.
   Future<Map<String, dynamic>> create({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
       _t.request('POST', '/generate', query: query, body: body ?? const <String, dynamic>{});
@@ -173,6 +177,18 @@ class GenerateResource {
   /// POST /generate/image — requires API-key scope `generate:write`.
   Future<Map<String, dynamic>> image({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
       _t.request('POST', '/generate/image', query: query, body: body ?? const <String, dynamic>{});
+
+  /// POST /generate/image/local — requires API-key scope `generate:write`.
+  Future<Map<String, dynamic>> imageLocal({Map<String, dynamic>? query}) =>
+      _t.request('POST', '/generate/image/local', query: query);
+
+  /// POST /generate/local-check — requires API-key scope `generate:write`.
+  Future<Map<String, dynamic>> localCheck({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/generate/local-check', query: query, body: body ?? const <String, dynamic>{});
+
+  /// POST /generate/local-save — requires API-key scope `generate:write`.
+  Future<Map<String, dynamic>> localSave({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/generate/local-save', query: query, body: body ?? const <String, dynamic>{});
 
   /// GET /generate/optimize — requires API-key scope `generate:write`.
   Future<Map<String, dynamic>> optimize({Map<String, dynamic>? query}) =>
@@ -204,6 +220,33 @@ class GrowthResource {
   /// GET /growth/playbooks — requires API-key scope `analytics:read`.
   Future<Map<String, dynamic>> playbooks({Map<String, dynamic>? query}) =>
       _t.request('GET', '/growth/playbooks', query: query);
+}
+
+/// The `listings` resource group.
+class ListingsResource {
+  final Transport _t;
+
+  ListingsResource(this._t);
+
+  /// POST /listings/:slug/kit — requires API-key scope `listings:write`.
+  Future<Map<String, dynamic>> kit(String slug, {Map<String, dynamic>? query}) =>
+      _t.request('POST', '/listings/${Transport.enc(slug)}/kit', query: query);
+
+  /// GET /listings — requires API-key scope `listings:read`.
+  Future<Map<String, dynamic>> list({Map<String, dynamic>? query}) =>
+      _t.request('GET', '/listings', query: query);
+
+  /// GET /listings/profile — requires API-key scope `listings:read`.
+  Future<Map<String, dynamic>> listProfile({Map<String, dynamic>? query}) =>
+      _t.request('GET', '/listings/profile', query: query);
+
+  /// PATCH /listings/:slug — requires API-key scope `listings:write`.
+  Future<Map<String, dynamic>> update(String slug, {Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('PATCH', '/listings/${Transport.enc(slug)}', query: query, body: body ?? const <String, dynamic>{});
+
+  /// PUT /listings/profile — requires API-key scope `listings:write`.
+  Future<Map<String, dynamic>> updateProfile({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('PUT', '/listings/profile', query: query, body: body ?? const <String, dynamic>{});
 }
 
 /// The `media` resource group.
@@ -541,6 +584,7 @@ class Resources {
   final DraftsResource drafts;
   final GenerateResource generate;
   final GrowthResource growth;
+  final ListingsResource listings;
   final MediaResource media;
   final NotificationsResource notifications;
   final PersonaforgeResource personaforge;
@@ -560,6 +604,7 @@ class Resources {
         drafts = DraftsResource(t),
         generate = GenerateResource(t),
         growth = GrowthResource(t),
+        listings = ListingsResource(t),
         media = MediaResource(t),
         notifications = NotificationsResource(t),
         personaforge = PersonaforgeResource(t),

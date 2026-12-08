@@ -33,7 +33,9 @@
     "notifications:read",
     "notifications:write",
     "webhooks:read",
-    "webhooks:write"
+    "webhooks:write",
+    "listings:read",
+    "listings:write"
   ],
   "resources": {
     "analytics": {
@@ -400,6 +402,17 @@
     "generate": {
       "methods": [
         {
+          "name": "adapt",
+          "verb": "POST",
+          "path": "/generate/adapt",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
           "name": "create",
           "verb": "POST",
           "path": "/generate",
@@ -436,6 +449,39 @@
           "name": "image",
           "verb": "POST",
           "path": "/generate/image",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "imageLocal",
+          "verb": "POST",
+          "path": "/generate/image/local",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "localCheck",
+          "verb": "POST",
+          "path": "/generate/local-check",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "localSave",
+          "verb": "POST",
+          "path": "/generate/local-save",
           "pathParams": [],
           "requiredQuery": [],
           "queryParams": [],
@@ -515,6 +561,69 @@
           "queryParams": [],
           "hasBody": false,
           "scope": "analytics:read",
+          "auth": "api_key"
+        }
+      ]
+    },
+    "listings": {
+      "methods": [
+        {
+          "name": "kit",
+          "verb": "POST",
+          "path": "/listings/:slug/kit",
+          "pathParams": [
+            "slug"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "listings:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "list",
+          "verb": "GET",
+          "path": "/listings",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "listings:read",
+          "auth": "api_key"
+        },
+        {
+          "name": "listProfile",
+          "verb": "GET",
+          "path": "/listings/profile",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "listings:read",
+          "auth": "api_key"
+        },
+        {
+          "name": "update",
+          "verb": "PATCH",
+          "path": "/listings/:slug",
+          "pathParams": [
+            "slug"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "listings:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "updateProfile",
+          "verb": "PUT",
+          "path": "/listings/profile",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "listings:write",
           "auth": "api_key"
         }
       ]

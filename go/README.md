@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**17 resource groups · 102 methods · zero dependencies**
+**18 resource groups · 111 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -47,8 +47,9 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Connections` | `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
-| `client.Generate` | `Create`, `Enhance`, `Hashtags`, `Image`, `Optimize`, `Plan` | `generate:write` |
+| `client.Generate` | `Adapt`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
 | `client.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
+| `client.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `client.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
 | `client.Personaforge` | `ApproveReplies`, `Bio`, `CreateCompetitors`, `CreatePersona`, `CreateReplies`, `CreateVoice`, `DeletePersona`, `Generate`, `GetPersona`, `GetVoice`, `ListCompetitors`, `ListPersonas`, `ListReplies`, `PersonaStatus`, `UpdatePersona` | `personas:write`, `generate:write`, `personas:read` |
@@ -162,16 +163,25 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Contentripple.Usage(ctx, …)` | `GET /contentripple` | `posts:read` |
 | `client.Drafts.Create(ctx, …)` | `POST /drafts` | `posts:write` |
 | `client.Drafts.List(ctx, …)` | `GET /drafts` | `posts:read` |
+| `client.Generate.Adapt(ctx, …)` | `POST /generate/adapt` | `generate:write` |
 | `client.Generate.Create(ctx, …)` | `POST /generate` | `generate:write` |
 | `client.Generate.Enhance(ctx, …)` | `POST /generate/enhance` | `generate:write` |
 | `client.Generate.Hashtags(ctx, …)` | `POST /generate/hashtags` | `generate:write` |
 | `client.Generate.Image(ctx, …)` | `POST /generate/image` | `generate:write` |
+| `client.Generate.ImageLocal(ctx, …)` | `POST /generate/image/local` | `generate:write` |
+| `client.Generate.LocalCheck(ctx, …)` | `POST /generate/local-check` | `generate:write` |
+| `client.Generate.LocalSave(ctx, …)` | `POST /generate/local-save` | `generate:write` |
 | `client.Generate.Optimize(ctx, …)` | `GET /generate/optimize` | `generate:write` |
 | `client.Generate.Plan(ctx, …)` | `POST /generate/plan` | `generate:write` |
 | `client.Growth.NextOpportunity(ctx, …)` | `GET /growth/next-opportunity` | `analytics:read` |
 | `client.Growth.Opportunities(ctx, …)` | `GET /growth/opportunities` | `analytics:read` |
 | `client.Growth.Overview(ctx, …)` | `GET /growth/overview` | `analytics:read` |
 | `client.Growth.Playbooks(ctx, …)` | `GET /growth/playbooks` | `analytics:read` |
+| `client.Listings.Kit(ctx, …)` | `POST /listings/:slug/kit` | `listings:write` |
+| `client.Listings.List(ctx, …)` | `GET /listings` | `listings:read` |
+| `client.Listings.ListProfile(ctx, …)` | `GET /listings/profile` | `listings:read` |
+| `client.Listings.Update(ctx, …)` | `PATCH /listings/:slug` | `listings:write` |
+| `client.Listings.UpdateProfile(ctx, …)` | `PUT /listings/profile` | `listings:write` |
 | `client.Media.Delete(ctx, …)` | `DELETE /media/:id` | `media:write` |
 | `client.Media.List(ctx, …)` | `GET /media` | `media:read` |
 | `client.Notifications.List(ctx, …)` | `GET /notifications` | `notifications:read` |

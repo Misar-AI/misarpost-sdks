@@ -19,6 +19,18 @@ final class GenerateResource
     }
 
     /**
+     * POST /generate/adapt (scope: generate:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function adapt(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/generate/adapt', $query, $body);
+    }
+
+    /**
      * POST /generate (scope: generate:write).
      *
      * @param array<string, mixed> $body
@@ -64,6 +76,41 @@ final class GenerateResource
     public function image(array $body = [], array $query = []): array
     {
         return $this->t->request('POST', '/generate/image', $query, $body);
+    }
+
+    /**
+     * POST /generate/image/local (scope: generate:write).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function imageLocal(array $query = []): array
+    {
+        return $this->t->request('POST', '/generate/image/local', $query);
+    }
+
+    /**
+     * POST /generate/local-check (scope: generate:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function localCheck(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/generate/local-check', $query, $body);
+    }
+
+    /**
+     * POST /generate/local-save (scope: generate:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function localSave(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/generate/local-save', $query, $body);
     }
 
     /**
