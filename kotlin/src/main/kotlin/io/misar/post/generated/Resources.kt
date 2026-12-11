@@ -71,6 +71,10 @@ class ComposerResource(private val t: Transport) {
 
 /** The `connections` resource group. */
 class ConnectionsResource(private val t: Transport) {
+    /** GET /channel-access/me — requires API-key scope `connections:read`. */
+    suspend fun channelAccess(query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("GET", "/channel-access/me", query, null)
+
     /** GET /connections — requires API-key scope `connections:read`. */
     suspend fun list(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/connections", query, null)
@@ -329,6 +333,10 @@ class PostsResource(private val t: Transport) {
     /** POST /posts/:id/reply — requires API-key scope `posts:write`. */
     suspend fun reply(id: String, body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("POST", "/posts/${Transport.enc(id)}/reply", query, body)
+
+    /** POST /posts/:id/retry — requires API-key scope `posts:write`. */
+    suspend fun retry(id: String, query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/posts/${Transport.enc(id)}/retry", query, null)
 
     /** POST /posts/:id/revert — requires API-key scope `posts:write`. */
     suspend fun revert(id: String, query: Map<String, Any?>? = null): Map<String, Any?> =

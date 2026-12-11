@@ -228,12 +228,25 @@
     "connections": {
       "methods": [
         {
+          "name": "channelAccess",
+          "verb": "GET",
+          "path": "/channel-access/me",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "connections:read",
+          "auth": "api_key"
+        },
+        {
           "name": "list",
           "verb": "GET",
           "path": "/connections",
           "pathParams": [],
           "requiredQuery": [],
-          "queryParams": [],
+          "queryParams": [
+            "include"
+          ],
           "hasBody": false,
           "scope": "connections:read",
           "auth": "api_key"
@@ -942,6 +955,19 @@
           "requiredQuery": [],
           "queryParams": [],
           "hasBody": true,
+          "scope": "posts:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "retry",
+          "verb": "POST",
+          "path": "/posts/:id/retry",
+          "pathParams": [
+            "id"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
           "scope": "posts:write",
           "auth": "api_key"
         },

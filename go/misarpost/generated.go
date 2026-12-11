@@ -144,6 +144,11 @@ type ConnectionsService struct {
 	c *Client
 }
 
+// ChannelAccess calls GET /channel-access/me (scope: connections:read).
+func (s *ConnectionsService) ChannelAccess(ctx context.Context, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "GET", "/channel-access/me", query, nil)
+}
+
 // List calls GET /connections (scope: connections:read).
 func (s *ConnectionsService) List(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/connections", query, nil)
@@ -477,6 +482,11 @@ func (s *PostsService) List(ctx context.Context, query map[string]string) (map[s
 // Reply calls POST /posts/:id/reply (scope: posts:write).
 func (s *PostsService) Reply(ctx context.Context, id string, body map[string]any, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "POST", "/posts/"+enc(id)+"/reply", query, bodyOrEmpty(body))
+}
+
+// Retry calls POST /posts/:id/retry (scope: posts:write).
+func (s *PostsService) Retry(ctx context.Context, id string, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/posts/"+enc(id)+"/retry", query, nil)
 }
 
 // Revert calls POST /posts/:id/revert (scope: posts:write).

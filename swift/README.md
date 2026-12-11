@@ -5,7 +5,7 @@
 [![SwiftPM](https://img.shields.io/badge/SwiftPM-compatible-brightgreen)](https://github.com/Misar-AI/misarpost-sdks)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 111 async methods · zero dependencies**
+**18 resource groups · 113 async methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -49,7 +49,7 @@ let post = try MisarPostClient(apiKey: ProcessInfo.processInfo.environment["MISA
 | --- | --- | --- |
 | `post.analytics` | `stats`, `trends` | `analytics:read` |
 | `post.composer` | `discordChannels`, `hashnodePublications`, `hashnodeTags`, `lemmyCommunities`, `listmonkLists`, `listmonkTemplates`, `mediumPublications`, `pinterestBoards`, `redditFlairs`, `skoolGroups`, `slackChannels`, `whopForums` | `connections:read` |
-| `post.connections` | `list`, `plugs`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
+| `post.connections` | `channelAccess`, `list`, `plugs`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
 | `post.generate` | `adapt`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `localCheck`, `localSave`, `optimize`, `plan` | `generate:write` |
@@ -58,7 +58,7 @@ let post = try MisarPostClient(apiKey: ProcessInfo.processInfo.environment["MISA
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `readAll`, `update` | `notifications:read`, `notifications:write` |
 | `post.personaforge` | `approveReplies`, `bio`, `createCompetitors`, `createPersona`, `createReplies`, `createVoice`, `deletePersona`, `generate`, `getPersona`, `getVoice`, `listCompetitors`, `listPersonas`, `listReplies`, `personaStatus`, `updatePersona` | `personas:write`, `generate:write`, `personas:read` |
-| `post.posts` | `calendar`, `cancel`, `delete`, `list`, `reply`, `revert`, `revertBatch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
+| `post.posts` | `calendar`, `cancel`, `delete`, `list`, `reply`, `retry`, `revert`, `revertBatch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.postTags` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.postTemplates` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.trendpulse` | `createPlatformContent`, `digest`, `fetch`, `hooks`, `list`, `listPlatformContent`, `performance`, `pipeline`, `refresh`, `usePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
@@ -146,6 +146,7 @@ let ok = Webhooks.verifyWebhookSignature(secret: secret, rawBody: body, signatur
 | `post.composer.skoolGroups(…)` | `GET /composer/skool/groups` | `connections:read` |
 | `post.composer.slackChannels(…)` | `GET /composer/slack/channels` | `connections:read` |
 | `post.composer.whopForums(…)` | `GET /composer/whop/forums` | `connections:read` |
+| `post.connections.channelAccess(…)` | `GET /channel-access/me` | `connections:read` |
 | `post.connections.list(…)` | `GET /connections` | `connections:read` |
 | `post.connections.plugs(…)` | `GET /connections/:accountId/plugs` | `connections:read` |
 | `post.connections.updatePlugs(…)` | `PATCH /connections/:accountId/plugs` | `connections:write` |
@@ -204,6 +205,7 @@ let ok = Webhooks.verifyWebhookSignature(secret: secret, rawBody: body, signatur
 | `post.posts.delete(…)` | `DELETE /posts/:id` | `posts:write` |
 | `post.posts.list(…)` | `GET /posts` | `posts:read` |
 | `post.posts.reply(…)` | `POST /posts/:id/reply` | `posts:write` |
+| `post.posts.retry(…)` | `POST /posts/:id/retry` | `posts:write` |
 | `post.posts.revert(…)` | `POST /posts/:id/revert` | `posts:write` |
 | `post.posts.revertBatch(…)` | `POST /posts/revert-batch` | `posts:write` |
 | `post.posts.schedule(…)` | `POST /schedule` | `schedule:write` |

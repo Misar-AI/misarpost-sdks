@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 111 methods · zero dependencies**
+**18 resource groups · 113 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -44,7 +44,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | --- | --- | --- |
 | `client.Analytics` | `Stats`, `Trends` | `analytics:read` |
 | `client.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SkoolGroups`, `SlackChannels`, `WhopForums` | `connections:read` |
-| `client.Connections` | `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
+| `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
 | `client.Generate` | `Adapt`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
@@ -53,7 +53,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `client.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
 | `client.Personaforge` | `ApproveReplies`, `Bio`, `CreateCompetitors`, `CreatePersona`, `CreateReplies`, `CreateVoice`, `DeletePersona`, `Generate`, `GetPersona`, `GetVoice`, `ListCompetitors`, `ListPersonas`, `ListReplies`, `PersonaStatus`, `UpdatePersona` | `personas:write`, `generate:write`, `personas:read` |
-| `client.Posts` | `Calendar`, `Cancel`, `Delete`, `List`, `Reply`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
+| `client.Posts` | `Calendar`, `Cancel`, `Delete`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
 | `client.PostTags` | `Create`, `Delete`, `List`, `Update` | `posts:write`, `posts:read` |
 | `client.PostTemplates` | `Create`, `Delete`, `Get`, `List`, `Update` | `posts:write`, `posts:read` |
 | `client.Trendpulse` | `CreatePlatformContent`, `Digest`, `Fetch`, `Hooks`, `List`, `ListPlatformContent`, `Performance`, `Pipeline`, `Refresh`, `UsePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
@@ -149,6 +149,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Composer.SkoolGroups(ctx, …)` | `GET /composer/skool/groups` | `connections:read` |
 | `client.Composer.SlackChannels(ctx, …)` | `GET /composer/slack/channels` | `connections:read` |
 | `client.Composer.WhopForums(ctx, …)` | `GET /composer/whop/forums` | `connections:read` |
+| `client.Connections.ChannelAccess(ctx, …)` | `GET /channel-access/me` | `connections:read` |
 | `client.Connections.List(ctx, …)` | `GET /connections` | `connections:read` |
 | `client.Connections.Plugs(ctx, …)` | `GET /connections/:accountId/plugs` | `connections:read` |
 | `client.Connections.UpdatePlugs(ctx, …)` | `PATCH /connections/:accountId/plugs` | `connections:write` |
@@ -207,6 +208,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Posts.Delete(ctx, …)` | `DELETE /posts/:id` | `posts:write` |
 | `client.Posts.List(ctx, …)` | `GET /posts` | `posts:read` |
 | `client.Posts.Reply(ctx, …)` | `POST /posts/:id/reply` | `posts:write` |
+| `client.Posts.Retry(ctx, …)` | `POST /posts/:id/retry` | `posts:write` |
 | `client.Posts.Revert(ctx, …)` | `POST /posts/:id/revert` | `posts:write` |
 | `client.Posts.RevertBatch(ctx, …)` | `POST /posts/revert-batch` | `posts:write` |
 | `client.Posts.Schedule(ctx, …)` | `POST /schedule` | `schedule:write` |

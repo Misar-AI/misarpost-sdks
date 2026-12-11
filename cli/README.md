@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 111 commands · zero dependencies**
+**18 resource groups · 113 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -65,6 +65,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost composer skool-groups` | `GET /composer/skool/groups` | `connections:read` |
 | `misarpost composer slack-channels` | `GET /composer/slack/channels` | `connections:read` |
 | `misarpost composer whop-forums` | `GET /composer/whop/forums` | `connections:read` |
+| `misarpost connections channel-access` | `GET /channel-access/me` | `connections:read` |
 | `misarpost connections list` | `GET /connections` | `connections:read` |
 | `misarpost connections plugs <accountId>` | `GET /connections/:accountId/plugs` | `connections:read` |
 | `misarpost connections update-plugs <accountId> --body '{…}'` | `PATCH /connections/:accountId/plugs` | `connections:write` |
@@ -123,6 +124,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost posts delete <id>` | `DELETE /posts/:id` | `posts:write` |
 | `misarpost posts list` | `GET /posts` | `posts:read` |
 | `misarpost posts reply <id> --body '{…}'` | `POST /posts/:id/reply` | `posts:write` |
+| `misarpost posts retry <id>` | `POST /posts/:id/retry` | `posts:write` |
 | `misarpost posts revert <id>` | `POST /posts/:id/revert` | `posts:write` |
 | `misarpost posts revert-batch --body '{…}'` | `POST /posts/revert-batch` | `posts:write` |
 | `misarpost posts schedule --body '{…}'` | `POST /schedule` | `schedule:write` |

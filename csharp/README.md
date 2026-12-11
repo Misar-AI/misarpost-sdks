@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 111 async methods · System.Text.Json, no other dependencies**
+**18 resource groups · 113 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -50,7 +50,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | --- | --- | --- |
 | `post.Analytics` | `Stats`, `Trends` | `analytics:read` |
 | `post.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SkoolGroups`, `SlackChannels`, `WhopForums` | `connections:read` |
-| `post.Connections` | `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
+| `post.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
 | `post.Generate` | `Adapt`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
@@ -59,7 +59,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | `post.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `post.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
 | `post.Personaforge` | `ApproveReplies`, `Bio`, `CreateCompetitors`, `CreatePersona`, `CreateReplies`, `CreateVoice`, `DeletePersona`, `Generate`, `GetPersona`, `GetVoice`, `ListCompetitors`, `ListPersonas`, `ListReplies`, `PersonaStatus`, `UpdatePersona` | `personas:write`, `generate:write`, `personas:read` |
-| `post.Posts` | `Calendar`, `Cancel`, `Delete`, `List`, `Reply`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
+| `post.Posts` | `Calendar`, `Cancel`, `Delete`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.PostTags` | `Create`, `Delete`, `List`, `Update` | `posts:write`, `posts:read` |
 | `post.PostTemplates` | `Create`, `Delete`, `Get`, `List`, `Update` | `posts:write`, `posts:read` |
 | `post.Trendpulse` | `CreatePlatformContent`, `Digest`, `Fetch`, `Hooks`, `List`, `ListPlatformContent`, `Performance`, `Pipeline`, `Refresh`, `UsePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
@@ -152,6 +152,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Composer.SkoolGroups(…)` | `GET /composer/skool/groups` | `connections:read` |
 | `post.Composer.SlackChannels(…)` | `GET /composer/slack/channels` | `connections:read` |
 | `post.Composer.WhopForums(…)` | `GET /composer/whop/forums` | `connections:read` |
+| `post.Connections.ChannelAccess(…)` | `GET /channel-access/me` | `connections:read` |
 | `post.Connections.List(…)` | `GET /connections` | `connections:read` |
 | `post.Connections.Plugs(…)` | `GET /connections/:accountId/plugs` | `connections:read` |
 | `post.Connections.UpdatePlugs(…)` | `PATCH /connections/:accountId/plugs` | `connections:write` |
@@ -210,6 +211,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Posts.Delete(…)` | `DELETE /posts/:id` | `posts:write` |
 | `post.Posts.List(…)` | `GET /posts` | `posts:read` |
 | `post.Posts.Reply(…)` | `POST /posts/:id/reply` | `posts:write` |
+| `post.Posts.Retry(…)` | `POST /posts/:id/retry` | `posts:write` |
 | `post.Posts.Revert(…)` | `POST /posts/:id/revert` | `posts:write` |
 | `post.Posts.RevertBatch(…)` | `POST /posts/revert-batch` | `posts:write` |
 | `post.Posts.Schedule(…)` | `POST /schedule` | `schedule:write` |

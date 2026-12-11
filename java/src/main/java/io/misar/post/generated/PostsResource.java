@@ -78,6 +78,16 @@ public final class PostsResource {
         return reply(id, null, null);
     }
 
+    /** POST /posts/:id/retry (scope: posts:write). */
+    public Map<String, Object> retry(String id, Map<String, Object> query) {
+        return t.request("POST", "/posts/" + Transport.enc(id) + "/retry", query, null);
+    }
+
+    /** POST /posts/:id/retry (scope: posts:write). */
+    public Map<String, Object> retry(String id) {
+        return retry(id, null);
+    }
+
     /** POST /posts/:id/revert (scope: posts:write). */
     public Map<String, Object> revert(String id, Map<String, Object> query) {
         return t.request("POST", "/posts/" + Transport.enc(id) + "/revert", query, null);

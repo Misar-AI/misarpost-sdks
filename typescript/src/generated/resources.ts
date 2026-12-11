@@ -86,6 +86,11 @@ export class ComposerResource {
 export class ConnectionsResource {
   constructor(private readonly t: Transport) {}
 
+  /** GET /channel-access/me — requires API-key scope `connections:read`. */
+  channelAccess<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/channel-access/me`, { query: query, options });
+  }
+
   /** GET /connections — requires API-key scope `connections:read`. */
   list<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/connections`, { query: query, options });
@@ -410,6 +415,11 @@ export class PostsResource {
   /** POST /posts/:id/reply — requires API-key scope `posts:write`. */
   reply<T = unknown>(id: string, body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("POST", `/posts/${enc(id)}/reply`, { query: query, body, options });
+  }
+
+  /** POST /posts/:id/retry — requires API-key scope `posts:write`. */
+  retry<T = unknown>(id: string, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/posts/${enc(id)}/retry`, { query: query, options });
   }
 
   /** POST /posts/:id/revert — requires API-key scope `posts:write`. */

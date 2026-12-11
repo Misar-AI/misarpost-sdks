@@ -142,6 +142,14 @@ class ConnectionsResource:
     def __init__(self, transport: Transport) -> None:
         self._t = transport
 
+    def channel_access(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /channel-access/me (scope: connections:read)."""
+        return self._t.request("GET", f"/channel-access/me", params=query)
+
+    async def achannel_access(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /channel-access/me (scope: connections:read) — async."""
+        return await self._t.arequest("GET", f"/channel-access/me", params=query)
+
     def list(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /connections (scope: connections:read)."""
         return self._t.request("GET", f"/connections", params=query)
@@ -668,6 +676,14 @@ class PostsResource:
     async def areply(self, id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /posts/:id/reply (scope: posts:write) — async."""
         return await self._t.arequest("POST", f"/posts/{enc(id)}/reply", params=query, json=body if body is not None else {})
+
+    def retry(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /posts/:id/retry (scope: posts:write)."""
+        return self._t.request("POST", f"/posts/{enc(id)}/retry", params=query)
+
+    async def aretry(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /posts/:id/retry (scope: posts:write) — async."""
+        return await self._t.arequest("POST", f"/posts/{enc(id)}/retry", params=query)
 
     def revert(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /posts/:id/revert (scope: posts:write)."""

@@ -18,6 +18,16 @@ public final class ConnectionsResource {
         this.t = t;
     }
 
+    /** GET /channel-access/me (scope: connections:read). */
+    public Map<String, Object> channelAccess(Map<String, Object> query) {
+        return t.request("GET", "/channel-access/me", query, null);
+    }
+
+    /** GET /channel-access/me (scope: connections:read). */
+    public Map<String, Object> channelAccess() {
+        return channelAccess(null);
+    }
+
     /** GET /connections (scope: connections:read). */
     public Map<String, Object> list(Map<String, Object> query) {
         return t.request("GET", "/connections", query, null);

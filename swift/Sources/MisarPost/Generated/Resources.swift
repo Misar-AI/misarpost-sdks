@@ -89,6 +89,11 @@ public struct ComposerResource {
 public struct ConnectionsResource {
     let t: Transport
 
+    /// GET /channel-access/me — requires API-key scope `connections:read`.
+    public func channelAccess(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/channel-access/me", query: query)
+    }
+
     /// GET /connections — requires API-key scope `connections:read`.
     public func list(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/connections", query: query)
@@ -422,6 +427,11 @@ public struct PostsResource {
     /// POST /posts/:id/reply — requires API-key scope `posts:write`.
     public func reply(_ id: String, body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("POST", "/posts/\(Transport.enc(id))/reply", query: query, body: body)
+    }
+
+    /// POST /posts/:id/retry — requires API-key scope `posts:write`.
+    public func retry(_ id: String, query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/posts/\(Transport.enc(id))/retry", query: query)
     }
 
     /// POST /posts/:id/revert — requires API-key scope `posts:write`.

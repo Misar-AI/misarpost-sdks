@@ -81,6 +81,10 @@ class ConnectionsResource {
 
   ConnectionsResource(this._t);
 
+  /// GET /channel-access/me — requires API-key scope `connections:read`.
+  Future<Map<String, dynamic>> channelAccess({Map<String, dynamic>? query}) =>
+      _t.request('GET', '/channel-access/me', query: query);
+
   /// GET /connections — requires API-key scope `connections:read`.
   Future<Map<String, dynamic>> list({Map<String, dynamic>? query}) =>
       _t.request('GET', '/connections', query: query);
@@ -375,6 +379,10 @@ class PostsResource {
   /// POST /posts/:id/reply — requires API-key scope `posts:write`.
   Future<Map<String, dynamic>> reply(String id, {Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
       _t.request('POST', '/posts/${Transport.enc(id)}/reply', query: query, body: body ?? const <String, dynamic>{});
+
+  /// POST /posts/:id/retry — requires API-key scope `posts:write`.
+  Future<Map<String, dynamic>> retry(String id, {Map<String, dynamic>? query}) =>
+      _t.request('POST', '/posts/${Transport.enc(id)}/retry', query: query);
 
   /// POST /posts/:id/revert — requires API-key scope `posts:write`.
   Future<Map<String, dynamic>> revert(String id, {Map<String, dynamic>? query}) =>

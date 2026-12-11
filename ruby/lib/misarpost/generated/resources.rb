@@ -96,6 +96,11 @@ module MisarPost
         @transport = transport
       end
 
+      # GET /channel-access/me (scope: connections:read)
+      def channel_access(query: nil)
+        @transport.request("GET", "/channel-access/me", query: query)
+      end
+
       # GET /connections (scope: connections:read)
       def list(query: nil)
         @transport.request("GET", "/connections", query: query)
@@ -447,6 +452,11 @@ module MisarPost
       # POST /posts/:id/reply (scope: posts:write)
       def reply(id, body = {}, query: nil, **fields)
         @transport.request("POST", "/posts/#{Transport.enc(id)}/reply", query: query, body: Transport.body(body, fields))
+      end
+
+      # POST /posts/:id/retry (scope: posts:write)
+      def retry_(id, query: nil)
+        @transport.request("POST", "/posts/#{Transport.enc(id)}/retry", query: query)
       end
 
       # POST /posts/:id/revert (scope: posts:write)

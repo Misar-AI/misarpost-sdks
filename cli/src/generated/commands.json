@@ -209,13 +209,28 @@
   {
     "resource": "connections",
     "resourceKebab": "connections",
+    "method": "channelAccess",
+    "command": "channel-access",
+    "verb": "GET",
+    "path": "/channel-access/me",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "connections:read"
+  },
+  {
+    "resource": "connections",
+    "resourceKebab": "connections",
     "method": "list",
     "command": "list",
     "verb": "GET",
     "path": "/connections",
     "pathParams": [],
     "requiredQuery": [],
-    "queryParams": [],
+    "queryParams": [
+      "include"
+    ],
     "hasBody": false,
     "scope": "connections:read"
   },
@@ -1002,6 +1017,21 @@
     "requiredQuery": [],
     "queryParams": [],
     "hasBody": true,
+    "scope": "posts:write"
+  },
+  {
+    "resource": "posts",
+    "resourceKebab": "posts",
+    "method": "retry",
+    "command": "retry",
+    "verb": "POST",
+    "path": "/posts/:id/retry",
+    "pathParams": [
+      "id"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
     "scope": "posts:write"
   },
   {

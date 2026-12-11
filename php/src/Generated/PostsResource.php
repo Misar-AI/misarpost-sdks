@@ -76,6 +76,17 @@ final class PostsResource
     }
 
     /**
+     * POST /posts/:id/retry (scope: posts:write).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function retry(string $id, array $query = []): array
+    {
+        return $this->t->request('POST', '/posts/' . Transport::enc($id) . '/retry', $query);
+    }
+
+    /**
      * POST /posts/:id/revert (scope: posts:write).
      *
      * @param array<string, mixed> $query

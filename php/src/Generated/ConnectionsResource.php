@@ -19,6 +19,17 @@ final class ConnectionsResource
     }
 
     /**
+     * GET /channel-access/me (scope: connections:read).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function channelAccess(array $query = []): array
+    {
+        return $this->t->request('GET', '/channel-access/me', $query);
+    }
+
+    /**
      * GET /connections (scope: connections:read).
      *
      * @param array<string, mixed> $query

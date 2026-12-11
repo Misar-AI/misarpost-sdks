@@ -114,6 +114,12 @@ public sealed class ConnectionsResource
 
     public ConnectionsResource(Transport t) => _t = t;
 
+    /// <summary>GET /channel-access/me (scope: connections:read).</summary>
+    public Task<JsonElement> ChannelAccess(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/channel-access/me", query, null, ct);
+    }
+
     /// <summary>GET /connections (scope: connections:read).</summary>
     public Task<JsonElement> List(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
@@ -532,6 +538,12 @@ public sealed class PostsResource
     public Task<JsonElement> Reply(string id, object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("POST", $"/posts/{Transport.Enc(id)}/reply", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
+    /// <summary>POST /posts/:id/retry (scope: posts:write).</summary>
+    public Task<JsonElement> Retry(string id, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/posts/{Transport.Enc(id)}/retry", query, null, ct);
     }
 
     /// <summary>POST /posts/:id/revert (scope: posts:write).</summary>

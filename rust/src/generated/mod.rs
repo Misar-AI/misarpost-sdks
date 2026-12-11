@@ -195,6 +195,11 @@ pub struct Connections<'a> {
 }
 
 impl<'a> Connections<'a> {
+    /// GET /channel-access/me — requires API-key scope `connections:read`.
+    pub async fn channel_access(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, "/channel-access/me", query, None).await
+    }
+
     /// GET /connections — requires API-key scope `connections:read`.
     pub async fn list(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/connections", query, None).await
@@ -555,6 +560,11 @@ impl<'a> Posts<'a> {
     /// POST /posts/:id/reply — requires API-key scope `posts:write`.
     pub async fn reply(&self, id: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, &format!("/posts/{}/reply", enc(id)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
+    /// POST /posts/:id/retry — requires API-key scope `posts:write`.
+    pub async fn retry(&self, id: &str, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, &format!("/posts/{}/retry", enc(id)), query, None).await
     }
 
     /// POST /posts/:id/revert — requires API-key scope `posts:write`.
