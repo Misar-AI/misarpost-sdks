@@ -544,6 +544,22 @@
   {
     "resource": "generate",
     "resourceKebab": "generate",
+    "method": "models",
+    "command": "models",
+    "verb": "GET",
+    "path": "/generate/models",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [
+      "family",
+      "task"
+    ],
+    "hasBody": false,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "generate",
+    "resourceKebab": "generate",
     "method": "optimize",
     "command": "optimize",
     "verb": "GET",

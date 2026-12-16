@@ -525,6 +525,20 @@
           "auth": "api_key"
         },
         {
+          "name": "models",
+          "verb": "GET",
+          "path": "/generate/models",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [
+            "family",
+            "task"
+          ],
+          "hasBody": false,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
           "name": "optimize",
           "verb": "GET",
           "path": "/generate/optimize",

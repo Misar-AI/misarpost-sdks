@@ -223,6 +223,11 @@ export class GenerateResource {
     return this.t.request<T>("POST", `/generate/local-save`, { query: query, body, options });
   }
 
+  /** GET /generate/models — requires API-key scope `generate:write`. */
+  models<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/generate/models`, { query: query, options });
+  }
+
   /** GET /generate/optimize — requires API-key scope `generate:write`. */
   optimize<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/generate/optimize`, { query: query, options });

@@ -138,6 +138,17 @@ final class GenerateResource
     }
 
     /**
+     * GET /generate/models (scope: generate:write).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function models(array $query = []): array
+    {
+        return $this->t->request('GET', '/generate/models', $query);
+    }
+
+    /**
      * GET /generate/optimize (scope: generate:write).
      *
      * @param array<string, mixed> $query

@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 115 async methods · System.Text.Json, no other dependencies**
+**18 resource groups · 116 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -53,7 +53,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | `post.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
-| `post.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
+| `post.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write` |
 | `post.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
 | `post.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `post.Media` | `Delete`, `List` | `media:write`, `media:read` |
@@ -177,6 +177,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Generate.Ink(…)` | `POST /generate/ink` | `generate:write` |
 | `post.Generate.LocalCheck(…)` | `POST /generate/local-check` | `generate:write` |
 | `post.Generate.LocalSave(…)` | `POST /generate/local-save` | `generate:write` |
+| `post.Generate.Models(…)` | `GET /generate/models` | `generate:write` |
 | `post.Generate.Optimize(…)` | `GET /generate/optimize` | `generate:write` |
 | `post.Generate.Plan(…)` | `POST /generate/plan` | `generate:write` |
 | `post.Growth.NextOpportunity(…)` | `GET /growth/next-opportunity` | `analytics:read` |

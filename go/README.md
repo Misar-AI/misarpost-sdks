@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 115 methods · zero dependencies**
+**18 resource groups · 116 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -47,7 +47,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
-| `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
+| `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write` |
 | `client.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
 | `client.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
@@ -174,6 +174,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Generate.Ink(ctx, …)` | `POST /generate/ink` | `generate:write` |
 | `client.Generate.LocalCheck(ctx, …)` | `POST /generate/local-check` | `generate:write` |
 | `client.Generate.LocalSave(ctx, …)` | `POST /generate/local-save` | `generate:write` |
+| `client.Generate.Models(ctx, …)` | `GET /generate/models` | `generate:write` |
 | `client.Generate.Optimize(ctx, …)` | `GET /generate/optimize` | `generate:write` |
 | `client.Generate.Plan(ctx, …)` | `POST /generate/plan` | `generate:write` |
 | `client.Growth.NextOpportunity(ctx, …)` | `GET /growth/next-opportunity` | `analytics:read` |

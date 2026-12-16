@@ -363,6 +363,14 @@ class GenerateResource:
         """POST /generate/local-save (scope: generate:write) — async."""
         return await self._t.arequest("POST", f"/generate/local-save", params=query, json=body if body is not None else {})
 
+    def models(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /generate/models (scope: generate:write)."""
+        return self._t.request("GET", f"/generate/models", params=query)
+
+    async def amodels(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /generate/models (scope: generate:write) — async."""
+        return await self._t.arequest("GET", f"/generate/models", params=query)
+
     def optimize(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /generate/optimize (scope: generate:write)."""
         return self._t.request("GET", f"/generate/optimize", params=query)
