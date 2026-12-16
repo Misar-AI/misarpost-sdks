@@ -53,7 +53,7 @@ post = MisarPost::Client.new(ENV.fetch("MISARPOST_API_KEY"))
 | `post.connections` | `channel_access`, `list`, `plugs`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
-| `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `ink`, `local_check`, `local_save`, `models`, `optimize`, `plan` | `generate:write` |
+| `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `ink`, `local_check`, `local_save`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
 | `post.growth` | `next_opportunity`, `opportunities`, `overview`, `playbooks` | `analytics:read` |
 | `post.listings` | `kit`, `list`, `list_profile`, `update`, `update_profile` | `listings:write`, `listings:read` |
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
@@ -172,7 +172,7 @@ ok = MisarPost.verify_webhook_signature(secret, request.raw_post, request.header
 | `post.generate.ink` | `POST /generate/ink` | `generate:write` |
 | `post.generate.local_check` | `POST /generate/local-check` | `generate:write` |
 | `post.generate.local_save` | `POST /generate/local-save` | `generate:write` |
-| `post.generate.models` | `GET /generate/models` | `generate:write` |
+| `post.generate.models` | `GET /generate/models` | `posts:read` |
 | `post.generate.optimize` | `GET /generate/optimize` | `generate:write` |
 | `post.generate.plan` | `POST /generate/plan` | `generate:write` |
 | `post.growth.next_opportunity` | `GET /growth/next-opportunity` | `analytics:read` |

@@ -242,7 +242,7 @@ module MisarPost
         @transport.request("POST", "/generate/local-save", query: query, body: Transport.body(body, fields))
       end
 
-      # GET /generate/models (scope: generate:write)
+      # GET /generate/models (scope: posts:read)
       def models(query: nil)
         @transport.request("GET", "/generate/models", query: query)
       end

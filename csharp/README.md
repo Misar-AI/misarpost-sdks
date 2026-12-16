@@ -53,7 +53,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | `post.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
-| `post.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write` |
+| `post.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write`, `posts:read` |
 | `post.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
 | `post.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `post.Media` | `Delete`, `List` | `media:write`, `media:read` |
@@ -177,7 +177,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Generate.Ink(…)` | `POST /generate/ink` | `generate:write` |
 | `post.Generate.LocalCheck(…)` | `POST /generate/local-check` | `generate:write` |
 | `post.Generate.LocalSave(…)` | `POST /generate/local-save` | `generate:write` |
-| `post.Generate.Models(…)` | `GET /generate/models` | `generate:write` |
+| `post.Generate.Models(…)` | `GET /generate/models` | `posts:read` |
 | `post.Generate.Optimize(…)` | `GET /generate/optimize` | `generate:write` |
 | `post.Generate.Plan(…)` | `POST /generate/plan` | `generate:write` |
 | `post.Growth.NextOpportunity(…)` | `GET /growth/next-opportunity` | `analytics:read` |

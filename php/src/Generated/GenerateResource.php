@@ -138,7 +138,7 @@ final class GenerateResource
     }
 
     /**
-     * GET /generate/models (scope: generate:write).
+     * GET /generate/models (scope: posts:read).
      *
      * @param array<string, mixed> $query
      * @return array<string, mixed>

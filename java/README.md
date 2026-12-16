@@ -55,7 +55,7 @@ MisarPostClient post = new MisarPostClient(System.getenv("MISARPOST_API_KEY"));
 | `post.connections` | `channelAccess`, `list`, `plugs`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
-| `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `ink`, `localCheck`, `localSave`, `models`, `optimize`, `plan` | `generate:write` |
+| `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `ink`, `localCheck`, `localSave`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
 | `post.growth` | `nextOpportunity`, `opportunities`, `overview`, `playbooks` | `analytics:read` |
 | `post.listings` | `kit`, `list`, `listProfile`, `update`, `updateProfile` | `listings:write`, `listings:read` |
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
@@ -172,7 +172,7 @@ boolean ok = Webhooks.verifyWebhookSignature(secret, rawBody, request.getHeader(
 | `post.generate.ink(…)` | `POST /generate/ink` | `generate:write` |
 | `post.generate.localCheck(…)` | `POST /generate/local-check` | `generate:write` |
 | `post.generate.localSave(…)` | `POST /generate/local-save` | `generate:write` |
-| `post.generate.models(…)` | `GET /generate/models` | `generate:write` |
+| `post.generate.models(…)` | `GET /generate/models` | `posts:read` |
 | `post.generate.optimize(…)` | `GET /generate/optimize` | `generate:write` |
 | `post.generate.plan(…)` | `POST /generate/plan` | `generate:write` |
 | `post.growth.nextOpportunity(…)` | `GET /growth/next-opportunity` | `analytics:read` |

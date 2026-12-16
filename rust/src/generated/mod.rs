@@ -344,7 +344,7 @@ impl<'a> Generate<'a> {
         self.c.request(Method::POST, "/generate/local-save", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 
-    /// GET /generate/models — requires API-key scope `generate:write`.
+    /// GET /generate/models — requires API-key scope `posts:read`.
     pub async fn models(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/generate/models", query, None).await
     }

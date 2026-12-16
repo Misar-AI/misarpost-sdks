@@ -284,7 +284,7 @@ func (s *GenerateService) LocalSave(ctx context.Context, body map[string]any, qu
 	return s.c.Do(ctx, "POST", "/generate/local-save", query, bodyOrEmpty(body))
 }
 
-// Models calls GET /generate/models (scope: generate:write).
+// Models calls GET /generate/models (scope: posts:read).
 func (s *GenerateService) Models(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/generate/models", query, nil)
 }

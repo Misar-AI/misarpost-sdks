@@ -555,7 +555,7 @@
       "task"
     ],
     "hasBody": false,
-    "scope": "generate:write"
+    "scope": "posts:read"
   },
   {
     "resource": "generate",

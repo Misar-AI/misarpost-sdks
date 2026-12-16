@@ -163,12 +163,12 @@ public final class GenerateResource {
         return localSave(null, null);
     }
 
-    /** GET /generate/models (scope: generate:write). */
+    /** GET /generate/models (scope: posts:read). */
     public Map<String, Object> models(Map<String, Object> query) {
         return t.request("GET", "/generate/models", query, null);
     }
 
-    /** GET /generate/models (scope: generate:write). */
+    /** GET /generate/models (scope: posts:read). */
     public Map<String, Object> models() {
         return models(null);
     }

@@ -288,7 +288,7 @@ public sealed class GenerateResource
         return _t.RequestAsync("POST", $"/generate/local-save", query, body ?? new Dictionary<string, object>(), ct);
     }
 
-    /// <summary>GET /generate/models (scope: generate:write).</summary>
+    /// <summary>GET /generate/models (scope: posts:read).</summary>
     public Task<JsonElement> Models(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("GET", $"/generate/models", query, null, ct);

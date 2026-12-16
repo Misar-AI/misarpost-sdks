@@ -180,7 +180,7 @@ class GenerateResource(private val t: Transport) {
     suspend fun localSave(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("POST", "/generate/local-save", query, body)
 
-    /** GET /generate/models — requires API-key scope `generate:write`. */
+    /** GET /generate/models — requires API-key scope `posts:read`. */
     suspend fun models(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/generate/models", query, null)
 

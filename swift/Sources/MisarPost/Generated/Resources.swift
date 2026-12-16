@@ -229,7 +229,7 @@ public struct GenerateResource {
         return try await t.request("POST", "/generate/local-save", query: query, body: body)
     }
 
-    /// GET /generate/models — requires API-key scope `generate:write`.
+    /// GET /generate/models — requires API-key scope `posts:read`.
     public func models(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/generate/models", query: query)
     }

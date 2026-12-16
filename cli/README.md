@@ -90,7 +90,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost generate ink --body '{…}'` | `POST /generate/ink` | `generate:write` |
 | `misarpost generate local-check --body '{…}'` | `POST /generate/local-check` | `generate:write` |
 | `misarpost generate local-save --body '{…}'` | `POST /generate/local-save` | `generate:write` |
-| `misarpost generate models` | `GET /generate/models` | `generate:write` |
+| `misarpost generate models` | `GET /generate/models` | `posts:read` |
 | `misarpost generate optimize` | `GET /generate/optimize` | `generate:write` |
 | `misarpost generate plan --body '{…}'` | `POST /generate/plan` | `generate:write` |
 | `misarpost growth next-opportunity` | `GET /growth/next-opportunity` | `analytics:read` |

@@ -535,7 +535,7 @@
             "task"
           ],
           "hasBody": false,
-          "scope": "generate:write",
+          "scope": "posts:read",
           "auth": "api_key"
         },
         {

@@ -47,7 +47,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
-| `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write` |
+| `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write`, `posts:read` |
 | `client.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
 | `client.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
@@ -174,7 +174,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Generate.Ink(ctx, …)` | `POST /generate/ink` | `generate:write` |
 | `client.Generate.LocalCheck(ctx, …)` | `POST /generate/local-check` | `generate:write` |
 | `client.Generate.LocalSave(ctx, …)` | `POST /generate/local-save` | `generate:write` |
-| `client.Generate.Models(ctx, …)` | `GET /generate/models` | `generate:write` |
+| `client.Generate.Models(ctx, …)` | `GET /generate/models` | `posts:read` |
 | `client.Generate.Optimize(ctx, …)` | `GET /generate/optimize` | `generate:write` |
 | `client.Generate.Plan(ctx, …)` | `POST /generate/plan` | `generate:write` |
 | `client.Growth.NextOpportunity(ctx, …)` | `GET /growth/next-opportunity` | `analytics:read` |

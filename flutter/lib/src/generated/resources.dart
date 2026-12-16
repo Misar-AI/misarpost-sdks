@@ -202,7 +202,7 @@ class GenerateResource {
   Future<Map<String, dynamic>> localSave({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
       _t.request('POST', '/generate/local-save', query: query, body: body ?? const <String, dynamic>{});
 
-  /// GET /generate/models — requires API-key scope `generate:write`.
+  /// GET /generate/models — requires API-key scope `posts:read`.
   Future<Map<String, dynamic>> models({Map<String, dynamic>? query}) =>
       _t.request('GET', '/generate/models', query: query);
 
