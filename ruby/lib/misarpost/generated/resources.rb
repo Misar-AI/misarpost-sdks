@@ -264,6 +264,11 @@ module MisarPost
         @transport = transport
       end
 
+      # POST /growth/domain-boost (scope: generate:write)
+      def domain_boost(body = {}, query: nil, **fields)
+        @transport.request("POST", "/growth/domain-boost", query: query, body: Transport.body(body, fields))
+      end
+
       # GET /growth/next-opportunity (scope: analytics:read)
       def next_opportunity(query: nil)
         @transport.request("GET", "/growth/next-opportunity", query: query)
@@ -282,6 +287,16 @@ module MisarPost
       # GET /growth/playbooks (scope: analytics:read)
       def playbooks(query: nil)
         @transport.request("GET", "/growth/playbooks", query: query)
+      end
+
+      # POST /growth/url-audit (scope: analytics:read)
+      def url_audit(body = {}, query: nil, **fields)
+        @transport.request("POST", "/growth/url-audit", query: query, body: Transport.body(body, fields))
+      end
+
+      # POST /growth/verify-backlinks (scope: analytics:read)
+      def verify_backlinks(body = {}, query: nil, **fields)
+        @transport.request("POST", "/growth/verify-backlinks", query: query, body: Transport.body(body, fields))
       end
     end
 

@@ -567,6 +567,17 @@
     "growth": {
       "methods": [
         {
+          "name": "domainBoost",
+          "verb": "POST",
+          "path": "/growth/domain-boost",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
           "name": "nextOpportunity",
           "verb": "GET",
           "path": "/growth/next-opportunity",
@@ -609,6 +620,28 @@
           "requiredQuery": [],
           "queryParams": [],
           "hasBody": false,
+          "scope": "analytics:read",
+          "auth": "api_key"
+        },
+        {
+          "name": "urlAudit",
+          "verb": "POST",
+          "path": "/growth/url-audit",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "analytics:read",
+          "auth": "api_key"
+        },
+        {
+          "name": "verifyBacklinks",
+          "verb": "POST",
+          "path": "/growth/verify-backlinks",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
           "scope": "analytics:read",
           "auth": "api_key"
         }

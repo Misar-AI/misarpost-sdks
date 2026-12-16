@@ -249,6 +249,11 @@ public struct GenerateResource {
 public struct GrowthResource {
     let t: Transport
 
+    /// POST /growth/domain-boost — requires API-key scope `generate:write`.
+    public func domainBoost(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/growth/domain-boost", query: query, body: body)
+    }
+
     /// GET /growth/next-opportunity — requires API-key scope `analytics:read`.
     public func nextOpportunity(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/growth/next-opportunity", query: query)
@@ -267,6 +272,16 @@ public struct GrowthResource {
     /// GET /growth/playbooks — requires API-key scope `analytics:read`.
     public func playbooks(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/growth/playbooks", query: query)
+    }
+
+    /// POST /growth/url-audit — requires API-key scope `analytics:read`.
+    public func urlAudit(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/growth/url-audit", query: query, body: body)
+    }
+
+    /// POST /growth/verify-backlinks — requires API-key scope `analytics:read`.
+    public func verifyBacklinks(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/growth/verify-backlinks", query: query, body: body)
     }
 }
 

@@ -588,6 +588,19 @@
   {
     "resource": "growth",
     "resourceKebab": "growth",
+    "method": "domainBoost",
+    "command": "domain-boost",
+    "verb": "POST",
+    "path": "/growth/domain-boost",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "growth",
+    "resourceKebab": "growth",
     "method": "nextOpportunity",
     "command": "next-opportunity",
     "verb": "GET",
@@ -637,6 +650,32 @@
     "requiredQuery": [],
     "queryParams": [],
     "hasBody": false,
+    "scope": "analytics:read"
+  },
+  {
+    "resource": "growth",
+    "resourceKebab": "growth",
+    "method": "urlAudit",
+    "command": "url-audit",
+    "verb": "POST",
+    "path": "/growth/url-audit",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "analytics:read"
+  },
+  {
+    "resource": "growth",
+    "resourceKebab": "growth",
+    "method": "verifyBacklinks",
+    "command": "verify-backlinks",
+    "verb": "POST",
+    "path": "/growth/verify-backlinks",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
     "scope": "analytics:read"
   },
   {

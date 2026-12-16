@@ -304,6 +304,11 @@ type GrowthService struct {
 	c *Client
 }
 
+// DomainBoost calls POST /growth/domain-boost (scope: generate:write).
+func (s *GrowthService) DomainBoost(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/growth/domain-boost", query, bodyOrEmpty(body))
+}
+
 // NextOpportunity calls GET /growth/next-opportunity (scope: analytics:read).
 func (s *GrowthService) NextOpportunity(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/growth/next-opportunity", query, nil)
@@ -322,6 +327,16 @@ func (s *GrowthService) Overview(ctx context.Context, query map[string]string) (
 // Playbooks calls GET /growth/playbooks (scope: analytics:read).
 func (s *GrowthService) Playbooks(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/growth/playbooks", query, nil)
+}
+
+// UrlAudit calls POST /growth/url-audit (scope: analytics:read).
+func (s *GrowthService) UrlAudit(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/growth/url-audit", query, bodyOrEmpty(body))
+}
+
+// VerifyBacklinks calls POST /growth/verify-backlinks (scope: analytics:read).
+func (s *GrowthService) VerifyBacklinks(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/growth/verify-backlinks", query, bodyOrEmpty(body))
 }
 
 // ListingsService is the `listings` resource group.

@@ -367,6 +367,11 @@ pub struct Growth<'a> {
 }
 
 impl<'a> Growth<'a> {
+    /// POST /growth/domain-boost — requires API-key scope `generate:write`.
+    pub async fn domain_boost(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/growth/domain-boost", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
     /// GET /growth/next-opportunity — requires API-key scope `analytics:read`.
     pub async fn next_opportunity(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/growth/next-opportunity", query, None).await
@@ -385,6 +390,16 @@ impl<'a> Growth<'a> {
     /// GET /growth/playbooks — requires API-key scope `analytics:read`.
     pub async fn playbooks(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/growth/playbooks", query, None).await
+    }
+
+    /// POST /growth/url-audit — requires API-key scope `analytics:read`.
+    pub async fn url_audit(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/growth/url-audit", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
+    /// POST /growth/verify-backlinks — requires API-key scope `analytics:read`.
+    pub async fn verify_backlinks(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/growth/verify-backlinks", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 }
 

@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 116 methods · zero dependencies**
+**18 resource groups · 119 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -48,7 +48,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
 | `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write`, `posts:read` |
-| `client.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
+| `client.Growth` | `DomainBoost`, `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks`, `UrlAudit`, `VerifyBacklinks` | `generate:write`, `analytics:read` |
 | `client.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `client.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
@@ -177,10 +177,13 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Generate.Models(ctx, …)` | `GET /generate/models` | `posts:read` |
 | `client.Generate.Optimize(ctx, …)` | `GET /generate/optimize` | `generate:write` |
 | `client.Generate.Plan(ctx, …)` | `POST /generate/plan` | `generate:write` |
+| `client.Growth.DomainBoost(ctx, …)` | `POST /growth/domain-boost` | `generate:write` |
 | `client.Growth.NextOpportunity(ctx, …)` | `GET /growth/next-opportunity` | `analytics:read` |
 | `client.Growth.Opportunities(ctx, …)` | `GET /growth/opportunities` | `analytics:read` |
 | `client.Growth.Overview(ctx, …)` | `GET /growth/overview` | `analytics:read` |
 | `client.Growth.Playbooks(ctx, …)` | `GET /growth/playbooks` | `analytics:read` |
+| `client.Growth.UrlAudit(ctx, …)` | `POST /growth/url-audit` | `analytics:read` |
+| `client.Growth.VerifyBacklinks(ctx, …)` | `POST /growth/verify-backlinks` | `analytics:read` |
 | `client.Listings.Kit(ctx, …)` | `POST /listings/:slug/kit` | `listings:write` |
 | `client.Listings.List(ctx, …)` | `GET /listings` | `listings:read` |
 | `client.Listings.ListProfile(ctx, …)` | `GET /listings/profile` | `listings:read` |

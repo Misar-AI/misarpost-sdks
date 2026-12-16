@@ -314,6 +314,12 @@ public sealed class GrowthResource
 
     public GrowthResource(Transport t) => _t = t;
 
+    /// <summary>POST /growth/domain-boost (scope: generate:write).</summary>
+    public Task<JsonElement> DomainBoost(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/growth/domain-boost", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
     /// <summary>GET /growth/next-opportunity (scope: analytics:read).</summary>
     public Task<JsonElement> NextOpportunity(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
@@ -336,6 +342,18 @@ public sealed class GrowthResource
     public Task<JsonElement> Playbooks(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("GET", $"/growth/playbooks", query, null, ct);
+    }
+
+    /// <summary>POST /growth/url-audit (scope: analytics:read).</summary>
+    public Task<JsonElement> UrlAudit(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/growth/url-audit", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
+    /// <summary>POST /growth/verify-backlinks (scope: analytics:read).</summary>
+    public Task<JsonElement> VerifyBacklinks(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/growth/verify-backlinks", query, body ?? new Dictionary<string, object>(), ct);
     }
 }
 

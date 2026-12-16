@@ -221,6 +221,10 @@ class GrowthResource {
 
   GrowthResource(this._t);
 
+  /// POST /growth/domain-boost — requires API-key scope `generate:write`.
+  Future<Map<String, dynamic>> domainBoost({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/growth/domain-boost', query: query, body: body ?? const <String, dynamic>{});
+
   /// GET /growth/next-opportunity — requires API-key scope `analytics:read`.
   Future<Map<String, dynamic>> nextOpportunity({Map<String, dynamic>? query}) =>
       _t.request('GET', '/growth/next-opportunity', query: query);
@@ -236,6 +240,14 @@ class GrowthResource {
   /// GET /growth/playbooks — requires API-key scope `analytics:read`.
   Future<Map<String, dynamic>> playbooks({Map<String, dynamic>? query}) =>
       _t.request('GET', '/growth/playbooks', query: query);
+
+  /// POST /growth/url-audit — requires API-key scope `analytics:read`.
+  Future<Map<String, dynamic>> urlAudit({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/growth/url-audit', query: query, body: body ?? const <String, dynamic>{});
+
+  /// POST /growth/verify-backlinks — requires API-key scope `analytics:read`.
+  Future<Map<String, dynamic>> verifyBacklinks({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/growth/verify-backlinks', query: query, body: body ?? const <String, dynamic>{});
 }
 
 /// The `listings` resource group.

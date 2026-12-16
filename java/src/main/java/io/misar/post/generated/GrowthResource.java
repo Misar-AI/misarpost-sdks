@@ -18,6 +18,21 @@ public final class GrowthResource {
         this.t = t;
     }
 
+    /** POST /growth/domain-boost (scope: generate:write). */
+    public Map<String, Object> domainBoost(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/growth/domain-boost", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /growth/domain-boost (scope: generate:write). */
+    public Map<String, Object> domainBoost(Map<String, Object> body) {
+        return domainBoost(body, null);
+    }
+
+    /** POST /growth/domain-boost (scope: generate:write), with an empty body. */
+    public Map<String, Object> domainBoost() {
+        return domainBoost(null, null);
+    }
+
     /** GET /growth/next-opportunity (scope: analytics:read). */
     public Map<String, Object> nextOpportunity(Map<String, Object> query) {
         return t.request("GET", "/growth/next-opportunity", query, null);
@@ -56,5 +71,35 @@ public final class GrowthResource {
     /** GET /growth/playbooks (scope: analytics:read). */
     public Map<String, Object> playbooks() {
         return playbooks(null);
+    }
+
+    /** POST /growth/url-audit (scope: analytics:read). */
+    public Map<String, Object> urlAudit(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/growth/url-audit", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /growth/url-audit (scope: analytics:read). */
+    public Map<String, Object> urlAudit(Map<String, Object> body) {
+        return urlAudit(body, null);
+    }
+
+    /** POST /growth/url-audit (scope: analytics:read), with an empty body. */
+    public Map<String, Object> urlAudit() {
+        return urlAudit(null, null);
+    }
+
+    /** POST /growth/verify-backlinks (scope: analytics:read). */
+    public Map<String, Object> verifyBacklinks(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/growth/verify-backlinks", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /growth/verify-backlinks (scope: analytics:read). */
+    public Map<String, Object> verifyBacklinks(Map<String, Object> body) {
+        return verifyBacklinks(body, null);
+    }
+
+    /** POST /growth/verify-backlinks (scope: analytics:read), with an empty body. */
+    public Map<String, Object> verifyBacklinks() {
+        return verifyBacklinks(null, null);
     }
 }

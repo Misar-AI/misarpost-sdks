@@ -195,6 +195,10 @@ class GenerateResource(private val t: Transport) {
 
 /** The `growth` resource group. */
 class GrowthResource(private val t: Transport) {
+    /** POST /growth/domain-boost — requires API-key scope `generate:write`. */
+    suspend fun domainBoost(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/growth/domain-boost", query, body)
+
     /** GET /growth/next-opportunity — requires API-key scope `analytics:read`. */
     suspend fun nextOpportunity(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/growth/next-opportunity", query, null)
@@ -210,6 +214,14 @@ class GrowthResource(private val t: Transport) {
     /** GET /growth/playbooks — requires API-key scope `analytics:read`. */
     suspend fun playbooks(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/growth/playbooks", query, null)
+
+    /** POST /growth/url-audit — requires API-key scope `analytics:read`. */
+    suspend fun urlAudit(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/growth/url-audit", query, body)
+
+    /** POST /growth/verify-backlinks — requires API-key scope `analytics:read`. */
+    suspend fun verifyBacklinks(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/growth/verify-backlinks", query, body)
 }
 
 /** The `listings` resource group. */

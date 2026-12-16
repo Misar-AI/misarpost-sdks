@@ -19,6 +19,18 @@ final class GrowthResource
     }
 
     /**
+     * POST /growth/domain-boost (scope: generate:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function domainBoost(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/growth/domain-boost', $query, $body);
+    }
+
+    /**
      * GET /growth/next-opportunity (scope: analytics:read).
      *
      * @param array<string, mixed> $query
@@ -60,5 +72,29 @@ final class GrowthResource
     public function playbooks(array $query = []): array
     {
         return $this->t->request('GET', '/growth/playbooks', $query);
+    }
+
+    /**
+     * POST /growth/url-audit (scope: analytics:read).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function urlAudit(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/growth/url-audit', $query, $body);
+    }
+
+    /**
+     * POST /growth/verify-backlinks (scope: analytics:read).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function verifyBacklinks(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/growth/verify-backlinks', $query, $body);
     }
 }

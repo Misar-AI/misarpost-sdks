@@ -242,6 +242,11 @@ export class GenerateResource {
 export class GrowthResource {
   constructor(private readonly t: Transport) {}
 
+  /** POST /growth/domain-boost — requires API-key scope `generate:write`. */
+  domainBoost<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/growth/domain-boost`, { query: query, body, options });
+  }
+
   /** GET /growth/next-opportunity — requires API-key scope `analytics:read`. */
   nextOpportunity<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/growth/next-opportunity`, { query: query, options });
@@ -260,6 +265,16 @@ export class GrowthResource {
   /** GET /growth/playbooks — requires API-key scope `analytics:read`. */
   playbooks<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/growth/playbooks`, { query: query, options });
+  }
+
+  /** POST /growth/url-audit — requires API-key scope `analytics:read`. */
+  urlAudit<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/growth/url-audit`, { query: query, body, options });
+  }
+
+  /** POST /growth/verify-backlinks — requires API-key scope `analytics:read`. */
+  verifyBacklinks<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/growth/verify-backlinks`, { query: query, body, options });
   }
 }
 

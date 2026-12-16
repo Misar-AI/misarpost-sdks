@@ -394,6 +394,14 @@ class GrowthResource:
     def __init__(self, transport: Transport) -> None:
         self._t = transport
 
+    def domain_boost(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/domain-boost (scope: generate:write)."""
+        return self._t.request("POST", f"/growth/domain-boost", params=query, json=body if body is not None else {})
+
+    async def adomain_boost(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/domain-boost (scope: generate:write) — async."""
+        return await self._t.arequest("POST", f"/growth/domain-boost", params=query, json=body if body is not None else {})
+
     def next_opportunity(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /growth/next-opportunity (scope: analytics:read)."""
         return self._t.request("GET", f"/growth/next-opportunity", params=query)
@@ -425,6 +433,22 @@ class GrowthResource:
     async def aplaybooks(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /growth/playbooks (scope: analytics:read) — async."""
         return await self._t.arequest("GET", f"/growth/playbooks", params=query)
+
+    def url_audit(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/url-audit (scope: analytics:read)."""
+        return self._t.request("POST", f"/growth/url-audit", params=query, json=body if body is not None else {})
+
+    async def aurl_audit(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/url-audit (scope: analytics:read) — async."""
+        return await self._t.arequest("POST", f"/growth/url-audit", params=query, json=body if body is not None else {})
+
+    def verify_backlinks(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/verify-backlinks (scope: analytics:read)."""
+        return self._t.request("POST", f"/growth/verify-backlinks", params=query, json=body if body is not None else {})
+
+    async def averify_backlinks(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/verify-backlinks (scope: analytics:read) — async."""
+        return await self._t.arequest("POST", f"/growth/verify-backlinks", params=query, json=body if body is not None else {})
 
 
 class ListingsResource:
