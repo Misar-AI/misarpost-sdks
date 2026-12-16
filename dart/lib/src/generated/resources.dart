@@ -249,6 +249,10 @@ class GrowthResource {
   Future<Map<String, dynamic>> playbooks({Map<String, dynamic>? query}) =>
       _t.request('GET', '/growth/playbooks', query: query);
 
+  /// POST /growth/rollout-plan — requires API-key scope `analytics:read`.
+  Future<Map<String, dynamic>> rolloutPlan({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/growth/rollout-plan', query: query, body: body ?? const <String, dynamic>{});
+
   /// POST /growth/showcase/:id/verify — requires API-key scope `posts:write`.
   Future<Map<String, dynamic>> showcaseVerify(String id, {Map<String, dynamic>? query}) =>
       _t.request('POST', '/growth/showcase/${Transport.enc(id)}/verify', query: query);

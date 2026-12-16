@@ -284,6 +284,11 @@ public struct GrowthResource {
         return try await t.request("GET", "/growth/playbooks", query: query)
     }
 
+    /// POST /growth/rollout-plan — requires API-key scope `analytics:read`.
+    public func rolloutPlan(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/growth/rollout-plan", query: query, body: body)
+    }
+
     /// POST /growth/showcase/:id/verify — requires API-key scope `posts:write`.
     public func showcaseVerify(_ id: String, query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("POST", "/growth/showcase/\(Transport.enc(id))/verify", query: query)

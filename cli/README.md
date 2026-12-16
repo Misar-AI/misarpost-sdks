@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 122 commands · zero dependencies**
+**18 resource groups · 123 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -100,6 +100,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost growth opportunities` | `GET /growth/opportunities` | `analytics:read` |
 | `misarpost growth overview` | `GET /growth/overview` | `analytics:read` |
 | `misarpost growth playbooks` | `GET /growth/playbooks` | `analytics:read` |
+| `misarpost growth rollout-plan --body '{…}'` | `POST /growth/rollout-plan` | `analytics:read` |
 | `misarpost growth showcase-verify <id>` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `misarpost growth url-audit --body '{…}'` | `POST /growth/url-audit` | `analytics:read` |
 | `misarpost growth verify-backlinks --body '{…}'` | `POST /growth/verify-backlinks` | `analytics:read` |

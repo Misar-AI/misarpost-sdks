@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 122 methods · zero dependencies**
+**18 resource groups · 123 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -48,7 +48,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
 | `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write`, `posts:read` |
-| `client.Growth` | `CreateShowcase`, `DomainBoost`, `ListShowcase`, `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks`, `ShowcaseVerify`, `UrlAudit`, `VerifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
+| `client.Growth` | `CreateShowcase`, `DomainBoost`, `ListShowcase`, `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks`, `RolloutPlan`, `ShowcaseVerify`, `UrlAudit`, `VerifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `client.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `client.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
@@ -184,6 +184,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Growth.Opportunities(ctx, …)` | `GET /growth/opportunities` | `analytics:read` |
 | `client.Growth.Overview(ctx, …)` | `GET /growth/overview` | `analytics:read` |
 | `client.Growth.Playbooks(ctx, …)` | `GET /growth/playbooks` | `analytics:read` |
+| `client.Growth.RolloutPlan(ctx, …)` | `POST /growth/rollout-plan` | `analytics:read` |
 | `client.Growth.ShowcaseVerify(ctx, …)` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `client.Growth.UrlAudit(ctx, …)` | `POST /growth/url-audit` | `analytics:read` |
 | `client.Growth.VerifyBacklinks(ctx, …)` | `POST /growth/verify-backlinks` | `analytics:read` |

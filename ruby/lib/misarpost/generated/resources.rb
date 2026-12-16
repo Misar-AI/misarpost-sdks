@@ -299,6 +299,11 @@ module MisarPost
         @transport.request("GET", "/growth/playbooks", query: query)
       end
 
+      # POST /growth/rollout-plan (scope: analytics:read)
+      def rollout_plan(body = {}, query: nil, **fields)
+        @transport.request("POST", "/growth/rollout-plan", query: query, body: Transport.body(body, fields))
+      end
+
       # POST /growth/showcase/:id/verify (scope: posts:write)
       def showcase_verify(id, query: nil)
         @transport.request("POST", "/growth/showcase/#{Transport.enc(id)}/verify", query: query)

@@ -277,6 +277,11 @@ export class GrowthResource {
     return this.t.request<T>("GET", `/growth/playbooks`, { query: query, options });
   }
 
+  /** POST /growth/rollout-plan — requires API-key scope `analytics:read`. */
+  rolloutPlan<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/growth/rollout-plan`, { query: query, body, options });
+  }
+
   /** POST /growth/showcase/:id/verify — requires API-key scope `posts:write`. */
   showcaseVerify<T = unknown>(id: string, query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("POST", `/growth/showcase/${enc(id)}/verify`, { query: query, options });

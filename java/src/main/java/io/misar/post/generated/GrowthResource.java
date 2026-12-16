@@ -98,6 +98,21 @@ public final class GrowthResource {
         return playbooks(null);
     }
 
+    /** POST /growth/rollout-plan (scope: analytics:read). */
+    public Map<String, Object> rolloutPlan(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/growth/rollout-plan", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /growth/rollout-plan (scope: analytics:read). */
+    public Map<String, Object> rolloutPlan(Map<String, Object> body) {
+        return rolloutPlan(body, null);
+    }
+
+    /** POST /growth/rollout-plan (scope: analytics:read), with an empty body. */
+    public Map<String, Object> rolloutPlan() {
+        return rolloutPlan(null, null);
+    }
+
     /** POST /growth/showcase/:id/verify (scope: posts:write). */
     public Map<String, Object> showcaseVerify(String id, Map<String, Object> query) {
         return t.request("POST", "/growth/showcase/" + Transport.enc(id) + "/verify", query, null);

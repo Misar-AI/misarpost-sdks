@@ -223,6 +223,10 @@ class GrowthResource(private val t: Transport) {
     suspend fun playbooks(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/growth/playbooks", query, null)
 
+    /** POST /growth/rollout-plan — requires API-key scope `analytics:read`. */
+    suspend fun rolloutPlan(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/growth/rollout-plan", query, body)
+
     /** POST /growth/showcase/:id/verify — requires API-key scope `posts:write`. */
     suspend fun showcaseVerify(id: String, query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("POST", "/growth/showcase/${Transport.enc(id)}/verify", query, null)

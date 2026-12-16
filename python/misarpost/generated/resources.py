@@ -450,6 +450,14 @@ class GrowthResource:
         """GET /growth/playbooks (scope: analytics:read) — async."""
         return await self._t.arequest("GET", f"/growth/playbooks", params=query)
 
+    def rollout_plan(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/rollout-plan (scope: analytics:read)."""
+        return self._t.request("POST", f"/growth/rollout-plan", params=query, json=body if body is not None else {})
+
+    async def arollout_plan(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/rollout-plan (scope: analytics:read) — async."""
+        return await self._t.arequest("POST", f"/growth/rollout-plan", params=query, json=body if body is not None else {})
+
     def showcase_verify(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /growth/showcase/:id/verify (scope: posts:write)."""
         return self._t.request("POST", f"/growth/showcase/{enc(id)}/verify", params=query)

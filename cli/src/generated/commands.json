@@ -681,6 +681,19 @@
   {
     "resource": "growth",
     "resourceKebab": "growth",
+    "method": "rolloutPlan",
+    "command": "rollout-plan",
+    "verb": "POST",
+    "path": "/growth/rollout-plan",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "analytics:read"
+  },
+  {
+    "resource": "growth",
+    "resourceKebab": "growth",
     "method": "showcaseVerify",
     "command": "showcase-verify",
     "verb": "POST",

@@ -339,6 +339,11 @@ func (s *GrowthService) Playbooks(ctx context.Context, query map[string]string) 
 	return s.c.Do(ctx, "GET", "/growth/playbooks", query, nil)
 }
 
+// RolloutPlan calls POST /growth/rollout-plan (scope: analytics:read).
+func (s *GrowthService) RolloutPlan(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/growth/rollout-plan", query, bodyOrEmpty(body))
+}
+
 // ShowcaseVerify calls POST /growth/showcase/:id/verify (scope: posts:write).
 func (s *GrowthService) ShowcaseVerify(ctx context.Context, id string, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "POST", "/growth/showcase/"+enc(id)+"/verify", query, nil)

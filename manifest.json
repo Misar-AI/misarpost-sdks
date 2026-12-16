@@ -646,6 +646,17 @@
           "auth": "api_key"
         },
         {
+          "name": "rolloutPlan",
+          "verb": "POST",
+          "path": "/growth/rollout-plan",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "analytics:read",
+          "auth": "api_key"
+        },
+        {
           "name": "showcaseVerify",
           "verb": "POST",
           "path": "/growth/showcase/:id/verify",

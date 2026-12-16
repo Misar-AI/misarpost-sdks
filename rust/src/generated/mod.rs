@@ -402,6 +402,11 @@ impl<'a> Growth<'a> {
         self.c.request(Method::GET, "/growth/playbooks", query, None).await
     }
 
+    /// POST /growth/rollout-plan — requires API-key scope `analytics:read`.
+    pub async fn rollout_plan(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/growth/rollout-plan", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
     /// POST /growth/showcase/:id/verify — requires API-key scope `posts:write`.
     pub async fn showcase_verify(&self, id: &str, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, &format!("/growth/showcase/{}/verify", enc(id)), query, None).await

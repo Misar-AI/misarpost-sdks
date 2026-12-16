@@ -356,6 +356,12 @@ public sealed class GrowthResource
         return _t.RequestAsync("GET", $"/growth/playbooks", query, null, ct);
     }
 
+    /// <summary>POST /growth/rollout-plan (scope: analytics:read).</summary>
+    public Task<JsonElement> RolloutPlan(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/growth/rollout-plan", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
     /// <summary>POST /growth/showcase/:id/verify (scope: posts:write).</summary>
     public Task<JsonElement> ShowcaseVerify(string id, IDictionary<string, string>? query = null, CancellationToken ct = default)
     {

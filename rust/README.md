@@ -6,7 +6,7 @@
 [![docs.rs](https://img.shields.io/docsrs/misarpost)](https://docs.rs/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 122 methods · rustls, no OpenSSL**
+**18 resource groups · 123 methods · rustls, no OpenSSL**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -51,7 +51,7 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 | `client.contentripple()` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.drafts()` | `create`, `list` | `posts:write`, `posts:read` |
 | `client.generate()` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `ink`, `local_check`, `local_save`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
-| `client.growth()` | `create_showcase`, `domain_boost`, `list_showcase`, `next_opportunity`, `opportunities`, `overview`, `playbooks`, `showcase_verify`, `url_audit`, `verify_backlinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
+| `client.growth()` | `create_showcase`, `domain_boost`, `list_showcase`, `next_opportunity`, `opportunities`, `overview`, `playbooks`, `rollout_plan`, `showcase_verify`, `url_audit`, `verify_backlinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `client.listings()` | `kit`, `list`, `list_profile`, `update`, `update_profile` | `listings:write`, `listings:read` |
 | `client.media()` | `delete`, `list` | `media:write`, `media:read` |
 | `client.notifications()` | `list`, `read_all`, `update` | `notifications:read`, `notifications:write` |
@@ -192,6 +192,7 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 | `client.growth().opportunities(…)` | `GET /growth/opportunities` | `analytics:read` |
 | `client.growth().overview(…)` | `GET /growth/overview` | `analytics:read` |
 | `client.growth().playbooks(…)` | `GET /growth/playbooks` | `analytics:read` |
+| `client.growth().rollout_plan(…)` | `POST /growth/rollout-plan` | `analytics:read` |
 | `client.growth().showcase_verify(…)` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `client.growth().url_audit(…)` | `POST /growth/url-audit` | `analytics:read` |
 | `client.growth().verify_backlinks(…)` | `POST /growth/verify-backlinks` | `analytics:read` |

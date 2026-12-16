@@ -98,6 +98,18 @@ final class GrowthResource
     }
 
     /**
+     * POST /growth/rollout-plan (scope: analytics:read).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function rolloutPlan(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/growth/rollout-plan', $query, $body);
+    }
+
+    /**
      * POST /growth/showcase/:id/verify (scope: posts:write).
      *
      * @param array<string, mixed> $query

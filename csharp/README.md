@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 122 async methods · System.Text.Json, no other dependencies**
+**18 resource groups · 123 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -54,7 +54,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
 | `post.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write`, `posts:read` |
-| `post.Growth` | `CreateShowcase`, `DomainBoost`, `ListShowcase`, `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks`, `ShowcaseVerify`, `UrlAudit`, `VerifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
+| `post.Growth` | `CreateShowcase`, `DomainBoost`, `ListShowcase`, `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks`, `RolloutPlan`, `ShowcaseVerify`, `UrlAudit`, `VerifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `post.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `post.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `post.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
@@ -187,6 +187,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Growth.Opportunities(…)` | `GET /growth/opportunities` | `analytics:read` |
 | `post.Growth.Overview(…)` | `GET /growth/overview` | `analytics:read` |
 | `post.Growth.Playbooks(…)` | `GET /growth/playbooks` | `analytics:read` |
+| `post.Growth.RolloutPlan(…)` | `POST /growth/rollout-plan` | `analytics:read` |
 | `post.Growth.ShowcaseVerify(…)` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `post.Growth.UrlAudit(…)` | `POST /growth/url-audit` | `analytics:read` |
 | `post.Growth.VerifyBacklinks(…)` | `POST /growth/verify-backlinks` | `analytics:read` |

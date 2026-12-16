@@ -5,7 +5,7 @@
 [![Packagist](https://img.shields.io/packagist/v/misarai/misarpost-php)](https://packagist.org/packages/misarai/misarpost-php)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 122 methods · PSR-4, zero dependencies**
+**18 resource groups · 123 methods · PSR-4, zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -46,7 +46,7 @@ $post = new Client(getenv('MISARPOST_API_KEY'));
 | `$post->contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `$post->drafts` | `create`, `list` | `posts:write`, `posts:read` |
 | `$post->generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `ink`, `localCheck`, `localSave`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
-| `$post->growth` | `createShowcase`, `domainBoost`, `listShowcase`, `nextOpportunity`, `opportunities`, `overview`, `playbooks`, `showcaseVerify`, `urlAudit`, `verifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
+| `$post->growth` | `createShowcase`, `domainBoost`, `listShowcase`, `nextOpportunity`, `opportunities`, `overview`, `playbooks`, `rolloutPlan`, `showcaseVerify`, `urlAudit`, `verifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `$post->listings` | `kit`, `list`, `listProfile`, `update`, `updateProfile` | `listings:write`, `listings:read` |
 | `$post->media` | `delete`, `list` | `media:write`, `media:read` |
 | `$post->notifications` | `list`, `readAll`, `update` | `notifications:read`, `notifications:write` |
@@ -182,6 +182,7 @@ $ok = Webhooks::verifyWebhookSignature($secret, file_get_contents('php://input')
 | `$post->growth->opportunities()` | `GET /growth/opportunities` | `analytics:read` |
 | `$post->growth->overview()` | `GET /growth/overview` | `analytics:read` |
 | `$post->growth->playbooks()` | `GET /growth/playbooks` | `analytics:read` |
+| `$post->growth->rolloutPlan()` | `POST /growth/rollout-plan` | `analytics:read` |
 | `$post->growth->showcaseVerify()` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `$post->growth->urlAudit()` | `POST /growth/url-audit` | `analytics:read` |
 | `$post->growth->verifyBacklinks()` | `POST /growth/verify-backlinks` | `analytics:read` |
