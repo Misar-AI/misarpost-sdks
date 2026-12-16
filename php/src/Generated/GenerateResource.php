@@ -31,6 +31,18 @@ final class GenerateResource
     }
 
     /**
+     * POST /generate/audio (scope: generate:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function audio(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/generate/audio', $query, $body);
+    }
+
+    /**
      * POST /generate (scope: generate:write).
      *
      * @param array<string, mixed> $body
@@ -87,6 +99,18 @@ final class GenerateResource
     public function imageLocal(array $query = []): array
     {
         return $this->t->request('POST', '/generate/image/local', $query);
+    }
+
+    /**
+     * POST /generate/ink (scope: generate:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function ink(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/generate/ink', $query, $body);
     }
 
     /**

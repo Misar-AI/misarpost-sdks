@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 113 commands · zero dependencies**
+**18 resource groups · 115 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -81,11 +81,13 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost drafts create --body '{…}'` | `POST /drafts` | `posts:write` |
 | `misarpost drafts list` | `GET /drafts` | `posts:read` |
 | `misarpost generate adapt --body '{…}'` | `POST /generate/adapt` | `generate:write` |
+| `misarpost generate audio --body '{…}'` | `POST /generate/audio` | `generate:write` |
 | `misarpost generate create --body '{…}'` | `POST /generate` | `generate:write` |
 | `misarpost generate enhance --body '{…}'` | `POST /generate/enhance` | `generate:write` |
 | `misarpost generate hashtags --body '{…}'` | `POST /generate/hashtags` | `generate:write` |
 | `misarpost generate image --body '{…}'` | `POST /generate/image` | `generate:write` |
 | `misarpost generate image-local` | `POST /generate/image/local` | `generate:write` |
+| `misarpost generate ink --body '{…}'` | `POST /generate/ink` | `generate:write` |
 | `misarpost generate local-check --body '{…}'` | `POST /generate/local-check` | `generate:write` |
 | `misarpost generate local-save --body '{…}'` | `POST /generate/local-save` | `generate:write` |
 | `misarpost generate optimize` | `GET /generate/optimize` | `generate:write` |

@@ -197,6 +197,11 @@ module MisarPost
         @transport.request("POST", "/generate/adapt", query: query, body: Transport.body(body, fields))
       end
 
+      # POST /generate/audio (scope: generate:write)
+      def audio(body = {}, query: nil, **fields)
+        @transport.request("POST", "/generate/audio", query: query, body: Transport.body(body, fields))
+      end
+
       # POST /generate (scope: generate:write)
       def create(body = {}, query: nil, **fields)
         @transport.request("POST", "/generate", query: query, body: Transport.body(body, fields))
@@ -220,6 +225,11 @@ module MisarPost
       # POST /generate/image/local (scope: generate:write)
       def image_local(query: nil)
         @transport.request("POST", "/generate/image/local", query: query)
+      end
+
+      # POST /generate/ink (scope: generate:write)
+      def ink(body = {}, query: nil, **fields)
+        @transport.request("POST", "/generate/ink", query: query, body: Transport.body(body, fields))
       end
 
       # POST /generate/local-check (scope: generate:write)

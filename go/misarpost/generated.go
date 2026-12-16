@@ -239,6 +239,11 @@ func (s *GenerateService) Adapt(ctx context.Context, body map[string]any, query 
 	return s.c.Do(ctx, "POST", "/generate/adapt", query, bodyOrEmpty(body))
 }
 
+// Audio calls POST /generate/audio (scope: generate:write).
+func (s *GenerateService) Audio(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/generate/audio", query, bodyOrEmpty(body))
+}
+
 // Create calls POST /generate (scope: generate:write).
 func (s *GenerateService) Create(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "POST", "/generate", query, bodyOrEmpty(body))
@@ -262,6 +267,11 @@ func (s *GenerateService) Image(ctx context.Context, body map[string]any, query 
 // ImageLocal calls POST /generate/image/local (scope: generate:write).
 func (s *GenerateService) ImageLocal(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "POST", "/generate/image/local", query, nil)
+}
+
+// Ink calls POST /generate/ink (scope: generate:write).
+func (s *GenerateService) Ink(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/generate/ink", query, bodyOrEmpty(body))
 }
 
 // LocalCheck calls POST /generate/local-check (scope: generate:write).

@@ -5,7 +5,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/io.misar/misarpost-kotlin)](https://central.sonatype.com/artifact/io.misar/misarpost-kotlin)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 113 suspend methods · java.net.http + Jackson**
+**18 resource groups · 115 suspend methods · java.net.http + Jackson**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -55,7 +55,7 @@ val post = MisarPostClient(System.getenv("MISARPOST_API_KEY"))
 | `post.connections` | `channelAccess`, `list`, `plugs`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
-| `post.generate` | `adapt`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `localCheck`, `localSave`, `optimize`, `plan` | `generate:write` |
+| `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `ink`, `localCheck`, `localSave`, `optimize`, `plan` | `generate:write` |
 | `post.growth` | `nextOpportunity`, `opportunities`, `overview`, `playbooks` | `analytics:read` |
 | `post.listings` | `kit`, `list`, `listProfile`, `update`, `updateProfile` | `listings:write`, `listings:read` |
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
@@ -164,11 +164,13 @@ val ok = Webhooks.verifyWebhookSignature(secret, rawBody, request.getHeader(Webh
 | `post.drafts.create(…)` | `POST /drafts` | `posts:write` |
 | `post.drafts.list(…)` | `GET /drafts` | `posts:read` |
 | `post.generate.adapt(…)` | `POST /generate/adapt` | `generate:write` |
+| `post.generate.audio(…)` | `POST /generate/audio` | `generate:write` |
 | `post.generate.create(…)` | `POST /generate` | `generate:write` |
 | `post.generate.enhance(…)` | `POST /generate/enhance` | `generate:write` |
 | `post.generate.hashtags(…)` | `POST /generate/hashtags` | `generate:write` |
 | `post.generate.image(…)` | `POST /generate/image` | `generate:write` |
 | `post.generate.imageLocal(…)` | `POST /generate/image/local` | `generate:write` |
+| `post.generate.ink(…)` | `POST /generate/ink` | `generate:write` |
 | `post.generate.localCheck(…)` | `POST /generate/local-check` | `generate:write` |
 | `post.generate.localSave(…)` | `POST /generate/local-save` | `generate:write` |
 | `post.generate.optimize(…)` | `GET /generate/optimize` | `generate:write` |

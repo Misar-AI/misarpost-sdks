@@ -426,6 +426,17 @@
           "auth": "api_key"
         },
         {
+          "name": "audio",
+          "verb": "POST",
+          "path": "/generate/audio",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
           "name": "create",
           "verb": "POST",
           "path": "/generate",
@@ -477,6 +488,17 @@
           "requiredQuery": [],
           "queryParams": [],
           "hasBody": false,
+          "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "ink",
+          "verb": "POST",
+          "path": "/generate/ink",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
           "scope": "generate:write",
           "auth": "api_key"
         },

@@ -144,6 +144,10 @@ class GenerateResource(private val t: Transport) {
     suspend fun adapt(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("POST", "/generate/adapt", query, body)
 
+    /** POST /generate/audio — requires API-key scope `generate:write`. */
+    suspend fun audio(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/generate/audio", query, body)
+
     /** POST /generate — requires API-key scope `generate:write`. */
     suspend fun create(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("POST", "/generate", query, body)
@@ -163,6 +167,10 @@ class GenerateResource(private val t: Transport) {
     /** POST /generate/image/local — requires API-key scope `generate:write`. */
     suspend fun imageLocal(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("POST", "/generate/image/local", query, null)
+
+    /** POST /generate/ink — requires API-key scope `generate:write`. */
+    suspend fun ink(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/generate/ink", query, body)
 
     /** POST /generate/local-check — requires API-key scope `generate:write`. */
     suspend fun localCheck(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =

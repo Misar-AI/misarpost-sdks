@@ -178,6 +178,11 @@ export class GenerateResource {
     return this.t.request<T>("POST", `/generate/adapt`, { query: query, body, options });
   }
 
+  /** POST /generate/audio — requires API-key scope `generate:write`. */
+  audio<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/generate/audio`, { query: query, body, options });
+  }
+
   /** POST /generate — requires API-key scope `generate:write`. */
   create<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("POST", `/generate`, { query: query, body, options });
@@ -201,6 +206,11 @@ export class GenerateResource {
   /** POST /generate/image/local — requires API-key scope `generate:write`. */
   imageLocal<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("POST", `/generate/image/local`, { query: query, options });
+  }
+
+  /** POST /generate/ink — requires API-key scope `generate:write`. */
+  ink<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/generate/ink`, { query: query, body, options });
   }
 
   /** POST /generate/local-check — requires API-key scope `generate:write`. */

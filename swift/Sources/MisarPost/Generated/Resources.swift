@@ -184,6 +184,11 @@ public struct GenerateResource {
         return try await t.request("POST", "/generate/adapt", query: query, body: body)
     }
 
+    /// POST /generate/audio — requires API-key scope `generate:write`.
+    public func audio(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/generate/audio", query: query, body: body)
+    }
+
     /// POST /generate — requires API-key scope `generate:write`.
     public func create(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("POST", "/generate", query: query, body: body)
@@ -207,6 +212,11 @@ public struct GenerateResource {
     /// POST /generate/image/local — requires API-key scope `generate:write`.
     public func imageLocal(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("POST", "/generate/image/local", query: query)
+    }
+
+    /// POST /generate/ink — requires API-key scope `generate:write`.
+    public func ink(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/generate/ink", query: query, body: body)
     }
 
     /// POST /generate/local-check — requires API-key scope `generate:write`.

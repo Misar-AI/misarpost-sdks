@@ -166,6 +166,10 @@ class GenerateResource {
   Future<Map<String, dynamic>> adapt({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
       _t.request('POST', '/generate/adapt', query: query, body: body ?? const <String, dynamic>{});
 
+  /// POST /generate/audio — requires API-key scope `generate:write`.
+  Future<Map<String, dynamic>> audio({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/generate/audio', query: query, body: body ?? const <String, dynamic>{});
+
   /// POST /generate — requires API-key scope `generate:write`.
   Future<Map<String, dynamic>> create({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
       _t.request('POST', '/generate', query: query, body: body ?? const <String, dynamic>{});
@@ -185,6 +189,10 @@ class GenerateResource {
   /// POST /generate/image/local — requires API-key scope `generate:write`.
   Future<Map<String, dynamic>> imageLocal({Map<String, dynamic>? query}) =>
       _t.request('POST', '/generate/image/local', query: query);
+
+  /// POST /generate/ink — requires API-key scope `generate:write`.
+  Future<Map<String, dynamic>> ink({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/generate/ink', query: query, body: body ?? const <String, dynamic>{});
 
   /// POST /generate/local-check — requires API-key scope `generate:write`.
   Future<Map<String, dynamic>> localCheck({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>

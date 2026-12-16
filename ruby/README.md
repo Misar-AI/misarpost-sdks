@@ -5,7 +5,7 @@
 [![Gem](https://img.shields.io/gem/v/misarpost)](https://rubygems.org/gems/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 113 methods · zero runtime dependencies**
+**18 resource groups · 115 methods · zero runtime dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -53,7 +53,7 @@ post = MisarPost::Client.new(ENV.fetch("MISARPOST_API_KEY"))
 | `post.connections` | `channel_access`, `list`, `plugs`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
-| `post.generate` | `adapt`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `local_check`, `local_save`, `optimize`, `plan` | `generate:write` |
+| `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `ink`, `local_check`, `local_save`, `optimize`, `plan` | `generate:write` |
 | `post.growth` | `next_opportunity`, `opportunities`, `overview`, `playbooks` | `analytics:read` |
 | `post.listings` | `kit`, `list`, `list_profile`, `update`, `update_profile` | `listings:write`, `listings:read` |
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
@@ -163,11 +163,13 @@ ok = MisarPost.verify_webhook_signature(secret, request.raw_post, request.header
 | `post.drafts.create` | `POST /drafts` | `posts:write` |
 | `post.drafts.list` | `GET /drafts` | `posts:read` |
 | `post.generate.adapt` | `POST /generate/adapt` | `generate:write` |
+| `post.generate.audio` | `POST /generate/audio` | `generate:write` |
 | `post.generate.create` | `POST /generate` | `generate:write` |
 | `post.generate.enhance` | `POST /generate/enhance` | `generate:write` |
 | `post.generate.hashtags` | `POST /generate/hashtags` | `generate:write` |
 | `post.generate.image` | `POST /generate/image` | `generate:write` |
 | `post.generate.image_local` | `POST /generate/image/local` | `generate:write` |
+| `post.generate.ink` | `POST /generate/ink` | `generate:write` |
 | `post.generate.local_check` | `POST /generate/local-check` | `generate:write` |
 | `post.generate.local_save` | `POST /generate/local-save` | `generate:write` |
 | `post.generate.optimize` | `GET /generate/optimize` | `generate:write` |

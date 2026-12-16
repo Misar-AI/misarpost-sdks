@@ -234,6 +234,12 @@ public sealed class GenerateResource
         return _t.RequestAsync("POST", $"/generate/adapt", query, body ?? new Dictionary<string, object>(), ct);
     }
 
+    /// <summary>POST /generate/audio (scope: generate:write).</summary>
+    public Task<JsonElement> Audio(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/generate/audio", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
     /// <summary>POST /generate (scope: generate:write).</summary>
     public Task<JsonElement> Create(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
@@ -262,6 +268,12 @@ public sealed class GenerateResource
     public Task<JsonElement> ImageLocal(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("POST", $"/generate/image/local", query, null, ct);
+    }
+
+    /// <summary>POST /generate/ink (scope: generate:write).</summary>
+    public Task<JsonElement> Ink(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/generate/ink", query, body ?? new Dictionary<string, object>(), ct);
     }
 
     /// <summary>POST /generate/local-check (scope: generate:write).</summary>

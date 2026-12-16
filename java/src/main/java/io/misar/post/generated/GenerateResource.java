@@ -33,6 +33,21 @@ public final class GenerateResource {
         return adapt(null, null);
     }
 
+    /** POST /generate/audio (scope: generate:write). */
+    public Map<String, Object> audio(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/generate/audio", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /generate/audio (scope: generate:write). */
+    public Map<String, Object> audio(Map<String, Object> body) {
+        return audio(body, null);
+    }
+
+    /** POST /generate/audio (scope: generate:write), with an empty body. */
+    public Map<String, Object> audio() {
+        return audio(null, null);
+    }
+
     /** POST /generate (scope: generate:write). */
     public Map<String, Object> create(Map<String, Object> body, Map<String, Object> query) {
         return t.request("POST", "/generate", query, body == null ? new LinkedHashMap<>() : body);
@@ -101,6 +116,21 @@ public final class GenerateResource {
     /** POST /generate/image/local (scope: generate:write). */
     public Map<String, Object> imageLocal() {
         return imageLocal(null);
+    }
+
+    /** POST /generate/ink (scope: generate:write). */
+    public Map<String, Object> ink(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/generate/ink", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /generate/ink (scope: generate:write). */
+    public Map<String, Object> ink(Map<String, Object> body) {
+        return ink(body, null);
+    }
+
+    /** POST /generate/ink (scope: generate:write), with an empty body. */
+    public Map<String, Object> ink() {
+        return ink(null, null);
     }
 
     /** POST /generate/local-check (scope: generate:write). */

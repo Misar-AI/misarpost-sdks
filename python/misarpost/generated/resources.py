@@ -291,6 +291,14 @@ class GenerateResource:
         """POST /generate/adapt (scope: generate:write) — async."""
         return await self._t.arequest("POST", f"/generate/adapt", params=query, json=body if body is not None else {})
 
+    def audio(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/audio (scope: generate:write)."""
+        return self._t.request("POST", f"/generate/audio", params=query, json=body if body is not None else {})
+
+    async def aaudio(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/audio (scope: generate:write) — async."""
+        return await self._t.arequest("POST", f"/generate/audio", params=query, json=body if body is not None else {})
+
     def create(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /generate (scope: generate:write)."""
         return self._t.request("POST", f"/generate", params=query, json=body if body is not None else {})
@@ -330,6 +338,14 @@ class GenerateResource:
     async def aimage_local(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /generate/image/local (scope: generate:write) — async."""
         return await self._t.arequest("POST", f"/generate/image/local", params=query)
+
+    def ink(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/ink (scope: generate:write)."""
+        return self._t.request("POST", f"/generate/ink", params=query, json=body if body is not None else {})
+
+    async def aink(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /generate/ink (scope: generate:write) — async."""
+        return await self._t.arequest("POST", f"/generate/ink", params=query, json=body if body is not None else {})
 
     def local_check(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /generate/local-check (scope: generate:write)."""

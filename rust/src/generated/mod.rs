@@ -299,6 +299,11 @@ impl<'a> Generate<'a> {
         self.c.request(Method::POST, "/generate/adapt", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 
+    /// POST /generate/audio — requires API-key scope `generate:write`.
+    pub async fn audio(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/generate/audio", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
     /// POST /generate — requires API-key scope `generate:write`.
     pub async fn create(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, "/generate", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
@@ -322,6 +327,11 @@ impl<'a> Generate<'a> {
     /// POST /generate/image/local — requires API-key scope `generate:write`.
     pub async fn image_local(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, "/generate/image/local", query, None).await
+    }
+
+    /// POST /generate/ink — requires API-key scope `generate:write`.
+    pub async fn ink(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/generate/ink", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 
     /// POST /generate/local-check — requires API-key scope `generate:write`.

@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 113 methods · zero dependencies**
+**18 resource groups · 115 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -47,7 +47,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
-| `client.Generate` | `Adapt`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
+| `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Optimize`, `Plan` | `generate:write` |
 | `client.Growth` | `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks` | `analytics:read` |
 | `client.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
 | `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
@@ -165,11 +165,13 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Drafts.Create(ctx, …)` | `POST /drafts` | `posts:write` |
 | `client.Drafts.List(ctx, …)` | `GET /drafts` | `posts:read` |
 | `client.Generate.Adapt(ctx, …)` | `POST /generate/adapt` | `generate:write` |
+| `client.Generate.Audio(ctx, …)` | `POST /generate/audio` | `generate:write` |
 | `client.Generate.Create(ctx, …)` | `POST /generate` | `generate:write` |
 | `client.Generate.Enhance(ctx, …)` | `POST /generate/enhance` | `generate:write` |
 | `client.Generate.Hashtags(ctx, …)` | `POST /generate/hashtags` | `generate:write` |
 | `client.Generate.Image(ctx, …)` | `POST /generate/image` | `generate:write` |
 | `client.Generate.ImageLocal(ctx, …)` | `POST /generate/image/local` | `generate:write` |
+| `client.Generate.Ink(ctx, …)` | `POST /generate/ink` | `generate:write` |
 | `client.Generate.LocalCheck(ctx, …)` | `POST /generate/local-check` | `generate:write` |
 | `client.Generate.LocalSave(ctx, …)` | `POST /generate/local-save` | `generate:write` |
 | `client.Generate.Optimize(ctx, …)` | `GET /generate/optimize` | `generate:write` |

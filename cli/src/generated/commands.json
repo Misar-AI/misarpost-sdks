@@ -427,6 +427,19 @@
   {
     "resource": "generate",
     "resourceKebab": "generate",
+    "method": "audio",
+    "command": "audio",
+    "verb": "POST",
+    "path": "/generate/audio",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "generate",
+    "resourceKebab": "generate",
     "method": "create",
     "command": "create",
     "verb": "POST",
@@ -487,6 +500,19 @@
     "requiredQuery": [],
     "queryParams": [],
     "hasBody": false,
+    "scope": "generate:write"
+  },
+  {
+    "resource": "generate",
+    "resourceKebab": "generate",
+    "method": "ink",
+    "command": "ink",
+    "verb": "POST",
+    "path": "/generate/ink",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
     "scope": "generate:write"
   },
   {
