@@ -195,9 +195,17 @@ class GenerateResource(private val t: Transport) {
 
 /** The `growth` resource group. */
 class GrowthResource(private val t: Transport) {
+    /** POST /growth/showcase — requires API-key scope `posts:write`. */
+    suspend fun createShowcase(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/growth/showcase", query, body)
+
     /** POST /growth/domain-boost — requires API-key scope `generate:write`. */
     suspend fun domainBoost(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("POST", "/growth/domain-boost", query, body)
+
+    /** GET /growth/showcase — requires API-key scope `posts:read`. */
+    suspend fun listShowcase(query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("GET", "/growth/showcase", query, null)
 
     /** GET /growth/next-opportunity — requires API-key scope `analytics:read`. */
     suspend fun nextOpportunity(query: Map<String, Any?>? = null): Map<String, Any?> =
@@ -214,6 +222,10 @@ class GrowthResource(private val t: Transport) {
     /** GET /growth/playbooks — requires API-key scope `analytics:read`. */
     suspend fun playbooks(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/growth/playbooks", query, null)
+
+    /** POST /growth/showcase/:id/verify — requires API-key scope `posts:write`. */
+    suspend fun showcaseVerify(id: String, query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/growth/showcase/${Transport.enc(id)}/verify", query, null)
 
     /** POST /growth/url-audit — requires API-key scope `analytics:read`. */
     suspend fun urlAudit(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =

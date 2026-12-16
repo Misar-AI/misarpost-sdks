@@ -314,10 +314,22 @@ public sealed class GrowthResource
 
     public GrowthResource(Transport t) => _t = t;
 
+    /// <summary>POST /growth/showcase (scope: posts:write).</summary>
+    public Task<JsonElement> CreateShowcase(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/growth/showcase", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
     /// <summary>POST /growth/domain-boost (scope: generate:write).</summary>
     public Task<JsonElement> DomainBoost(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("POST", $"/growth/domain-boost", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
+    /// <summary>GET /growth/showcase (scope: posts:read).</summary>
+    public Task<JsonElement> ListShowcase(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/growth/showcase", query, null, ct);
     }
 
     /// <summary>GET /growth/next-opportunity (scope: analytics:read).</summary>
@@ -342,6 +354,12 @@ public sealed class GrowthResource
     public Task<JsonElement> Playbooks(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("GET", $"/growth/playbooks", query, null, ct);
+    }
+
+    /// <summary>POST /growth/showcase/:id/verify (scope: posts:write).</summary>
+    public Task<JsonElement> ShowcaseVerify(string id, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/growth/showcase/{Transport.Enc(id)}/verify", query, null, ct);
     }
 
     /// <summary>POST /growth/url-audit (scope: analytics:read).</summary>

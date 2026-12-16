@@ -588,6 +588,19 @@
   {
     "resource": "growth",
     "resourceKebab": "growth",
+    "method": "createShowcase",
+    "command": "create-showcase",
+    "verb": "POST",
+    "path": "/growth/showcase",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "posts:write"
+  },
+  {
+    "resource": "growth",
+    "resourceKebab": "growth",
     "method": "domainBoost",
     "command": "domain-boost",
     "verb": "POST",
@@ -597,6 +610,19 @@
     "queryParams": [],
     "hasBody": true,
     "scope": "generate:write"
+  },
+  {
+    "resource": "growth",
+    "resourceKebab": "growth",
+    "method": "listShowcase",
+    "command": "list-showcase",
+    "verb": "GET",
+    "path": "/growth/showcase",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "posts:read"
   },
   {
     "resource": "growth",
@@ -651,6 +677,21 @@
     "queryParams": [],
     "hasBody": false,
     "scope": "analytics:read"
+  },
+  {
+    "resource": "growth",
+    "resourceKebab": "growth",
+    "method": "showcaseVerify",
+    "command": "showcase-verify",
+    "verb": "POST",
+    "path": "/growth/showcase/:id/verify",
+    "pathParams": [
+      "id"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "posts:write"
   },
   {
     "resource": "growth",

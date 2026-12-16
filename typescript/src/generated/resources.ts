@@ -242,9 +242,19 @@ export class GenerateResource {
 export class GrowthResource {
   constructor(private readonly t: Transport) {}
 
+  /** POST /growth/showcase — requires API-key scope `posts:write`. */
+  createShowcase<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/growth/showcase`, { query: query, body, options });
+  }
+
   /** POST /growth/domain-boost — requires API-key scope `generate:write`. */
   domainBoost<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("POST", `/growth/domain-boost`, { query: query, body, options });
+  }
+
+  /** GET /growth/showcase — requires API-key scope `posts:read`. */
+  listShowcase<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/growth/showcase`, { query: query, options });
   }
 
   /** GET /growth/next-opportunity — requires API-key scope `analytics:read`. */
@@ -265,6 +275,11 @@ export class GrowthResource {
   /** GET /growth/playbooks — requires API-key scope `analytics:read`. */
   playbooks<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/growth/playbooks`, { query: query, options });
+  }
+
+  /** POST /growth/showcase/:id/verify — requires API-key scope `posts:write`. */
+  showcaseVerify<T = unknown>(id: string, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/growth/showcase/${enc(id)}/verify`, { query: query, options });
   }
 
   /** POST /growth/url-audit — requires API-key scope `analytics:read`. */

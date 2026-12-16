@@ -394,6 +394,14 @@ class GrowthResource:
     def __init__(self, transport: Transport) -> None:
         self._t = transport
 
+    def create_showcase(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/showcase (scope: posts:write)."""
+        return self._t.request("POST", f"/growth/showcase", params=query, json=body if body is not None else {})
+
+    async def acreate_showcase(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/showcase (scope: posts:write) — async."""
+        return await self._t.arequest("POST", f"/growth/showcase", params=query, json=body if body is not None else {})
+
     def domain_boost(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /growth/domain-boost (scope: generate:write)."""
         return self._t.request("POST", f"/growth/domain-boost", params=query, json=body if body is not None else {})
@@ -401,6 +409,14 @@ class GrowthResource:
     async def adomain_boost(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /growth/domain-boost (scope: generate:write) — async."""
         return await self._t.arequest("POST", f"/growth/domain-boost", params=query, json=body if body is not None else {})
+
+    def list_showcase(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /growth/showcase (scope: posts:read)."""
+        return self._t.request("GET", f"/growth/showcase", params=query)
+
+    async def alist_showcase(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /growth/showcase (scope: posts:read) — async."""
+        return await self._t.arequest("GET", f"/growth/showcase", params=query)
 
     def next_opportunity(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /growth/next-opportunity (scope: analytics:read)."""
@@ -433,6 +449,14 @@ class GrowthResource:
     async def aplaybooks(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /growth/playbooks (scope: analytics:read) — async."""
         return await self._t.arequest("GET", f"/growth/playbooks", params=query)
+
+    def showcase_verify(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/showcase/:id/verify (scope: posts:write)."""
+        return self._t.request("POST", f"/growth/showcase/{enc(id)}/verify", params=query)
+
+    async def ashowcase_verify(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /growth/showcase/:id/verify (scope: posts:write) — async."""
+        return await self._t.arequest("POST", f"/growth/showcase/{enc(id)}/verify", params=query)
 
     def url_audit(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """POST /growth/url-audit (scope: analytics:read)."""

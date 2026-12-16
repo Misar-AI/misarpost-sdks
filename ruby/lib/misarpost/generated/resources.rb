@@ -264,9 +264,19 @@ module MisarPost
         @transport = transport
       end
 
+      # POST /growth/showcase (scope: posts:write)
+      def create_showcase(body = {}, query: nil, **fields)
+        @transport.request("POST", "/growth/showcase", query: query, body: Transport.body(body, fields))
+      end
+
       # POST /growth/domain-boost (scope: generate:write)
       def domain_boost(body = {}, query: nil, **fields)
         @transport.request("POST", "/growth/domain-boost", query: query, body: Transport.body(body, fields))
+      end
+
+      # GET /growth/showcase (scope: posts:read)
+      def list_showcase(query: nil)
+        @transport.request("GET", "/growth/showcase", query: query)
       end
 
       # GET /growth/next-opportunity (scope: analytics:read)
@@ -287,6 +297,11 @@ module MisarPost
       # GET /growth/playbooks (scope: analytics:read)
       def playbooks(query: nil)
         @transport.request("GET", "/growth/playbooks", query: query)
+      end
+
+      # POST /growth/showcase/:id/verify (scope: posts:write)
+      def showcase_verify(id, query: nil)
+        @transport.request("POST", "/growth/showcase/#{Transport.enc(id)}/verify", query: query)
       end
 
       # POST /growth/url-audit (scope: analytics:read)

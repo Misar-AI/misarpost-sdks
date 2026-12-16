@@ -304,9 +304,19 @@ type GrowthService struct {
 	c *Client
 }
 
+// CreateShowcase calls POST /growth/showcase (scope: posts:write).
+func (s *GrowthService) CreateShowcase(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/growth/showcase", query, bodyOrEmpty(body))
+}
+
 // DomainBoost calls POST /growth/domain-boost (scope: generate:write).
 func (s *GrowthService) DomainBoost(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "POST", "/growth/domain-boost", query, bodyOrEmpty(body))
+}
+
+// ListShowcase calls GET /growth/showcase (scope: posts:read).
+func (s *GrowthService) ListShowcase(ctx context.Context, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "GET", "/growth/showcase", query, nil)
 }
 
 // NextOpportunity calls GET /growth/next-opportunity (scope: analytics:read).
@@ -327,6 +337,11 @@ func (s *GrowthService) Overview(ctx context.Context, query map[string]string) (
 // Playbooks calls GET /growth/playbooks (scope: analytics:read).
 func (s *GrowthService) Playbooks(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/growth/playbooks", query, nil)
+}
+
+// ShowcaseVerify calls POST /growth/showcase/:id/verify (scope: posts:write).
+func (s *GrowthService) ShowcaseVerify(ctx context.Context, id string, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/growth/showcase/"+enc(id)+"/verify", query, nil)
 }
 
 // UrlAudit calls POST /growth/url-audit (scope: analytics:read).

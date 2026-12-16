@@ -18,6 +18,21 @@ public final class GrowthResource {
         this.t = t;
     }
 
+    /** POST /growth/showcase (scope: posts:write). */
+    public Map<String, Object> createShowcase(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/growth/showcase", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /growth/showcase (scope: posts:write). */
+    public Map<String, Object> createShowcase(Map<String, Object> body) {
+        return createShowcase(body, null);
+    }
+
+    /** POST /growth/showcase (scope: posts:write), with an empty body. */
+    public Map<String, Object> createShowcase() {
+        return createShowcase(null, null);
+    }
+
     /** POST /growth/domain-boost (scope: generate:write). */
     public Map<String, Object> domainBoost(Map<String, Object> body, Map<String, Object> query) {
         return t.request("POST", "/growth/domain-boost", query, body == null ? new LinkedHashMap<>() : body);
@@ -31,6 +46,16 @@ public final class GrowthResource {
     /** POST /growth/domain-boost (scope: generate:write), with an empty body. */
     public Map<String, Object> domainBoost() {
         return domainBoost(null, null);
+    }
+
+    /** GET /growth/showcase (scope: posts:read). */
+    public Map<String, Object> listShowcase(Map<String, Object> query) {
+        return t.request("GET", "/growth/showcase", query, null);
+    }
+
+    /** GET /growth/showcase (scope: posts:read). */
+    public Map<String, Object> listShowcase() {
+        return listShowcase(null);
     }
 
     /** GET /growth/next-opportunity (scope: analytics:read). */
@@ -71,6 +96,16 @@ public final class GrowthResource {
     /** GET /growth/playbooks (scope: analytics:read). */
     public Map<String, Object> playbooks() {
         return playbooks(null);
+    }
+
+    /** POST /growth/showcase/:id/verify (scope: posts:write). */
+    public Map<String, Object> showcaseVerify(String id, Map<String, Object> query) {
+        return t.request("POST", "/growth/showcase/" + Transport.enc(id) + "/verify", query, null);
+    }
+
+    /** POST /growth/showcase/:id/verify (scope: posts:write). */
+    public Map<String, Object> showcaseVerify(String id) {
+        return showcaseVerify(id, null);
     }
 
     /** POST /growth/url-audit (scope: analytics:read). */

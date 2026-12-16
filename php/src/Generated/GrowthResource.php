@@ -19,6 +19,18 @@ final class GrowthResource
     }
 
     /**
+     * POST /growth/showcase (scope: posts:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function createShowcase(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/growth/showcase', $query, $body);
+    }
+
+    /**
      * POST /growth/domain-boost (scope: generate:write).
      *
      * @param array<string, mixed> $body
@@ -28,6 +40,17 @@ final class GrowthResource
     public function domainBoost(array $body = [], array $query = []): array
     {
         return $this->t->request('POST', '/growth/domain-boost', $query, $body);
+    }
+
+    /**
+     * GET /growth/showcase (scope: posts:read).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function listShowcase(array $query = []): array
+    {
+        return $this->t->request('GET', '/growth/showcase', $query);
     }
 
     /**
@@ -72,6 +95,17 @@ final class GrowthResource
     public function playbooks(array $query = []): array
     {
         return $this->t->request('GET', '/growth/playbooks', $query);
+    }
+
+    /**
+     * POST /growth/showcase/:id/verify (scope: posts:write).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function showcaseVerify(string $id, array $query = []): array
+    {
+        return $this->t->request('POST', '/growth/showcase/' . Transport::enc($id) . '/verify', $query);
     }
 
     /**

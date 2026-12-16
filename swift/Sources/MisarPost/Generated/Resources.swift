@@ -249,9 +249,19 @@ public struct GenerateResource {
 public struct GrowthResource {
     let t: Transport
 
+    /// POST /growth/showcase — requires API-key scope `posts:write`.
+    public func createShowcase(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/growth/showcase", query: query, body: body)
+    }
+
     /// POST /growth/domain-boost — requires API-key scope `generate:write`.
     public func domainBoost(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("POST", "/growth/domain-boost", query: query, body: body)
+    }
+
+    /// GET /growth/showcase — requires API-key scope `posts:read`.
+    public func listShowcase(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/growth/showcase", query: query)
     }
 
     /// GET /growth/next-opportunity — requires API-key scope `analytics:read`.
@@ -272,6 +282,11 @@ public struct GrowthResource {
     /// GET /growth/playbooks — requires API-key scope `analytics:read`.
     public func playbooks(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/growth/playbooks", query: query)
+    }
+
+    /// POST /growth/showcase/:id/verify — requires API-key scope `posts:write`.
+    public func showcaseVerify(_ id: String, query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/growth/showcase/\(Transport.enc(id))/verify", query: query)
     }
 
     /// POST /growth/url-audit — requires API-key scope `analytics:read`.

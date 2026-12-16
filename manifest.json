@@ -567,6 +567,17 @@
     "growth": {
       "methods": [
         {
+          "name": "createShowcase",
+          "verb": "POST",
+          "path": "/growth/showcase",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "posts:write",
+          "auth": "api_key"
+        },
+        {
           "name": "domainBoost",
           "verb": "POST",
           "path": "/growth/domain-boost",
@@ -575,6 +586,17 @@
           "queryParams": [],
           "hasBody": true,
           "scope": "generate:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "listShowcase",
+          "verb": "GET",
+          "path": "/growth/showcase",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "posts:read",
           "auth": "api_key"
         },
         {
@@ -621,6 +643,19 @@
           "queryParams": [],
           "hasBody": false,
           "scope": "analytics:read",
+          "auth": "api_key"
+        },
+        {
+          "name": "showcaseVerify",
+          "verb": "POST",
+          "path": "/growth/showcase/:id/verify",
+          "pathParams": [
+            "id"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "posts:write",
           "auth": "api_key"
         },
         {

@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 119 commands · zero dependencies**
+**18 resource groups · 122 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -93,11 +93,14 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost generate models` | `GET /generate/models` | `posts:read` |
 | `misarpost generate optimize` | `GET /generate/optimize` | `generate:write` |
 | `misarpost generate plan --body '{…}'` | `POST /generate/plan` | `generate:write` |
+| `misarpost growth create-showcase --body '{…}'` | `POST /growth/showcase` | `posts:write` |
 | `misarpost growth domain-boost --body '{…}'` | `POST /growth/domain-boost` | `generate:write` |
+| `misarpost growth list-showcase` | `GET /growth/showcase` | `posts:read` |
 | `misarpost growth next-opportunity` | `GET /growth/next-opportunity` | `analytics:read` |
 | `misarpost growth opportunities` | `GET /growth/opportunities` | `analytics:read` |
 | `misarpost growth overview` | `GET /growth/overview` | `analytics:read` |
 | `misarpost growth playbooks` | `GET /growth/playbooks` | `analytics:read` |
+| `misarpost growth showcase-verify <id>` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `misarpost growth url-audit --body '{…}'` | `POST /growth/url-audit` | `analytics:read` |
 | `misarpost growth verify-backlinks --body '{…}'` | `POST /growth/verify-backlinks` | `analytics:read` |
 | `misarpost listings kit <slug>` | `POST /listings/:slug/kit` | `listings:write` |

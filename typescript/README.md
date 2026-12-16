@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/sdk)](https://www.npmjs.com/package/@misarpost/sdk)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 119 methods · ESM + CJS · zero runtime dependencies**
+**18 resource groups · 122 methods · ESM + CJS · zero runtime dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -68,7 +68,7 @@ Every group the client exposes, every method on it, and the scope a key needs.
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
 | `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `ink`, `localCheck`, `localSave`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
-| `post.growth` | `domainBoost`, `nextOpportunity`, `opportunities`, `overview`, `playbooks`, `urlAudit`, `verifyBacklinks` | `generate:write`, `analytics:read` |
+| `post.growth` | `createShowcase`, `domainBoost`, `listShowcase`, `nextOpportunity`, `opportunities`, `overview`, `playbooks`, `showcaseVerify`, `urlAudit`, `verifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `post.listings` | `kit`, `list`, `listProfile`, `update`, `updateProfile` | `listings:write`, `listings:read` |
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `readAll`, `update` | `notifications:read`, `notifications:write` |
@@ -209,11 +209,14 @@ const ok = await verifyWebhookSignature(secret, rawBody, req.headers.get("x-misa
 | `post.generate.models()` | `GET /generate/models` | `posts:read` |
 | `post.generate.optimize()` | `GET /generate/optimize` | `generate:write` |
 | `post.generate.plan()` | `POST /generate/plan` | `generate:write` |
+| `post.growth.createShowcase()` | `POST /growth/showcase` | `posts:write` |
 | `post.growth.domainBoost()` | `POST /growth/domain-boost` | `generate:write` |
+| `post.growth.listShowcase()` | `GET /growth/showcase` | `posts:read` |
 | `post.growth.nextOpportunity()` | `GET /growth/next-opportunity` | `analytics:read` |
 | `post.growth.opportunities()` | `GET /growth/opportunities` | `analytics:read` |
 | `post.growth.overview()` | `GET /growth/overview` | `analytics:read` |
 | `post.growth.playbooks()` | `GET /growth/playbooks` | `analytics:read` |
+| `post.growth.showcaseVerify()` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `post.growth.urlAudit()` | `POST /growth/url-audit` | `analytics:read` |
 | `post.growth.verifyBacklinks()` | `POST /growth/verify-backlinks` | `analytics:read` |
 | `post.listings.kit()` | `POST /listings/:slug/kit` | `listings:write` |

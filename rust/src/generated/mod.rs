@@ -367,9 +367,19 @@ pub struct Growth<'a> {
 }
 
 impl<'a> Growth<'a> {
+    /// POST /growth/showcase — requires API-key scope `posts:write`.
+    pub async fn create_showcase(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/growth/showcase", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
     /// POST /growth/domain-boost — requires API-key scope `generate:write`.
     pub async fn domain_boost(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, "/growth/domain-boost", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
+    /// GET /growth/showcase — requires API-key scope `posts:read`.
+    pub async fn list_showcase(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, "/growth/showcase", query, None).await
     }
 
     /// GET /growth/next-opportunity — requires API-key scope `analytics:read`.
@@ -390,6 +400,11 @@ impl<'a> Growth<'a> {
     /// GET /growth/playbooks — requires API-key scope `analytics:read`.
     pub async fn playbooks(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/growth/playbooks", query, None).await
+    }
+
+    /// POST /growth/showcase/:id/verify — requires API-key scope `posts:write`.
+    pub async fn showcase_verify(&self, id: &str, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, &format!("/growth/showcase/{}/verify", enc(id)), query, None).await
     }
 
     /// POST /growth/url-audit — requires API-key scope `analytics:read`.
