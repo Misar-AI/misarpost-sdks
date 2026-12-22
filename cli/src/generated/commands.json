@@ -1125,6 +1125,21 @@
   {
     "resource": "posts",
     "resourceKebab": "posts",
+    "method": "get",
+    "command": "get",
+    "verb": "GET",
+    "path": "/posts/:id",
+    "pathParams": [
+      "id"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "posts:read"
+  },
+  {
+    "resource": "posts",
+    "resourceKebab": "posts",
     "method": "list",
     "command": "list",
     "verb": "GET",

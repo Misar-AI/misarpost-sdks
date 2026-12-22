@@ -588,6 +588,12 @@ public sealed class PostsResource
         return _t.RequestAsync("DELETE", $"/posts/{Transport.Enc(id)}", query, null, ct);
     }
 
+    /// <summary>GET /posts/:id (scope: posts:read).</summary>
+    public Task<JsonElement> Get(string id, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/posts/{Transport.Enc(id)}", query, null, ct);
+    }
+
     /// <summary>GET /posts (scope: posts:read).</summary>
     public Task<JsonElement> List(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {

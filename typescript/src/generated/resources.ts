@@ -457,6 +457,11 @@ export class PostsResource {
     return this.t.request<T>("DELETE", `/posts/${enc(id)}`, { query: query, options });
   }
 
+  /** GET /posts/:id — requires API-key scope `posts:read`. */
+  get<T = unknown>(id: string, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/posts/${enc(id)}`, { query: query, options });
+  }
+
   /** GET /posts — requires API-key scope `posts:read`. */
   list<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/posts`, { query: query, options });

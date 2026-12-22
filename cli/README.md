@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 123 commands · zero dependencies**
+**18 resource groups · 124 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -132,6 +132,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost posts calendar` | `GET /calendar` | `posts:read` |
 | `misarpost posts cancel --body '{…}'` | `DELETE /posts` | `posts:write` |
 | `misarpost posts delete <id>` | `DELETE /posts/:id` | `posts:write` |
+| `misarpost posts get <id>` | `GET /posts/:id` | `posts:read` |
 | `misarpost posts list` | `GET /posts` | `posts:read` |
 | `misarpost posts reply <id> --body '{…}'` | `POST /posts/:id/reply` | `posts:write` |
 | `misarpost posts retry <id>` | `POST /posts/:id/retry` | `posts:write` |

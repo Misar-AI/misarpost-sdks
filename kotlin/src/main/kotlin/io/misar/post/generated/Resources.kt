@@ -366,6 +366,10 @@ class PostsResource(private val t: Transport) {
     suspend fun delete(id: String, query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("DELETE", "/posts/${Transport.enc(id)}", query, null)
 
+    /** GET /posts/:id — requires API-key scope `posts:read`. */
+    suspend fun get(id: String, query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("GET", "/posts/${Transport.enc(id)}", query, null)
+
     /** GET /posts — requires API-key scope `posts:read`. */
     suspend fun list(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/posts", query, null)

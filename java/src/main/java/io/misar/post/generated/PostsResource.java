@@ -53,6 +53,16 @@ public final class PostsResource {
         return delete(id, null);
     }
 
+    /** GET /posts/:id (scope: posts:read). */
+    public Map<String, Object> get(String id, Map<String, Object> query) {
+        return t.request("GET", "/posts/" + Transport.enc(id), query, null);
+    }
+
+    /** GET /posts/:id (scope: posts:read). */
+    public Map<String, Object> get(String id) {
+        return get(id, null);
+    }
+
     /** GET /posts (scope: posts:read). */
     public Map<String, Object> list(Map<String, Object> query) {
         return t.request("GET", "/posts", query, null);

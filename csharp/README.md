@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 123 async methods · System.Text.Json, no other dependencies**
+**18 resource groups · 124 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -59,7 +59,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | `post.Media` | `Delete`, `List` | `media:write`, `media:read` |
 | `post.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
 | `post.Personaforge` | `ApproveReplies`, `Bio`, `CreateCompetitors`, `CreatePersona`, `CreateReplies`, `CreateVoice`, `DeletePersona`, `Generate`, `GetPersona`, `GetVoice`, `ListCompetitors`, `ListPersonas`, `ListReplies`, `PersonaStatus`, `UpdatePersona` | `personas:write`, `generate:write`, `personas:read` |
-| `post.Posts` | `Calendar`, `Cancel`, `Delete`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
+| `post.Posts` | `Calendar`, `Cancel`, `Delete`, `Get`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.PostTags` | `Create`, `Delete`, `List`, `Update` | `posts:write`, `posts:read` |
 | `post.PostTemplates` | `Create`, `Delete`, `Get`, `List`, `Update` | `posts:write`, `posts:read` |
 | `post.Trendpulse` | `CreatePlatformContent`, `Digest`, `Fetch`, `Hooks`, `List`, `ListPlatformContent`, `Performance`, `Pipeline`, `Refresh`, `UsePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
@@ -219,6 +219,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Posts.Calendar(…)` | `GET /calendar` | `posts:read` |
 | `post.Posts.Cancel(…)` | `DELETE /posts` | `posts:write` |
 | `post.Posts.Delete(…)` | `DELETE /posts/:id` | `posts:write` |
+| `post.Posts.Get(…)` | `GET /posts/:id` | `posts:read` |
 | `post.Posts.List(…)` | `GET /posts` | `posts:read` |
 | `post.Posts.Reply(…)` | `POST /posts/:id/reply` | `posts:write` |
 | `post.Posts.Retry(…)` | `POST /posts/:id/retry` | `posts:write` |

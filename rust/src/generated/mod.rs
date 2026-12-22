@@ -602,6 +602,11 @@ impl<'a> Posts<'a> {
         self.c.request(Method::DELETE, &format!("/posts/{}", enc(id)), query, None).await
     }
 
+    /// GET /posts/:id — requires API-key scope `posts:read`.
+    pub async fn get(&self, id: &str, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, &format!("/posts/{}", enc(id)), query, None).await
+    }
+
     /// GET /posts — requires API-key scope `posts:read`.
     pub async fn list(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/posts", query, None).await

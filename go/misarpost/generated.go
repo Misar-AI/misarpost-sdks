@@ -524,6 +524,11 @@ func (s *PostsService) Delete(ctx context.Context, id string, query map[string]s
 	return s.c.Do(ctx, "DELETE", "/posts/"+enc(id), query, nil)
 }
 
+// Get calls GET /posts/:id (scope: posts:read).
+func (s *PostsService) Get(ctx context.Context, id string, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "GET", "/posts/"+enc(id), query, nil)
+}
+
 // List calls GET /posts (scope: posts:read).
 func (s *PostsService) List(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/posts", query, nil)

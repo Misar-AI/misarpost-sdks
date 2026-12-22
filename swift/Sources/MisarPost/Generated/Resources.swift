@@ -469,6 +469,11 @@ public struct PostsResource {
         return try await t.request("DELETE", "/posts/\(Transport.enc(id))", query: query)
     }
 
+    /// GET /posts/:id — requires API-key scope `posts:read`.
+    public func get(_ id: String, query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/posts/\(Transport.enc(id))", query: query)
+    }
+
     /// GET /posts — requires API-key scope `posts:read`.
     public func list(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/posts", query: query)

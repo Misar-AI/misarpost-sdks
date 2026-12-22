@@ -412,6 +412,10 @@ class PostsResource {
   Future<Map<String, dynamic>> delete(String id, {Map<String, dynamic>? query}) =>
       _t.request('DELETE', '/posts/${Transport.enc(id)}', query: query);
 
+  /// GET /posts/:id — requires API-key scope `posts:read`.
+  Future<Map<String, dynamic>> get(String id, {Map<String, dynamic>? query}) =>
+      _t.request('GET', '/posts/${Transport.enc(id)}', query: query);
+
   /// GET /posts — requires API-key scope `posts:read`.
   Future<Map<String, dynamic>> list({Map<String, dynamic>? query}) =>
       _t.request('GET', '/posts', query: query);

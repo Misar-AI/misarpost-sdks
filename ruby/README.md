@@ -5,7 +5,7 @@
 [![Gem](https://img.shields.io/gem/v/misarpost)](https://rubygems.org/gems/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 123 methods · zero runtime dependencies**
+**18 resource groups · 124 methods · zero runtime dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -59,7 +59,7 @@ post = MisarPost::Client.new(ENV.fetch("MISARPOST_API_KEY"))
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `read_all`, `update` | `notifications:read`, `notifications:write` |
 | `post.personaforge` | `approve_replies`, `bio`, `create_competitors`, `create_persona`, `create_replies`, `create_voice`, `delete_persona`, `generate`, `get_persona`, `get_voice`, `list_competitors`, `list_personas`, `list_replies`, `persona_status`, `update_persona` | `personas:write`, `generate:write`, `personas:read` |
-| `post.posts` | `calendar`, `cancel`, `delete`, `list`, `reply`, `retry_`, `revert`, `revert_batch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
+| `post.posts` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry_`, `revert`, `revert_batch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.post_tags` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.post_templates` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.trendpulse` | `create_platform_content`, `digest`, `fetch`, `hooks`, `list`, `list_platform_content`, `performance`, `pipeline`, `refresh`, `use_platform_content` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
@@ -214,6 +214,7 @@ ok = MisarPost.verify_webhook_signature(secret, request.raw_post, request.header
 | `post.posts.calendar` | `GET /calendar` | `posts:read` |
 | `post.posts.cancel` | `DELETE /posts` | `posts:write` |
 | `post.posts.delete` | `DELETE /posts/:id` | `posts:write` |
+| `post.posts.get` | `GET /posts/:id` | `posts:read` |
 | `post.posts.list` | `GET /posts` | `posts:read` |
 | `post.posts.reply` | `POST /posts/:id/reply` | `posts:write` |
 | `post.posts.retry_` | `POST /posts/:id/retry` | `posts:write` |

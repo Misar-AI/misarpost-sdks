@@ -741,6 +741,14 @@ class PostsResource:
         """DELETE /posts/:id (scope: posts:write) — async."""
         return await self._t.arequest("DELETE", f"/posts/{enc(id)}", params=query)
 
+    def get(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /posts/:id (scope: posts:read)."""
+        return self._t.request("GET", f"/posts/{enc(id)}", params=query)
+
+    async def aget(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /posts/:id (scope: posts:read) — async."""
+        return await self._t.arequest("GET", f"/posts/{enc(id)}", params=query)
+
     def list(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /posts (scope: posts:read)."""
         return self._t.request("GET", f"/posts", params=query)

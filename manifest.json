@@ -1046,6 +1046,19 @@
           "auth": "api_key"
         },
         {
+          "name": "get",
+          "verb": "GET",
+          "path": "/posts/:id",
+          "pathParams": [
+            "id"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "posts:read",
+          "auth": "api_key"
+        },
+        {
           "name": "list",
           "verb": "GET",
           "path": "/posts",

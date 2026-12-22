@@ -53,6 +53,17 @@ final class PostsResource
     }
 
     /**
+     * GET /posts/:id (scope: posts:read).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function get(string $id, array $query = []): array
+    {
+        return $this->t->request('GET', '/posts/' . Transport::enc($id), $query);
+    }
+
+    /**
      * GET /posts (scope: posts:read).
      *
      * @param array<string, mixed> $query

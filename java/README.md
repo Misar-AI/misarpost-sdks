@@ -5,7 +5,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/io.misar/misarpost)](https://central.sonatype.com/artifact/io.misar/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 123 methods · java.net.http + Jackson**
+**18 resource groups · 124 methods · java.net.http + Jackson**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -61,7 +61,7 @@ MisarPostClient post = new MisarPostClient(System.getenv("MISARPOST_API_KEY"));
 | `post.media` | `delete`, `list` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `readAll`, `update` | `notifications:read`, `notifications:write` |
 | `post.personaforge` | `approveReplies`, `bio`, `createCompetitors`, `createPersona`, `createReplies`, `createVoice`, `deletePersona`, `generate`, `getPersona`, `getVoice`, `listCompetitors`, `listPersonas`, `listReplies`, `personaStatus`, `updatePersona` | `personas:write`, `generate:write`, `personas:read` |
-| `post.posts` | `calendar`, `cancel`, `delete`, `list`, `reply`, `retry`, `revert`, `revertBatch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
+| `post.posts` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry`, `revert`, `revertBatch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.postTags` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.postTemplates` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.trendpulse` | `createPlatformContent`, `digest`, `fetch`, `hooks`, `list`, `listPlatformContent`, `performance`, `pipeline`, `refresh`, `usePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
@@ -214,6 +214,7 @@ boolean ok = Webhooks.verifyWebhookSignature(secret, rawBody, request.getHeader(
 | `post.posts.calendar(…)` | `GET /calendar` | `posts:read` |
 | `post.posts.cancel(…)` | `DELETE /posts` | `posts:write` |
 | `post.posts.delete(…)` | `DELETE /posts/:id` | `posts:write` |
+| `post.posts.get(…)` | `GET /posts/:id` | `posts:read` |
 | `post.posts.list(…)` | `GET /posts` | `posts:read` |
 | `post.posts.reply(…)` | `POST /posts/:id/reply` | `posts:write` |
 | `post.posts.retry(…)` | `POST /posts/:id/retry` | `posts:write` |

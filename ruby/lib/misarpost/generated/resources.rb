@@ -494,6 +494,11 @@ module MisarPost
         @transport.request("DELETE", "/posts/#{Transport.enc(id)}", query: query)
       end
 
+      # GET /posts/:id (scope: posts:read)
+      def get(id, query: nil)
+        @transport.request("GET", "/posts/#{Transport.enc(id)}", query: query)
+      end
+
       # GET /posts (scope: posts:read)
       def list(query: nil)
         @transport.request("GET", "/posts", query: query)
