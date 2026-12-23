@@ -1292,6 +1292,21 @@
         }
       ]
     },
+    "schedule": {
+      "methods": [
+        {
+          "name": "batch",
+          "verb": "POST",
+          "path": "/schedule/batch",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "schedule:write",
+          "auth": "api_key"
+        }
+      ]
+    },
     "trendpulse": {
       "methods": [
         {

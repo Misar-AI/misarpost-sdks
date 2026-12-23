@@ -28,6 +28,7 @@ abstract class Resources
     public readonly PostsResource $posts;
     public readonly PostTagsResource $postTags;
     public readonly PostTemplatesResource $postTemplates;
+    public readonly ScheduleResource $schedule;
     public readonly TrendpulseResource $trendpulse;
     public readonly VideoResource $video;
     public readonly WebhooksResource $webhooks;
@@ -49,6 +50,7 @@ abstract class Resources
         $this->posts = new PostsResource($t);
         $this->postTags = new PostTagsResource($t);
         $this->postTemplates = new PostTemplatesResource($t);
+        $this->schedule = new ScheduleResource($t);
         $this->trendpulse = new TrendpulseResource($t);
         $this->video = new VideoResource($t);
         $this->webhooks = new WebhooksResource($t);

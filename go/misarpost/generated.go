@@ -23,6 +23,7 @@ type resources struct {
 	Posts         *PostsService
 	PostTags      *PostTagsService
 	PostTemplates *PostTemplatesService
+	Schedule      *ScheduleService
 	Trendpulse    *TrendpulseService
 	Video         *VideoService
 	Webhooks      *WebhooksService
@@ -45,6 +46,7 @@ func newResources(c *Client) resources {
 		Posts:         &PostsService{c: c},
 		PostTags:      &PostTagsService{c: c},
 		PostTemplates: &PostTemplatesService{c: c},
+		Schedule:      &ScheduleService{c: c},
 		Trendpulse:    &TrendpulseService{c: c},
 		Video:         &VideoService{c: c},
 		Webhooks:      &WebhooksService{c: c},
@@ -627,6 +629,16 @@ func (s *PostTemplatesService) List(ctx context.Context, query map[string]string
 // Update calls PATCH /post-templates/:id (scope: posts:write).
 func (s *PostTemplatesService) Update(ctx context.Context, id string, body map[string]any, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "PATCH", "/post-templates/"+enc(id), query, bodyOrEmpty(body))
+}
+
+// ScheduleService is the `schedule` resource group.
+type ScheduleService struct {
+	c *Client
+}
+
+// Batch calls POST /schedule/batch (scope: schedule:write).
+func (s *ScheduleService) Batch(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/schedule/batch", query, bodyOrEmpty(body))
 }
 
 // TrendpulseService is the `trendpulse` resource group.

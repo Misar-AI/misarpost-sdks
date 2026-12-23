@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 124 methods · zero dependencies**
+**19 resource groups · 125 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -56,6 +56,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Posts` | `Calendar`, `Cancel`, `Delete`, `Get`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
 | `client.PostTags` | `Create`, `Delete`, `List`, `Update` | `posts:write`, `posts:read` |
 | `client.PostTemplates` | `Create`, `Delete`, `Get`, `List`, `Update` | `posts:write`, `posts:read` |
+| `client.Schedule` | `Batch` | `schedule:write` |
 | `client.Trendpulse` | `CreatePlatformContent`, `Digest`, `Fetch`, `Hooks`, `List`, `ListPlatformContent`, `Performance`, `Pipeline`, `Refresh`, `UsePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
 | `client.Video` | `Avatars`, `Generate`, `Script`, `Status`, `Voices` | `media:read`, `generate:write` |
 | `client.Webhooks` | `CreateOutbound`, `DeleteOutbound`, `ListOutbound`, `UpdateOutbound` | `webhooks:write`, `webhooks:read` |
@@ -235,6 +236,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.PostTemplates.Get(ctx, …)` | `GET /post-templates/:id` | `posts:read` |
 | `client.PostTemplates.List(ctx, …)` | `GET /post-templates` | `posts:read` |
 | `client.PostTemplates.Update(ctx, …)` | `PATCH /post-templates/:id` | `posts:write` |
+| `client.Schedule.Batch(ctx, …)` | `POST /schedule/batch` | `schedule:write` |
 | `client.Trendpulse.CreatePlatformContent(ctx, …)` | `POST /trendpulse/platform-content` | `trends:write` |
 | `client.Trendpulse.Digest(ctx, …)` | `POST /trendpulse/digest` | `trends:write` |
 | `client.Trendpulse.Fetch(ctx, …)` | `POST /trendpulse/fetch` | `trends:write` |

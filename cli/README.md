@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 124 commands · zero dependencies**
+**19 resource groups · 125 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -151,6 +151,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost post-templates get <id>` | `GET /post-templates/:id` | `posts:read` |
 | `misarpost post-templates list` | `GET /post-templates` | `posts:read` |
 | `misarpost post-templates update <id> --body '{…}'` | `PATCH /post-templates/:id` | `posts:write` |
+| `misarpost schedule batch --body '{…}'` | `POST /schedule/batch` | `schedule:write` |
 | `misarpost trendpulse create-platform-content --body '{…}'` | `POST /trendpulse/platform-content` | `trends:write` |
 | `misarpost trendpulse digest` | `POST /trendpulse/digest` | `trends:write` |
 | `misarpost trendpulse fetch` | `POST /trendpulse/fetch` | `trends:write` |

@@ -604,6 +604,18 @@ module MisarPost
       end
     end
 
+    # The `schedule` resource group.
+    class ScheduleResource
+      def initialize(transport)
+        @transport = transport
+      end
+
+      # POST /schedule/batch (scope: schedule:write)
+      def batch(body = {}, query: nil, **fields)
+        @transport.request("POST", "/schedule/batch", query: query, body: Transport.body(body, fields))
+      end
+    end
+
     # The `trendpulse` resource group.
     class TrendpulseResource
       def initialize(transport)
@@ -754,7 +766,7 @@ module MisarPost
 
     # Every resource group, generated from sdks/manifest.json.
     class Resources
-      attr_reader :analytics, :composer, :connections, :contentripple, :drafts, :generate, :growth, :listings, :media, :notifications, :personaforge, :posts, :post_tags, :post_templates, :trendpulse, :video, :webhooks, :workspaces
+      attr_reader :analytics, :composer, :connections, :contentripple, :drafts, :generate, :growth, :listings, :media, :notifications, :personaforge, :posts, :post_tags, :post_templates, :schedule, :trendpulse, :video, :webhooks, :workspaces
 
       def initialize(transport)
         @analytics = AnalyticsResource.new(transport)
@@ -771,6 +783,7 @@ module MisarPost
         @posts = PostsResource.new(transport)
         @post_tags = PostTagsResource.new(transport)
         @post_templates = PostTemplatesResource.new(transport)
+        @schedule = ScheduleResource.new(transport)
         @trendpulse = TrendpulseResource.new(transport)
         @video = VideoResource.new(transport)
         @webhooks = WebhooksResource.new(transport)

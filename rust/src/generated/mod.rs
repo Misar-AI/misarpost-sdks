@@ -81,6 +81,11 @@ impl Client {
         PostTemplates { c: self }
     }
 
+    /// The `schedule` resource group.
+    pub fn schedule(&self) -> Schedule<'_> {
+        Schedule { c: self }
+    }
+
     /// The `trendpulse` resource group.
     pub fn trendpulse(&self) -> Trendpulse<'_> {
         Trendpulse { c: self }
@@ -711,6 +716,19 @@ impl<'a> PostTemplates<'a> {
     /// PATCH /post-templates/:id — requires API-key scope `posts:write`.
     pub async fn update(&self, id: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::PATCH, &format!("/post-templates/{}", enc(id)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+}
+
+/// The `schedule` resource group.
+#[derive(Debug, Clone, Copy)]
+pub struct Schedule<'a> {
+    c: &'a Client,
+}
+
+impl<'a> Schedule<'a> {
+    /// POST /schedule/batch — requires API-key scope `schedule:write`.
+    pub async fn batch(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/schedule/batch", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 }
 

@@ -1398,6 +1398,19 @@
     "scope": "posts:write"
   },
   {
+    "resource": "schedule",
+    "resourceKebab": "schedule",
+    "method": "batch",
+    "command": "batch",
+    "verb": "POST",
+    "path": "/schedule/batch",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "schedule:write"
+  },
+  {
     "resource": "trendpulse",
     "resourceKebab": "trendpulse",
     "method": "createPlatformContent",

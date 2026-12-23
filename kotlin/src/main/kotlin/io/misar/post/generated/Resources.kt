@@ -449,6 +449,13 @@ class PostTemplatesResource(private val t: Transport) {
         t.request("PATCH", "/post-templates/${Transport.enc(id)}", query, body)
 }
 
+/** The `schedule` resource group. */
+class ScheduleResource(private val t: Transport) {
+    /** POST /schedule/batch — requires API-key scope `schedule:write`. */
+    suspend fun batch(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/schedule/batch", query, body)
+}
+
 /** The `trendpulse` resource group. */
 class TrendpulseResource(private val t: Transport) {
     /** POST /trendpulse/platform-content — requires API-key scope `trends:write`. */
@@ -573,6 +580,7 @@ open class Resources(t: Transport) {
     val posts = PostsResource(t)
     val postTags = PostTagsResource(t)
     val postTemplates = PostTemplatesResource(t)
+    val schedule = ScheduleResource(t)
     val trendpulse = TrendpulseResource(t)
     val video = VideoResource(t)
     val webhooks = WebhooksResource(t)

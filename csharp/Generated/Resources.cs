@@ -719,6 +719,20 @@ public sealed class PostTemplatesResource
     }
 }
 
+/// <summary>The <c>schedule</c> resource group.</summary>
+public sealed class ScheduleResource
+{
+    private readonly Transport _t;
+
+    public ScheduleResource(Transport t) => _t = t;
+
+    /// <summary>POST /schedule/batch (scope: schedule:write).</summary>
+    public Task<JsonElement> Batch(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/schedule/batch", query, body ?? new Dictionary<string, object>(), ct);
+    }
+}
+
 /// <summary>The <c>trendpulse</c> resource group.</summary>
 public sealed class TrendpulseResource
 {
@@ -914,6 +928,7 @@ public abstract class Resources
     public PostsResource Posts { get; }
     public PostTagsResource PostTags { get; }
     public PostTemplatesResource PostTemplates { get; }
+    public ScheduleResource Schedule { get; }
     public TrendpulseResource Trendpulse { get; }
     public VideoResource Video { get; }
     public WebhooksResource Webhooks { get; }
@@ -935,6 +950,7 @@ public abstract class Resources
         Posts = new PostsResource(t);
         PostTags = new PostTagsResource(t);
         PostTemplates = new PostTemplatesResource(t);
+        Schedule = new ScheduleResource(t);
         Trendpulse = new TrendpulseResource(t);
         Video = new VideoResource(t);
         Webhooks = new WebhooksResource(t);

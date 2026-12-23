@@ -908,6 +908,21 @@ class PostTemplatesResource:
         return await self._t.arequest("PATCH", f"/post-templates/{enc(id)}", params=query, json=body if body is not None else {})
 
 
+class ScheduleResource:
+    """The `schedule` resource group."""
+
+    def __init__(self, transport: Transport) -> None:
+        self._t = transport
+
+    def batch(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /schedule/batch (scope: schedule:write)."""
+        return self._t.request("POST", f"/schedule/batch", params=query, json=body if body is not None else {})
+
+    async def abatch(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /schedule/batch (scope: schedule:write) — async."""
+        return await self._t.arequest("POST", f"/schedule/batch", params=query, json=body if body is not None else {})
+
+
 class TrendpulseResource:
     """The `trendpulse` resource group."""
 
@@ -1146,6 +1161,7 @@ class GeneratedResources:
         self.posts = PostsResource(transport)
         self.post_tags = PostTagsResource(transport)
         self.post_templates = PostTemplatesResource(transport)
+        self.schedule = ScheduleResource(transport)
         self.trendpulse = TrendpulseResource(transport)
         self.video = VideoResource(transport)
         self.webhooks = WebhooksResource(transport)

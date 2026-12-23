@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/sdk)](https://www.npmjs.com/package/@misarpost/sdk)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 124 methods · ESM + CJS · zero runtime dependencies**
+**19 resource groups · 125 methods · ESM + CJS · zero runtime dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -76,6 +76,7 @@ Every group the client exposes, every method on it, and the scope a key needs.
 | `post.posts` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry`, `revert`, `revertBatch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.postTags` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.postTemplates` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
+| `post.schedule` | `batch` | `schedule:write` |
 | `post.trendpulse` | `createPlatformContent`, `digest`, `fetch`, `hooks`, `list`, `listPlatformContent`, `performance`, `pipeline`, `refresh`, `usePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
 | `post.video` | `avatars`, `generate`, `script`, `status`, `voices` | `media:read`, `generate:write` |
 | `post.webhooks` | `createOutbound`, `deleteOutbound`, `listOutbound`, `updateOutbound` | `webhooks:write`, `webhooks:read` |
@@ -267,6 +268,7 @@ const ok = await verifyWebhookSignature(secret, rawBody, req.headers.get("x-misa
 | `post.postTemplates.get()` | `GET /post-templates/:id` | `posts:read` |
 | `post.postTemplates.list()` | `GET /post-templates` | `posts:read` |
 | `post.postTemplates.update()` | `PATCH /post-templates/:id` | `posts:write` |
+| `post.schedule.batch()` | `POST /schedule/batch` | `schedule:write` |
 | `post.trendpulse.createPlatformContent()` | `POST /trendpulse/platform-content` | `trends:write` |
 | `post.trendpulse.digest()` | `POST /trendpulse/digest` | `trends:write` |
 | `post.trendpulse.fetch()` | `POST /trendpulse/fetch` | `trends:write` |

@@ -503,6 +503,17 @@ class PostTemplatesResource {
       _t.request('PATCH', '/post-templates/${Transport.enc(id)}', query: query, body: body ?? const <String, dynamic>{});
 }
 
+/// The `schedule` resource group.
+class ScheduleResource {
+  final Transport _t;
+
+  ScheduleResource(this._t);
+
+  /// POST /schedule/batch — requires API-key scope `schedule:write`.
+  Future<Map<String, dynamic>> batch({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/schedule/batch', query: query, body: body ?? const <String, dynamic>{});
+}
+
 /// The `trendpulse` resource group.
 class TrendpulseResource {
   final Transport _t;
@@ -643,6 +654,7 @@ class Resources {
   final PostsResource posts;
   final PostTagsResource postTags;
   final PostTemplatesResource postTemplates;
+  final ScheduleResource schedule;
   final TrendpulseResource trendpulse;
   final VideoResource video;
   final WebhooksResource webhooks;
@@ -663,6 +675,7 @@ class Resources {
         posts = PostsResource(t),
         postTags = PostTagsResource(t),
         postTemplates = PostTemplatesResource(t),
+        schedule = ScheduleResource(t),
         trendpulse = TrendpulseResource(t),
         video = VideoResource(t),
         webhooks = WebhooksResource(t),

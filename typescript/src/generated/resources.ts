@@ -561,6 +561,15 @@ export class PostTemplatesResource {
   }
 }
 
+export class ScheduleResource {
+  constructor(private readonly t: Transport) {}
+
+  /** POST /schedule/batch — requires API-key scope `schedule:write`. */
+  batch<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/schedule/batch`, { query: query, body, options });
+  }
+}
+
 export class TrendpulseResource {
   constructor(private readonly t: Transport) {}
 
@@ -713,6 +722,7 @@ export class GeneratedResources {
   readonly posts: PostsResource;
   readonly postTags: PostTagsResource;
   readonly postTemplates: PostTemplatesResource;
+  readonly schedule: ScheduleResource;
   readonly trendpulse: TrendpulseResource;
   readonly video: VideoResource;
   readonly webhooks: WebhooksResource;
@@ -733,6 +743,7 @@ export class GeneratedResources {
     this.posts = new PostsResource(t);
     this.postTags = new PostTagsResource(t);
     this.postTemplates = new PostTemplatesResource(t);
+    this.schedule = new ScheduleResource(t);
     this.trendpulse = new TrendpulseResource(t);
     this.video = new VideoResource(t);
     this.webhooks = new WebhooksResource(t);

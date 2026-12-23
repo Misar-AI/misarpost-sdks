@@ -6,7 +6,7 @@
 [![docs.rs](https://img.shields.io/docsrs/misarpost)](https://docs.rs/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**18 resource groups · 124 methods · rustls, no OpenSSL**
+**19 resource groups · 125 methods · rustls, no OpenSSL**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -59,6 +59,7 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 | `client.posts()` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry`, `revert`, `revert_batch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `client.post_tags()` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `client.post_templates()` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
+| `client.schedule()` | `batch` | `schedule:write` |
 | `client.trendpulse()` | `create_platform_content`, `digest`, `fetch`, `hooks`, `list`, `list_platform_content`, `performance`, `pipeline`, `refresh`, `use_platform_content` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
 | `client.video()` | `avatars`, `generate`, `script`, `status`, `voices` | `media:read`, `generate:write` |
 | `client.webhooks()` | `create_outbound`, `delete_outbound`, `list_outbound`, `update_outbound` | `webhooks:write`, `webhooks:read` |
@@ -243,6 +244,7 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 | `client.post_templates().get(…)` | `GET /post-templates/:id` | `posts:read` |
 | `client.post_templates().list(…)` | `GET /post-templates` | `posts:read` |
 | `client.post_templates().update(…)` | `PATCH /post-templates/:id` | `posts:write` |
+| `client.schedule().batch(…)` | `POST /schedule/batch` | `schedule:write` |
 | `client.trendpulse().create_platform_content(…)` | `POST /trendpulse/platform-content` | `trends:write` |
 | `client.trendpulse().digest(…)` | `POST /trendpulse/digest` | `trends:write` |
 | `client.trendpulse().fetch(…)` | `POST /trendpulse/fetch` | `trends:write` |

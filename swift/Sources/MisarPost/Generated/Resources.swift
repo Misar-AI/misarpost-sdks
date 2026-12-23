@@ -575,6 +575,16 @@ public struct PostTemplatesResource {
     }
 }
 
+/// The `schedule` resource group.
+public struct ScheduleResource {
+    let t: Transport
+
+    /// POST /schedule/batch — requires API-key scope `schedule:write`.
+    public func batch(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/schedule/batch", query: query, body: body)
+    }
+}
+
 /// The `trendpulse` resource group.
 public struct TrendpulseResource {
     let t: Transport
@@ -733,6 +743,7 @@ open class Resources {
     public let posts: PostsResource
     public let postTags: PostTagsResource
     public let postTemplates: PostTemplatesResource
+    public let schedule: ScheduleResource
     public let trendpulse: TrendpulseResource
     public let video: VideoResource
     public let webhooks: WebhooksResource
@@ -753,6 +764,7 @@ open class Resources {
         posts = PostsResource(t: t)
         postTags = PostTagsResource(t: t)
         postTemplates = PostTemplatesResource(t: t)
+        schedule = ScheduleResource(t: t)
         trendpulse = TrendpulseResource(t: t)
         video = VideoResource(t: t)
         webhooks = WebhooksResource(t: t)
