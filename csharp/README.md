@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 128 async methods · System.Text.Json, no other dependencies**
+**19 resource groups · 127 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -49,7 +49,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `post.Analytics` | `Stats`, `Trends` | `analytics:read` |
-| `post.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediaCheck`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SkoolGroups`, `SlackChannels`, `WhopForums` | `connections:read` |
+| `post.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediaCheck`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SlackChannels`, `WhopForums` | `connections:read` |
 | `post.Connections` | `ChannelAccess`, `List`, `Plugs`, `Region`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
@@ -151,7 +151,6 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Composer.MediumPublications(…)` | `GET /composer/medium/publications` | `connections:read` |
 | `post.Composer.PinterestBoards(…)` | `GET /composer/pinterest/boards` | `connections:read` |
 | `post.Composer.RedditFlairs(…)` | `GET /composer/reddit/flairs` | `connections:read` |
-| `post.Composer.SkoolGroups(…)` | `GET /composer/skool/groups` | `connections:read` |
 | `post.Composer.SlackChannels(…)` | `GET /composer/slack/channels` | `connections:read` |
 | `post.Composer.WhopForums(…)` | `GET /composer/whop/forums` | `connections:read` |
 | `post.Connections.ChannelAccess(…)` | `GET /channel-access/me` | `connections:read` |

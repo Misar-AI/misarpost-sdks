@@ -5,7 +5,7 @@
 [![SwiftPM](https://img.shields.io/badge/SwiftPM-compatible-brightgreen)](https://github.com/Misar-AI/misarpost-sdks)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 128 async methods · zero dependencies**
+**19 resource groups · 127 async methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -48,7 +48,7 @@ let post = try MisarPostClient(apiKey: ProcessInfo.processInfo.environment["MISA
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `post.analytics` | `stats`, `trends` | `analytics:read` |
-| `post.composer` | `discordChannels`, `hashnodePublications`, `hashnodeTags`, `lemmyCommunities`, `listmonkLists`, `listmonkTemplates`, `mediaCheck`, `mediumPublications`, `pinterestBoards`, `redditFlairs`, `skoolGroups`, `slackChannels`, `whopForums` | `connections:read` |
+| `post.composer` | `discordChannels`, `hashnodePublications`, `hashnodeTags`, `lemmyCommunities`, `listmonkLists`, `listmonkTemplates`, `mediaCheck`, `mediumPublications`, `pinterestBoards`, `redditFlairs`, `slackChannels`, `whopForums` | `connections:read` |
 | `post.connections` | `channelAccess`, `list`, `plugs`, `region`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
@@ -145,7 +145,6 @@ let ok = Webhooks.verifyWebhookSignature(secret: secret, rawBody: body, signatur
 | `post.composer.mediumPublications(…)` | `GET /composer/medium/publications` | `connections:read` |
 | `post.composer.pinterestBoards(…)` | `GET /composer/pinterest/boards` | `connections:read` |
 | `post.composer.redditFlairs(…)` | `GET /composer/reddit/flairs` | `connections:read` |
-| `post.composer.skoolGroups(…)` | `GET /composer/skool/groups` | `connections:read` |
 | `post.composer.slackChannels(…)` | `GET /composer/slack/channels` | `connections:read` |
 | `post.composer.whopForums(…)` | `GET /composer/whop/forums` | `connections:read` |
 | `post.connections.channelAccess(…)` | `GET /channel-access/me` | `connections:read` |

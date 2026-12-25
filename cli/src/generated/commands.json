@@ -177,21 +177,6 @@
   {
     "resource": "composer",
     "resourceKebab": "composer",
-    "method": "skoolGroups",
-    "command": "skool-groups",
-    "verb": "GET",
-    "path": "/composer/skool/groups",
-    "pathParams": [],
-    "requiredQuery": [],
-    "queryParams": [
-      "accountId"
-    ],
-    "hasBody": false,
-    "scope": "connections:read"
-  },
-  {
-    "resource": "composer",
-    "resourceKebab": "composer",
     "method": "slackChannels",
     "command": "slack-channels",
     "verb": "GET",

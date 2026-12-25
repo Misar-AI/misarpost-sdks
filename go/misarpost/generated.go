@@ -131,11 +131,6 @@ func (s *ComposerService) RedditFlairs(ctx context.Context, query map[string]str
 	return s.c.Do(ctx, "GET", "/composer/reddit/flairs", query, nil)
 }
 
-// SkoolGroups calls GET /composer/skool/groups (scope: connections:read).
-func (s *ComposerService) SkoolGroups(ctx context.Context, query map[string]string) (map[string]any, error) {
-	return s.c.Do(ctx, "GET", "/composer/skool/groups", query, nil)
-}
-
 // SlackChannels calls GET /composer/slack/channels (scope: connections:read).
 func (s *ComposerService) SlackChannels(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/composer/slack/channels", query, nil)

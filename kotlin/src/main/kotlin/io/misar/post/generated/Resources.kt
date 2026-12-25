@@ -60,10 +60,6 @@ class ComposerResource(private val t: Transport) {
     suspend fun redditFlairs(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/composer/reddit/flairs", query, null)
 
-    /** GET /composer/skool/groups — requires API-key scope `connections:read`. */
-    suspend fun skoolGroups(query: Map<String, Any?>? = null): Map<String, Any?> =
-        t.request("GET", "/composer/skool/groups", query, null)
-
     /** GET /composer/slack/channels — requires API-key scope `connections:read`. */
     suspend fun slackChannels(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/composer/slack/channels", query, null)

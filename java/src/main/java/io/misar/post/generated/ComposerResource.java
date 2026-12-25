@@ -123,16 +123,6 @@ public final class ComposerResource {
         return redditFlairs(null);
     }
 
-    /** GET /composer/skool/groups (scope: connections:read). */
-    public Map<String, Object> skoolGroups(Map<String, Object> query) {
-        return t.request("GET", "/composer/skool/groups", query, null);
-    }
-
-    /** GET /composer/skool/groups (scope: connections:read). */
-    public Map<String, Object> skoolGroups() {
-        return skoolGroups(null);
-    }
-
     /** GET /composer/slack/channels (scope: connections:read). */
     public Map<String, Object> slackChannels(Map<String, Object> query) {
         return t.request("GET", "/composer/slack/channels", query, null);

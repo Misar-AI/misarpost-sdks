@@ -5,7 +5,7 @@
 [![Gem](https://img.shields.io/gem/v/misarpost)](https://rubygems.org/gems/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 128 methods · zero runtime dependencies**
+**19 resource groups · 127 methods · zero runtime dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -49,7 +49,7 @@ post = MisarPost::Client.new(ENV.fetch("MISARPOST_API_KEY"))
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `post.analytics` | `stats`, `trends` | `analytics:read` |
-| `post.composer` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `reddit_flairs`, `skool_groups`, `slack_channels`, `whop_forums` | `connections:read` |
+| `post.composer` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `reddit_flairs`, `slack_channels`, `whop_forums` | `connections:read` |
 | `post.connections` | `channel_access`, `list`, `plugs`, `region`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
@@ -146,7 +146,6 @@ ok = MisarPost.verify_webhook_signature(secret, request.raw_post, request.header
 | `post.composer.medium_publications` | `GET /composer/medium/publications` | `connections:read` |
 | `post.composer.pinterest_boards` | `GET /composer/pinterest/boards` | `connections:read` |
 | `post.composer.reddit_flairs` | `GET /composer/reddit/flairs` | `connections:read` |
-| `post.composer.skool_groups` | `GET /composer/skool/groups` | `connections:read` |
 | `post.composer.slack_channels` | `GET /composer/slack/channels` | `connections:read` |
 | `post.composer.whop_forums` | `GET /composer/whop/forums` | `connections:read` |
 | `post.connections.channel_access` | `GET /channel-access/me` | `connections:read` |

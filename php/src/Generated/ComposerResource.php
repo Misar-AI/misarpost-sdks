@@ -130,17 +130,6 @@ final class ComposerResource
     }
 
     /**
-     * GET /composer/skool/groups (scope: connections:read).
-     *
-     * @param array<string, mixed> $query
-     * @return array<string, mixed>
-     */
-    public function skoolGroups(array $query = []): array
-    {
-        return $this->t->request('GET', '/composer/skool/groups', $query);
-    }
-
-    /**
      * GET /composer/slack/channels (scope: connections:read).
      *
      * @param array<string, mixed> $query

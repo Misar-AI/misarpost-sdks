@@ -72,11 +72,6 @@ export class ComposerResource {
     return this.t.request<T>("GET", `/composer/reddit/flairs`, { query: query, options });
   }
 
-  /** GET /composer/skool/groups — requires API-key scope `connections:read`. */
-  skoolGroups<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
-    return this.t.request<T>("GET", `/composer/skool/groups`, { query: query, options });
-  }
-
   /** GET /composer/slack/channels — requires API-key scope `connections:read`. */
   slackChannels<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/composer/slack/channels`, { query: query, options });

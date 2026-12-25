@@ -119,14 +119,6 @@ class ComposerResource:
         """GET /composer/reddit/flairs (scope: connections:read) — async."""
         return await self._t.arequest("GET", f"/composer/reddit/flairs", params=query)
 
-    def skool_groups(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """GET /composer/skool/groups (scope: connections:read)."""
-        return self._t.request("GET", f"/composer/skool/groups", params=query)
-
-    async def askool_groups(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """GET /composer/skool/groups (scope: connections:read) — async."""
-        return await self._t.arequest("GET", f"/composer/skool/groups", params=query)
-
     def slack_channels(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /composer/slack/channels (scope: connections:read)."""
         return self._t.request("GET", f"/composer/slack/channels", params=query)

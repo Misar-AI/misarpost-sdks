@@ -66,10 +66,6 @@ class ComposerResource {
   Future<Map<String, dynamic>> redditFlairs({Map<String, dynamic>? query}) =>
       _t.request('GET', '/composer/reddit/flairs', query: query);
 
-  /// GET /composer/skool/groups — requires API-key scope `connections:read`.
-  Future<Map<String, dynamic>> skoolGroups({Map<String, dynamic>? query}) =>
-      _t.request('GET', '/composer/skool/groups', query: query);
-
   /// GET /composer/slack/channels — requires API-key scope `connections:read`.
   Future<Map<String, dynamic>> slackChannels({Map<String, dynamic>? query}) =>
       _t.request('GET', '/composer/slack/channels', query: query);

@@ -196,19 +196,6 @@
           "auth": "api_key"
         },
         {
-          "name": "skoolGroups",
-          "verb": "GET",
-          "path": "/composer/skool/groups",
-          "pathParams": [],
-          "requiredQuery": [],
-          "queryParams": [
-            "accountId"
-          ],
-          "hasBody": false,
-          "scope": "connections:read",
-          "auth": "api_key"
-        },
-        {
           "name": "slackChannels",
           "verb": "GET",
           "path": "/composer/slack/channels",

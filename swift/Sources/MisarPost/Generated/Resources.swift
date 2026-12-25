@@ -74,11 +74,6 @@ public struct ComposerResource {
         return try await t.request("GET", "/composer/reddit/flairs", query: query)
     }
 
-    /// GET /composer/skool/groups — requires API-key scope `connections:read`.
-    public func skoolGroups(query: [String: String]? = nil) async throws -> [String: Any] {
-        return try await t.request("GET", "/composer/skool/groups", query: query)
-    }
-
     /// GET /composer/slack/channels — requires API-key scope `connections:read`.
     public func slackChannels(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/composer/slack/channels", query: query)

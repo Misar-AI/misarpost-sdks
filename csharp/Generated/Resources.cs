@@ -94,12 +94,6 @@ public sealed class ComposerResource
         return _t.RequestAsync("GET", $"/composer/reddit/flairs", query, null, ct);
     }
 
-    /// <summary>GET /composer/skool/groups (scope: connections:read).</summary>
-    public Task<JsonElement> SkoolGroups(IDictionary<string, string>? query = null, CancellationToken ct = default)
-    {
-        return _t.RequestAsync("GET", $"/composer/skool/groups", query, null, ct);
-    }
-
     /// <summary>GET /composer/slack/channels (scope: connections:read).</summary>
     public Task<JsonElement> SlackChannels(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {

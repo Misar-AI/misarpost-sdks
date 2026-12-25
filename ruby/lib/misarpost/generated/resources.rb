@@ -79,11 +79,6 @@ module MisarPost
         @transport.request("GET", "/composer/reddit/flairs", query: query)
       end
 
-      # GET /composer/skool/groups (scope: connections:read)
-      def skool_groups(query: nil)
-        @transport.request("GET", "/composer/skool/groups", query: query)
-      end
-
       # GET /composer/slack/channels (scope: connections:read)
       def slack_channels(query: nil)
         @transport.request("GET", "/composer/slack/channels", query: query)

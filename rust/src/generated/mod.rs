@@ -182,11 +182,6 @@ impl<'a> Composer<'a> {
         self.c.request(Method::GET, "/composer/reddit/flairs", query, None).await
     }
 
-    /// GET /composer/skool/groups — requires API-key scope `connections:read`.
-    pub async fn skool_groups(&self, query: Option<&Query>) -> Result<Value> {
-        self.c.request(Method::GET, "/composer/skool/groups", query, None).await
-    }
-
     /// GET /composer/slack/channels — requires API-key scope `connections:read`.
     pub async fn slack_channels(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/composer/slack/channels", query, None).await
