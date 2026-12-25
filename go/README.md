@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · zero dependencies**
+**20 resource groups · 132 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -43,7 +43,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `client.Analytics` | `Stats`, `Trends` | `analytics:read` |
-| `client.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediaCheck`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SlackChannels`, `WhopForums` | `connections:read` |
+| `client.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediaCheck`, `MediumPublications`, `PinterestBoards`, `PinterestSections`, `RedditFlairs`, `SlackChannels`, `WhopForums` | `connections:read` |
 | `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `Region`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
@@ -56,6 +56,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | `client.Posts` | `Calendar`, `Cancel`, `Delete`, `Get`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
 | `client.PostTags` | `Create`, `Delete`, `List`, `Update` | `posts:write`, `posts:read` |
 | `client.PostTemplates` | `Create`, `Delete`, `Get`, `List`, `Update` | `posts:write`, `posts:read` |
+| `client.PromptTemplates` | `Create`, `Delete`, `List`, `Update` | `posts:write`, `posts:read` |
 | `client.Schedule` | `Batch` | `schedule:write` |
 | `client.Trendpulse` | `CreatePlatformContent`, `Digest`, `Fetch`, `Hooks`, `List`, `ListPlatformContent`, `Performance`, `Pipeline`, `Refresh`, `UsePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
 | `client.Video` | `Avatars`, `Generate`, `Script`, `Status`, `Voices` | `media:read`, `generate:write` |
@@ -147,6 +148,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Composer.MediaCheck(ctx, …)` | `POST /composer/media-check` | `connections:read` |
 | `client.Composer.MediumPublications(ctx, …)` | `GET /composer/medium/publications` | `connections:read` |
 | `client.Composer.PinterestBoards(ctx, …)` | `GET /composer/pinterest/boards` | `connections:read` |
+| `client.Composer.PinterestSections(ctx, …)` | `GET /composer/pinterest/sections` | `connections:read` |
 | `client.Composer.RedditFlairs(ctx, …)` | `GET /composer/reddit/flairs` | `connections:read` |
 | `client.Composer.SlackChannels(ctx, …)` | `GET /composer/slack/channels` | `connections:read` |
 | `client.Composer.WhopForums(ctx, …)` | `GET /composer/whop/forums` | `connections:read` |
@@ -238,6 +240,10 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.PostTemplates.Get(ctx, …)` | `GET /post-templates/:id` | `posts:read` |
 | `client.PostTemplates.List(ctx, …)` | `GET /post-templates` | `posts:read` |
 | `client.PostTemplates.Update(ctx, …)` | `PATCH /post-templates/:id` | `posts:write` |
+| `client.PromptTemplates.Create(ctx, …)` | `POST /prompt-templates` | `posts:write` |
+| `client.PromptTemplates.Delete(ctx, …)` | `DELETE /prompt-templates/:id` | `posts:write` |
+| `client.PromptTemplates.List(ctx, …)` | `GET /prompt-templates` | `posts:read` |
+| `client.PromptTemplates.Update(ctx, …)` | `PATCH /prompt-templates/:id` | `posts:write` |
 | `client.Schedule.Batch(ctx, …)` | `POST /schedule/batch` | `schedule:write` |
 | `client.Trendpulse.CreatePlatformContent(ctx, …)` | `POST /trendpulse/platform-content` | `trends:write` |
 | `client.Trendpulse.Digest(ctx, …)` | `POST /trendpulse/digest` | `trends:write` |

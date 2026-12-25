@@ -182,6 +182,20 @@
           "auth": "api_key"
         },
         {
+          "name": "pinterestSections",
+          "verb": "GET",
+          "path": "/composer/pinterest/sections",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [
+            "accountId",
+            "board"
+          ],
+          "hasBody": false,
+          "scope": "connections:read",
+          "auth": "api_key"
+        },
+        {
           "name": "redditFlairs",
           "verb": "GET",
           "path": "/composer/reddit/flairs",
@@ -1305,6 +1319,58 @@
           "name": "update",
           "verb": "PATCH",
           "path": "/post-templates/:id",
+          "pathParams": [
+            "id"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "posts:write",
+          "auth": "api_key"
+        }
+      ]
+    },
+    "promptTemplates": {
+      "methods": [
+        {
+          "name": "create",
+          "verb": "POST",
+          "path": "/prompt-templates",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "posts:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "delete",
+          "verb": "DELETE",
+          "path": "/prompt-templates/:id",
+          "pathParams": [
+            "id"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "posts:write",
+          "auth": "api_key"
+        },
+        {
+          "name": "list",
+          "verb": "GET",
+          "path": "/prompt-templates",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": false,
+          "scope": "posts:read",
+          "auth": "api_key"
+        },
+        {
+          "name": "update",
+          "verb": "PATCH",
+          "path": "/prompt-templates/:id",
           "pathParams": [
             "id"
           ],

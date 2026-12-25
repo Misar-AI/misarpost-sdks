@@ -5,7 +5,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/io.misar/misarpost)](https://central.sonatype.com/artifact/io.misar/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · java.net.http + Jackson**
+**20 resource groups · 132 methods · java.net.http + Jackson**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -51,7 +51,7 @@ MisarPostClient post = new MisarPostClient(System.getenv("MISARPOST_API_KEY"));
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `post.analytics` | `stats`, `trends` | `analytics:read` |
-| `post.composer` | `discordChannels`, `hashnodePublications`, `hashnodeTags`, `lemmyCommunities`, `listmonkLists`, `listmonkTemplates`, `mediaCheck`, `mediumPublications`, `pinterestBoards`, `redditFlairs`, `slackChannels`, `whopForums` | `connections:read` |
+| `post.composer` | `discordChannels`, `hashnodePublications`, `hashnodeTags`, `lemmyCommunities`, `listmonkLists`, `listmonkTemplates`, `mediaCheck`, `mediumPublications`, `pinterestBoards`, `pinterestSections`, `redditFlairs`, `slackChannels`, `whopForums` | `connections:read` |
 | `post.connections` | `channelAccess`, `list`, `plugs`, `region`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
@@ -64,6 +64,7 @@ MisarPostClient post = new MisarPostClient(System.getenv("MISARPOST_API_KEY"));
 | `post.posts` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry`, `revert`, `revertBatch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.postTags` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.postTemplates` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
+| `post.promptTemplates` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.schedule` | `batch` | `schedule:write` |
 | `post.trendpulse` | `createPlatformContent`, `digest`, `fetch`, `hooks`, `list`, `listPlatformContent`, `performance`, `pipeline`, `refresh`, `usePlatformContent` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
 | `post.video` | `avatars`, `generate`, `script`, `status`, `voices` | `media:read`, `generate:write` |
@@ -145,6 +146,7 @@ boolean ok = Webhooks.verifyWebhookSignature(secret, rawBody, request.getHeader(
 | `post.composer.mediaCheck(…)` | `POST /composer/media-check` | `connections:read` |
 | `post.composer.mediumPublications(…)` | `GET /composer/medium/publications` | `connections:read` |
 | `post.composer.pinterestBoards(…)` | `GET /composer/pinterest/boards` | `connections:read` |
+| `post.composer.pinterestSections(…)` | `GET /composer/pinterest/sections` | `connections:read` |
 | `post.composer.redditFlairs(…)` | `GET /composer/reddit/flairs` | `connections:read` |
 | `post.composer.slackChannels(…)` | `GET /composer/slack/channels` | `connections:read` |
 | `post.composer.whopForums(…)` | `GET /composer/whop/forums` | `connections:read` |
@@ -236,6 +238,10 @@ boolean ok = Webhooks.verifyWebhookSignature(secret, rawBody, request.getHeader(
 | `post.postTemplates.get(…)` | `GET /post-templates/:id` | `posts:read` |
 | `post.postTemplates.list(…)` | `GET /post-templates` | `posts:read` |
 | `post.postTemplates.update(…)` | `PATCH /post-templates/:id` | `posts:write` |
+| `post.promptTemplates.create(…)` | `POST /prompt-templates` | `posts:write` |
+| `post.promptTemplates.delete(…)` | `DELETE /prompt-templates/:id` | `posts:write` |
+| `post.promptTemplates.list(…)` | `GET /prompt-templates` | `posts:read` |
+| `post.promptTemplates.update(…)` | `PATCH /prompt-templates/:id` | `posts:write` |
 | `post.schedule.batch(…)` | `POST /schedule/batch` | `schedule:write` |
 | `post.trendpulse.createPlatformContent(…)` | `POST /trendpulse/platform-content` | `trends:write` |
 | `post.trendpulse.digest(…)` | `POST /trendpulse/digest` | `trends:write` |

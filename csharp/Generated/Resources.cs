@@ -88,6 +88,12 @@ public sealed class ComposerResource
         return _t.RequestAsync("GET", $"/composer/pinterest/boards", query, null, ct);
     }
 
+    /// <summary>GET /composer/pinterest/sections (scope: connections:read).</summary>
+    public Task<JsonElement> PinterestSections(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/composer/pinterest/sections", query, null, ct);
+    }
+
     /// <summary>GET /composer/reddit/flairs (scope: connections:read).</summary>
     public Task<JsonElement> RedditFlairs(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
@@ -731,6 +737,38 @@ public sealed class PostTemplatesResource
     }
 }
 
+/// <summary>The <c>promptTemplates</c> resource group.</summary>
+public sealed class PromptTemplatesResource
+{
+    private readonly Transport _t;
+
+    public PromptTemplatesResource(Transport t) => _t = t;
+
+    /// <summary>POST /prompt-templates (scope: posts:write).</summary>
+    public Task<JsonElement> Create(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/prompt-templates", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
+    /// <summary>DELETE /prompt-templates/:id (scope: posts:write).</summary>
+    public Task<JsonElement> Delete(string id, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("DELETE", $"/prompt-templates/{Transport.Enc(id)}", query, null, ct);
+    }
+
+    /// <summary>GET /prompt-templates (scope: posts:read).</summary>
+    public Task<JsonElement> List(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/prompt-templates", query, null, ct);
+    }
+
+    /// <summary>PATCH /prompt-templates/:id (scope: posts:write).</summary>
+    public Task<JsonElement> Update(string id, object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("PATCH", $"/prompt-templates/{Transport.Enc(id)}", query, body ?? new Dictionary<string, object>(), ct);
+    }
+}
+
 /// <summary>The <c>schedule</c> resource group.</summary>
 public sealed class ScheduleResource
 {
@@ -940,6 +978,7 @@ public abstract class Resources
     public PostsResource Posts { get; }
     public PostTagsResource PostTags { get; }
     public PostTemplatesResource PostTemplates { get; }
+    public PromptTemplatesResource PromptTemplates { get; }
     public ScheduleResource Schedule { get; }
     public TrendpulseResource Trendpulse { get; }
     public VideoResource Video { get; }
@@ -962,6 +1001,7 @@ public abstract class Resources
         Posts = new PostsResource(t);
         PostTags = new PostTagsResource(t);
         PostTemplates = new PostTemplatesResource(t);
+        PromptTemplates = new PromptTemplatesResource(t);
         Schedule = new ScheduleResource(t);
         Trendpulse = new TrendpulseResource(t);
         Video = new VideoResource(t);

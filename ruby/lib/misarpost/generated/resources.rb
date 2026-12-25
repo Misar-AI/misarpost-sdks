@@ -74,6 +74,11 @@ module MisarPost
         @transport.request("GET", "/composer/pinterest/boards", query: query)
       end
 
+      # GET /composer/pinterest/sections (scope: connections:read)
+      def pinterest_sections(query: nil)
+        @transport.request("GET", "/composer/pinterest/sections", query: query)
+      end
+
       # GET /composer/reddit/flairs (scope: connections:read)
       def reddit_flairs(query: nil)
         @transport.request("GET", "/composer/reddit/flairs", query: query)
@@ -614,6 +619,33 @@ module MisarPost
       end
     end
 
+    # The `prompt_templates` resource group.
+    class PromptTemplatesResource
+      def initialize(transport)
+        @transport = transport
+      end
+
+      # POST /prompt-templates (scope: posts:write)
+      def create(body = {}, query: nil, **fields)
+        @transport.request("POST", "/prompt-templates", query: query, body: Transport.body(body, fields))
+      end
+
+      # DELETE /prompt-templates/:id (scope: posts:write)
+      def delete(id, query: nil)
+        @transport.request("DELETE", "/prompt-templates/#{Transport.enc(id)}", query: query)
+      end
+
+      # GET /prompt-templates (scope: posts:read)
+      def list(query: nil)
+        @transport.request("GET", "/prompt-templates", query: query)
+      end
+
+      # PATCH /prompt-templates/:id (scope: posts:write)
+      def update(id, body = {}, query: nil, **fields)
+        @transport.request("PATCH", "/prompt-templates/#{Transport.enc(id)}", query: query, body: Transport.body(body, fields))
+      end
+    end
+
     # The `schedule` resource group.
     class ScheduleResource
       def initialize(transport)
@@ -776,7 +808,7 @@ module MisarPost
 
     # Every resource group, generated from sdks/manifest.json.
     class Resources
-      attr_reader :analytics, :composer, :connections, :contentripple, :drafts, :generate, :growth, :listings, :media, :notifications, :personaforge, :posts, :post_tags, :post_templates, :schedule, :trendpulse, :video, :webhooks, :workspaces
+      attr_reader :analytics, :composer, :connections, :contentripple, :drafts, :generate, :growth, :listings, :media, :notifications, :personaforge, :posts, :post_tags, :post_templates, :prompt_templates, :schedule, :trendpulse, :video, :webhooks, :workspaces
 
       def initialize(transport)
         @analytics = AnalyticsResource.new(transport)
@@ -793,6 +825,7 @@ module MisarPost
         @posts = PostsResource.new(transport)
         @post_tags = PostTagsResource.new(transport)
         @post_templates = PostTemplatesResource.new(transport)
+        @prompt_templates = PromptTemplatesResource.new(transport)
         @schedule = ScheduleResource.new(transport)
         @trendpulse = TrendpulseResource.new(transport)
         @video = VideoResource.new(transport)

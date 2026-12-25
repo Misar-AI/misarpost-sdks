@@ -9,48 +9,50 @@ import "context"
 
 // resources holds every resource group; it is embedded in Client.
 type resources struct {
-	Analytics     *AnalyticsService
-	Composer      *ComposerService
-	Connections   *ConnectionsService
-	Contentripple *ContentrippleService
-	Drafts        *DraftsService
-	Generate      *GenerateService
-	Growth        *GrowthService
-	Listings      *ListingsService
-	Media         *MediaService
-	Notifications *NotificationsService
-	Personaforge  *PersonaforgeService
-	Posts         *PostsService
-	PostTags      *PostTagsService
-	PostTemplates *PostTemplatesService
-	Schedule      *ScheduleService
-	Trendpulse    *TrendpulseService
-	Video         *VideoService
-	Webhooks      *WebhooksService
-	Workspaces    *WorkspacesService
+	Analytics       *AnalyticsService
+	Composer        *ComposerService
+	Connections     *ConnectionsService
+	Contentripple   *ContentrippleService
+	Drafts          *DraftsService
+	Generate        *GenerateService
+	Growth          *GrowthService
+	Listings        *ListingsService
+	Media           *MediaService
+	Notifications   *NotificationsService
+	Personaforge    *PersonaforgeService
+	Posts           *PostsService
+	PostTags        *PostTagsService
+	PostTemplates   *PostTemplatesService
+	PromptTemplates *PromptTemplatesService
+	Schedule        *ScheduleService
+	Trendpulse      *TrendpulseService
+	Video           *VideoService
+	Webhooks        *WebhooksService
+	Workspaces      *WorkspacesService
 }
 
 func newResources(c *Client) resources {
 	return resources{
-		Analytics:     &AnalyticsService{c: c},
-		Composer:      &ComposerService{c: c},
-		Connections:   &ConnectionsService{c: c},
-		Contentripple: &ContentrippleService{c: c},
-		Drafts:        &DraftsService{c: c},
-		Generate:      &GenerateService{c: c},
-		Growth:        &GrowthService{c: c},
-		Listings:      &ListingsService{c: c},
-		Media:         &MediaService{c: c},
-		Notifications: &NotificationsService{c: c},
-		Personaforge:  &PersonaforgeService{c: c},
-		Posts:         &PostsService{c: c},
-		PostTags:      &PostTagsService{c: c},
-		PostTemplates: &PostTemplatesService{c: c},
-		Schedule:      &ScheduleService{c: c},
-		Trendpulse:    &TrendpulseService{c: c},
-		Video:         &VideoService{c: c},
-		Webhooks:      &WebhooksService{c: c},
-		Workspaces:    &WorkspacesService{c: c},
+		Analytics:       &AnalyticsService{c: c},
+		Composer:        &ComposerService{c: c},
+		Connections:     &ConnectionsService{c: c},
+		Contentripple:   &ContentrippleService{c: c},
+		Drafts:          &DraftsService{c: c},
+		Generate:        &GenerateService{c: c},
+		Growth:          &GrowthService{c: c},
+		Listings:        &ListingsService{c: c},
+		Media:           &MediaService{c: c},
+		Notifications:   &NotificationsService{c: c},
+		Personaforge:    &PersonaforgeService{c: c},
+		Posts:           &PostsService{c: c},
+		PostTags:        &PostTagsService{c: c},
+		PostTemplates:   &PostTemplatesService{c: c},
+		PromptTemplates: &PromptTemplatesService{c: c},
+		Schedule:        &ScheduleService{c: c},
+		Trendpulse:      &TrendpulseService{c: c},
+		Video:           &VideoService{c: c},
+		Webhooks:        &WebhooksService{c: c},
+		Workspaces:      &WorkspacesService{c: c},
 	}
 }
 
@@ -124,6 +126,11 @@ func (s *ComposerService) MediumPublications(ctx context.Context, query map[stri
 // PinterestBoards calls GET /composer/pinterest/boards (scope: connections:read).
 func (s *ComposerService) PinterestBoards(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/composer/pinterest/boards", query, nil)
+}
+
+// PinterestSections calls GET /composer/pinterest/sections (scope: connections:read).
+func (s *ComposerService) PinterestSections(ctx context.Context, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "GET", "/composer/pinterest/sections", query, nil)
 }
 
 // RedditFlairs calls GET /composer/reddit/flairs (scope: connections:read).
@@ -639,6 +646,31 @@ func (s *PostTemplatesService) List(ctx context.Context, query map[string]string
 // Update calls PATCH /post-templates/:id (scope: posts:write).
 func (s *PostTemplatesService) Update(ctx context.Context, id string, body map[string]any, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "PATCH", "/post-templates/"+enc(id), query, bodyOrEmpty(body))
+}
+
+// PromptTemplatesService is the `promptTemplates` resource group.
+type PromptTemplatesService struct {
+	c *Client
+}
+
+// Create calls POST /prompt-templates (scope: posts:write).
+func (s *PromptTemplatesService) Create(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/prompt-templates", query, bodyOrEmpty(body))
+}
+
+// Delete calls DELETE /prompt-templates/:id (scope: posts:write).
+func (s *PromptTemplatesService) Delete(ctx context.Context, id string, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "DELETE", "/prompt-templates/"+enc(id), query, nil)
+}
+
+// List calls GET /prompt-templates (scope: posts:read).
+func (s *PromptTemplatesService) List(ctx context.Context, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "GET", "/prompt-templates", query, nil)
+}
+
+// Update calls PATCH /prompt-templates/:id (scope: posts:write).
+func (s *PromptTemplatesService) Update(ctx context.Context, id string, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "PATCH", "/prompt-templates/"+enc(id), query, bodyOrEmpty(body))
 }
 
 // ScheduleService is the `schedule` resource group.

@@ -62,6 +62,10 @@ class ComposerResource {
   Future<Map<String, dynamic>> pinterestBoards({Map<String, dynamic>? query}) =>
       _t.request('GET', '/composer/pinterest/boards', query: query);
 
+  /// GET /composer/pinterest/sections — requires API-key scope `connections:read`.
+  Future<Map<String, dynamic>> pinterestSections({Map<String, dynamic>? query}) =>
+      _t.request('GET', '/composer/pinterest/sections', query: query);
+
   /// GET /composer/reddit/flairs — requires API-key scope `connections:read`.
   Future<Map<String, dynamic>> redditFlairs({Map<String, dynamic>? query}) =>
       _t.request('GET', '/composer/reddit/flairs', query: query);
@@ -511,6 +515,29 @@ class PostTemplatesResource {
       _t.request('PATCH', '/post-templates/${Transport.enc(id)}', query: query, body: body ?? const <String, dynamic>{});
 }
 
+/// The `promptTemplates` resource group.
+class PromptTemplatesResource {
+  final Transport _t;
+
+  PromptTemplatesResource(this._t);
+
+  /// POST /prompt-templates — requires API-key scope `posts:write`.
+  Future<Map<String, dynamic>> create({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/prompt-templates', query: query, body: body ?? const <String, dynamic>{});
+
+  /// DELETE /prompt-templates/:id — requires API-key scope `posts:write`.
+  Future<Map<String, dynamic>> delete(String id, {Map<String, dynamic>? query}) =>
+      _t.request('DELETE', '/prompt-templates/${Transport.enc(id)}', query: query);
+
+  /// GET /prompt-templates — requires API-key scope `posts:read`.
+  Future<Map<String, dynamic>> list({Map<String, dynamic>? query}) =>
+      _t.request('GET', '/prompt-templates', query: query);
+
+  /// PATCH /prompt-templates/:id — requires API-key scope `posts:write`.
+  Future<Map<String, dynamic>> update(String id, {Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('PATCH', '/prompt-templates/${Transport.enc(id)}', query: query, body: body ?? const <String, dynamic>{});
+}
+
 /// The `schedule` resource group.
 class ScheduleResource {
   final Transport _t;
@@ -662,6 +689,7 @@ class Resources {
   final PostsResource posts;
   final PostTagsResource postTags;
   final PostTemplatesResource postTemplates;
+  final PromptTemplatesResource promptTemplates;
   final ScheduleResource schedule;
   final TrendpulseResource trendpulse;
   final VideoResource video;
@@ -683,6 +711,7 @@ class Resources {
         posts = PostsResource(t),
         postTags = PostTagsResource(t),
         postTemplates = PostTemplatesResource(t),
+        promptTemplates = PromptTemplatesResource(t),
         schedule = ScheduleResource(t),
         trendpulse = TrendpulseResource(t),
         video = VideoResource(t),

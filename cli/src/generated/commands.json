@@ -161,6 +161,22 @@
   {
     "resource": "composer",
     "resourceKebab": "composer",
+    "method": "pinterestSections",
+    "command": "pinterest-sections",
+    "verb": "GET",
+    "path": "/composer/pinterest/sections",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [
+      "accountId",
+      "board"
+    ],
+    "hasBody": false,
+    "scope": "connections:read"
+  },
+  {
+    "resource": "composer",
+    "resourceKebab": "composer",
     "method": "redditFlairs",
     "command": "reddit-flairs",
     "verb": "GET",
@@ -1417,6 +1433,62 @@
     "command": "update",
     "verb": "PATCH",
     "path": "/post-templates/:id",
+    "pathParams": [
+      "id"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "posts:write"
+  },
+  {
+    "resource": "promptTemplates",
+    "resourceKebab": "prompt-templates",
+    "method": "create",
+    "command": "create",
+    "verb": "POST",
+    "path": "/prompt-templates",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "posts:write"
+  },
+  {
+    "resource": "promptTemplates",
+    "resourceKebab": "prompt-templates",
+    "method": "delete",
+    "command": "delete",
+    "verb": "DELETE",
+    "path": "/prompt-templates/:id",
+    "pathParams": [
+      "id"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "posts:write"
+  },
+  {
+    "resource": "promptTemplates",
+    "resourceKebab": "prompt-templates",
+    "method": "list",
+    "command": "list",
+    "verb": "GET",
+    "path": "/prompt-templates",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": false,
+    "scope": "posts:read"
+  },
+  {
+    "resource": "promptTemplates",
+    "resourceKebab": "prompt-templates",
+    "method": "update",
+    "command": "update",
+    "verb": "PATCH",
+    "path": "/prompt-templates/:id",
     "pathParams": [
       "id"
     ],

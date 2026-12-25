@@ -69,6 +69,11 @@ public struct ComposerResource {
         return try await t.request("GET", "/composer/pinterest/boards", query: query)
     }
 
+    /// GET /composer/pinterest/sections — requires API-key scope `connections:read`.
+    public func pinterestSections(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/composer/pinterest/sections", query: query)
+    }
+
     /// GET /composer/reddit/flairs — requires API-key scope `connections:read`.
     public func redditFlairs(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/composer/reddit/flairs", query: query)
@@ -585,6 +590,31 @@ public struct PostTemplatesResource {
     }
 }
 
+/// The `promptTemplates` resource group.
+public struct PromptTemplatesResource {
+    let t: Transport
+
+    /// POST /prompt-templates — requires API-key scope `posts:write`.
+    public func create(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/prompt-templates", query: query, body: body)
+    }
+
+    /// DELETE /prompt-templates/:id — requires API-key scope `posts:write`.
+    public func delete(_ id: String, query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("DELETE", "/prompt-templates/\(Transport.enc(id))", query: query)
+    }
+
+    /// GET /prompt-templates — requires API-key scope `posts:read`.
+    public func list(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/prompt-templates", query: query)
+    }
+
+    /// PATCH /prompt-templates/:id — requires API-key scope `posts:write`.
+    public func update(_ id: String, body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("PATCH", "/prompt-templates/\(Transport.enc(id))", query: query, body: body)
+    }
+}
+
 /// The `schedule` resource group.
 public struct ScheduleResource {
     let t: Transport
@@ -753,6 +783,7 @@ open class Resources {
     public let posts: PostsResource
     public let postTags: PostTagsResource
     public let postTemplates: PostTemplatesResource
+    public let promptTemplates: PromptTemplatesResource
     public let schedule: ScheduleResource
     public let trendpulse: TrendpulseResource
     public let video: VideoResource
@@ -774,6 +805,7 @@ open class Resources {
         posts = PostsResource(t: t)
         postTags = PostTagsResource(t: t)
         postTemplates = PostTemplatesResource(t: t)
+        promptTemplates = PromptTemplatesResource(t: t)
         schedule = ScheduleResource(t: t)
         trendpulse = TrendpulseResource(t: t)
         video = VideoResource(t: t)

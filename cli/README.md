@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 commands · zero dependencies**
+**20 resource groups · 132 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -62,6 +62,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost composer media-check --body '{…}'` | `POST /composer/media-check` | `connections:read` |
 | `misarpost composer medium-publications` | `GET /composer/medium/publications` | `connections:read` |
 | `misarpost composer pinterest-boards` | `GET /composer/pinterest/boards` | `connections:read` |
+| `misarpost composer pinterest-sections` | `GET /composer/pinterest/sections` | `connections:read` |
 | `misarpost composer reddit-flairs` | `GET /composer/reddit/flairs` | `connections:read` |
 | `misarpost composer slack-channels` | `GET /composer/slack/channels` | `connections:read` |
 | `misarpost composer whop-forums` | `GET /composer/whop/forums` | `connections:read` |
@@ -153,6 +154,10 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost post-templates get <id>` | `GET /post-templates/:id` | `posts:read` |
 | `misarpost post-templates list` | `GET /post-templates` | `posts:read` |
 | `misarpost post-templates update <id> --body '{…}'` | `PATCH /post-templates/:id` | `posts:write` |
+| `misarpost prompt-templates create --body '{…}'` | `POST /prompt-templates` | `posts:write` |
+| `misarpost prompt-templates delete <id>` | `DELETE /prompt-templates/:id` | `posts:write` |
+| `misarpost prompt-templates list` | `GET /prompt-templates` | `posts:read` |
+| `misarpost prompt-templates update <id> --body '{…}'` | `PATCH /prompt-templates/:id` | `posts:write` |
 | `misarpost schedule batch --body '{…}'` | `POST /schedule/batch` | `schedule:write` |
 | `misarpost trendpulse create-platform-content --body '{…}'` | `POST /trendpulse/platform-content` | `trends:write` |
 | `misarpost trendpulse digest` | `POST /trendpulse/digest` | `trends:write` |

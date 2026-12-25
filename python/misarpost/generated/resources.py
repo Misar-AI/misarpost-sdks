@@ -111,6 +111,14 @@ class ComposerResource:
         """GET /composer/pinterest/boards (scope: connections:read) — async."""
         return await self._t.arequest("GET", f"/composer/pinterest/boards", params=query)
 
+    def pinterest_sections(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /composer/pinterest/sections (scope: connections:read)."""
+        return self._t.request("GET", f"/composer/pinterest/sections", params=query)
+
+    async def apinterest_sections(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /composer/pinterest/sections (scope: connections:read) — async."""
+        return await self._t.arequest("GET", f"/composer/pinterest/sections", params=query)
+
     def reddit_flairs(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /composer/reddit/flairs (scope: connections:read)."""
         return self._t.request("GET", f"/composer/reddit/flairs", params=query)
@@ -924,6 +932,45 @@ class PostTemplatesResource:
         return await self._t.arequest("PATCH", f"/post-templates/{enc(id)}", params=query, json=body if body is not None else {})
 
 
+class PromptTemplatesResource:
+    """The `prompt_templates` resource group."""
+
+    def __init__(self, transport: Transport) -> None:
+        self._t = transport
+
+    def create(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /prompt-templates (scope: posts:write)."""
+        return self._t.request("POST", f"/prompt-templates", params=query, json=body if body is not None else {})
+
+    async def acreate(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /prompt-templates (scope: posts:write) — async."""
+        return await self._t.arequest("POST", f"/prompt-templates", params=query, json=body if body is not None else {})
+
+    def delete(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """DELETE /prompt-templates/:id (scope: posts:write)."""
+        return self._t.request("DELETE", f"/prompt-templates/{enc(id)}", params=query)
+
+    async def adelete(self, id: str, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """DELETE /prompt-templates/:id (scope: posts:write) — async."""
+        return await self._t.arequest("DELETE", f"/prompt-templates/{enc(id)}", params=query)
+
+    def list(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /prompt-templates (scope: posts:read)."""
+        return self._t.request("GET", f"/prompt-templates", params=query)
+
+    async def alist(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /prompt-templates (scope: posts:read) — async."""
+        return await self._t.arequest("GET", f"/prompt-templates", params=query)
+
+    def update(self, id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /prompt-templates/:id (scope: posts:write)."""
+        return self._t.request("PATCH", f"/prompt-templates/{enc(id)}", params=query, json=body if body is not None else {})
+
+    async def aupdate(self, id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /prompt-templates/:id (scope: posts:write) — async."""
+        return await self._t.arequest("PATCH", f"/prompt-templates/{enc(id)}", params=query, json=body if body is not None else {})
+
+
 class ScheduleResource:
     """The `schedule` resource group."""
 
@@ -1177,6 +1224,7 @@ class GeneratedResources:
         self.posts = PostsResource(transport)
         self.post_tags = PostTagsResource(transport)
         self.post_templates = PostTemplatesResource(transport)
+        self.prompt_templates = PromptTemplatesResource(transport)
         self.schedule = ScheduleResource(transport)
         self.trendpulse = TrendpulseResource(transport)
         self.video = VideoResource(transport)

@@ -5,7 +5,7 @@
 [![Gem](https://img.shields.io/gem/v/misarpost)](https://rubygems.org/gems/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · zero runtime dependencies**
+**20 resource groups · 132 methods · zero runtime dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -49,7 +49,7 @@ post = MisarPost::Client.new(ENV.fetch("MISARPOST_API_KEY"))
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `post.analytics` | `stats`, `trends` | `analytics:read` |
-| `post.composer` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `reddit_flairs`, `slack_channels`, `whop_forums` | `connections:read` |
+| `post.composer` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `pinterest_sections`, `reddit_flairs`, `slack_channels`, `whop_forums` | `connections:read` |
 | `post.connections` | `channel_access`, `list`, `plugs`, `region`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
@@ -62,6 +62,7 @@ post = MisarPost::Client.new(ENV.fetch("MISARPOST_API_KEY"))
 | `post.posts` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry_`, `revert`, `revert_batch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `post.post_tags` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.post_templates` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
+| `post.prompt_templates` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `post.schedule` | `batch` | `schedule:write` |
 | `post.trendpulse` | `create_platform_content`, `digest`, `fetch`, `hooks`, `list`, `list_platform_content`, `performance`, `pipeline`, `refresh`, `use_platform_content` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
 | `post.video` | `avatars`, `generate`, `script`, `status`, `voices` | `media:read`, `generate:write` |
@@ -145,6 +146,7 @@ ok = MisarPost.verify_webhook_signature(secret, request.raw_post, request.header
 | `post.composer.media_check` | `POST /composer/media-check` | `connections:read` |
 | `post.composer.medium_publications` | `GET /composer/medium/publications` | `connections:read` |
 | `post.composer.pinterest_boards` | `GET /composer/pinterest/boards` | `connections:read` |
+| `post.composer.pinterest_sections` | `GET /composer/pinterest/sections` | `connections:read` |
 | `post.composer.reddit_flairs` | `GET /composer/reddit/flairs` | `connections:read` |
 | `post.composer.slack_channels` | `GET /composer/slack/channels` | `connections:read` |
 | `post.composer.whop_forums` | `GET /composer/whop/forums` | `connections:read` |
@@ -236,6 +238,10 @@ ok = MisarPost.verify_webhook_signature(secret, request.raw_post, request.header
 | `post.post_templates.get` | `GET /post-templates/:id` | `posts:read` |
 | `post.post_templates.list` | `GET /post-templates` | `posts:read` |
 | `post.post_templates.update` | `PATCH /post-templates/:id` | `posts:write` |
+| `post.prompt_templates.create` | `POST /prompt-templates` | `posts:write` |
+| `post.prompt_templates.delete` | `DELETE /prompt-templates/:id` | `posts:write` |
+| `post.prompt_templates.list` | `GET /prompt-templates` | `posts:read` |
+| `post.prompt_templates.update` | `PATCH /prompt-templates/:id` | `posts:write` |
 | `post.schedule.batch` | `POST /schedule/batch` | `schedule:write` |
 | `post.trendpulse.create_platform_content` | `POST /trendpulse/platform-content` | `trends:write` |
 | `post.trendpulse.digest` | `POST /trendpulse/digest` | `trends:write` |

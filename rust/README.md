@@ -6,7 +6,7 @@
 [![docs.rs](https://img.shields.io/docsrs/misarpost)](https://docs.rs/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · rustls, no OpenSSL**
+**20 resource groups · 132 methods · rustls, no OpenSSL**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -46,7 +46,7 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `client.analytics()` | `stats`, `trends` | `analytics:read` |
-| `client.composer()` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `reddit_flairs`, `slack_channels`, `whop_forums` | `connections:read` |
+| `client.composer()` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `pinterest_sections`, `reddit_flairs`, `slack_channels`, `whop_forums` | `connections:read` |
 | `client.connections()` | `channel_access`, `list`, `plugs`, `region`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `client.contentripple()` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.drafts()` | `create`, `list` | `posts:write`, `posts:read` |
@@ -59,6 +59,7 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 | `client.posts()` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry`, `revert`, `revert_batch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
 | `client.post_tags()` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `client.post_templates()` | `create`, `delete`, `get`, `list`, `update` | `posts:write`, `posts:read` |
+| `client.prompt_templates()` | `create`, `delete`, `list`, `update` | `posts:write`, `posts:read` |
 | `client.schedule()` | `batch` | `schedule:write` |
 | `client.trendpulse()` | `create_platform_content`, `digest`, `fetch`, `hooks`, `list`, `list_platform_content`, `performance`, `pipeline`, `refresh`, `use_platform_content` | `trends:write`, `trends:read`, `analytics:read`, `schedule:write` |
 | `client.video()` | `avatars`, `generate`, `script`, `status`, `voices` | `media:read`, `generate:write` |
@@ -155,6 +156,7 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 | `client.composer().media_check(…)` | `POST /composer/media-check` | `connections:read` |
 | `client.composer().medium_publications(…)` | `GET /composer/medium/publications` | `connections:read` |
 | `client.composer().pinterest_boards(…)` | `GET /composer/pinterest/boards` | `connections:read` |
+| `client.composer().pinterest_sections(…)` | `GET /composer/pinterest/sections` | `connections:read` |
 | `client.composer().reddit_flairs(…)` | `GET /composer/reddit/flairs` | `connections:read` |
 | `client.composer().slack_channels(…)` | `GET /composer/slack/channels` | `connections:read` |
 | `client.composer().whop_forums(…)` | `GET /composer/whop/forums` | `connections:read` |
@@ -246,6 +248,10 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 | `client.post_templates().get(…)` | `GET /post-templates/:id` | `posts:read` |
 | `client.post_templates().list(…)` | `GET /post-templates` | `posts:read` |
 | `client.post_templates().update(…)` | `PATCH /post-templates/:id` | `posts:write` |
+| `client.prompt_templates().create(…)` | `POST /prompt-templates` | `posts:write` |
+| `client.prompt_templates().delete(…)` | `DELETE /prompt-templates/:id` | `posts:write` |
+| `client.prompt_templates().list(…)` | `GET /prompt-templates` | `posts:read` |
+| `client.prompt_templates().update(…)` | `PATCH /prompt-templates/:id` | `posts:write` |
 | `client.schedule().batch(…)` | `POST /schedule/batch` | `schedule:write` |
 | `client.trendpulse().create_platform_content(…)` | `POST /trendpulse/platform-content` | `trends:write` |
 | `client.trendpulse().digest(…)` | `POST /trendpulse/digest` | `trends:write` |

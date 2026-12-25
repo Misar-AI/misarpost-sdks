@@ -67,6 +67,11 @@ export class ComposerResource {
     return this.t.request<T>("GET", `/composer/pinterest/boards`, { query: query, options });
   }
 
+  /** GET /composer/pinterest/sections — requires API-key scope `connections:read`. */
+  pinterestSections<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/composer/pinterest/sections`, { query: query, options });
+  }
+
   /** GET /composer/reddit/flairs — requires API-key scope `connections:read`. */
   redditFlairs<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/composer/reddit/flairs`, { query: query, options });
@@ -571,6 +576,30 @@ export class PostTemplatesResource {
   }
 }
 
+export class PromptTemplatesResource {
+  constructor(private readonly t: Transport) {}
+
+  /** POST /prompt-templates — requires API-key scope `posts:write`. */
+  create<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/prompt-templates`, { query: query, body, options });
+  }
+
+  /** DELETE /prompt-templates/:id — requires API-key scope `posts:write`. */
+  delete<T = unknown>(id: string, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("DELETE", `/prompt-templates/${enc(id)}`, { query: query, options });
+  }
+
+  /** GET /prompt-templates — requires API-key scope `posts:read`. */
+  list<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/prompt-templates`, { query: query, options });
+  }
+
+  /** PATCH /prompt-templates/:id — requires API-key scope `posts:write`. */
+  update<T = unknown>(id: string, body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("PATCH", `/prompt-templates/${enc(id)}`, { query: query, body, options });
+  }
+}
+
 export class ScheduleResource {
   constructor(private readonly t: Transport) {}
 
@@ -732,6 +761,7 @@ export class GeneratedResources {
   readonly posts: PostsResource;
   readonly postTags: PostTagsResource;
   readonly postTemplates: PostTemplatesResource;
+  readonly promptTemplates: PromptTemplatesResource;
   readonly schedule: ScheduleResource;
   readonly trendpulse: TrendpulseResource;
   readonly video: VideoResource;
@@ -753,6 +783,7 @@ export class GeneratedResources {
     this.posts = new PostsResource(t);
     this.postTags = new PostTagsResource(t);
     this.postTemplates = new PostTemplatesResource(t);
+    this.promptTemplates = new PromptTemplatesResource(t);
     this.schedule = new ScheduleResource(t);
     this.trendpulse = new TrendpulseResource(t);
     this.video = new VideoResource(t);

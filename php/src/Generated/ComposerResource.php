@@ -119,6 +119,17 @@ final class ComposerResource
     }
 
     /**
+     * GET /composer/pinterest/sections (scope: connections:read).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function pinterestSections(array $query = []): array
+    {
+        return $this->t->request('GET', '/composer/pinterest/sections', $query);
+    }
+
+    /**
      * GET /composer/reddit/flairs (scope: connections:read).
      *
      * @param array<string, mixed> $query

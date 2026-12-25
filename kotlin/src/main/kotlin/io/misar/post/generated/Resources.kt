@@ -56,6 +56,10 @@ class ComposerResource(private val t: Transport) {
     suspend fun pinterestBoards(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/composer/pinterest/boards", query, null)
 
+    /** GET /composer/pinterest/sections — requires API-key scope `connections:read`. */
+    suspend fun pinterestSections(query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("GET", "/composer/pinterest/sections", query, null)
+
     /** GET /composer/reddit/flairs — requires API-key scope `connections:read`. */
     suspend fun redditFlairs(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/composer/reddit/flairs", query, null)
@@ -457,6 +461,25 @@ class PostTemplatesResource(private val t: Transport) {
         t.request("PATCH", "/post-templates/${Transport.enc(id)}", query, body)
 }
 
+/** The `promptTemplates` resource group. */
+class PromptTemplatesResource(private val t: Transport) {
+    /** POST /prompt-templates — requires API-key scope `posts:write`. */
+    suspend fun create(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/prompt-templates", query, body)
+
+    /** DELETE /prompt-templates/:id — requires API-key scope `posts:write`. */
+    suspend fun delete(id: String, query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("DELETE", "/prompt-templates/${Transport.enc(id)}", query, null)
+
+    /** GET /prompt-templates — requires API-key scope `posts:read`. */
+    suspend fun list(query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("GET", "/prompt-templates", query, null)
+
+    /** PATCH /prompt-templates/:id — requires API-key scope `posts:write`. */
+    suspend fun update(id: String, body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("PATCH", "/prompt-templates/${Transport.enc(id)}", query, body)
+}
+
 /** The `schedule` resource group. */
 class ScheduleResource(private val t: Transport) {
     /** POST /schedule/batch — requires API-key scope `schedule:write`. */
@@ -588,6 +611,7 @@ open class Resources(t: Transport) {
     val posts = PostsResource(t)
     val postTags = PostTagsResource(t)
     val postTemplates = PostTemplatesResource(t)
+    val promptTemplates = PromptTemplatesResource(t)
     val schedule = ScheduleResource(t)
     val trendpulse = TrendpulseResource(t)
     val video = VideoResource(t)

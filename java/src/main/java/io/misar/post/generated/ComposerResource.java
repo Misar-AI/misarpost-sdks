@@ -113,6 +113,16 @@ public final class ComposerResource {
         return pinterestBoards(null);
     }
 
+    /** GET /composer/pinterest/sections (scope: connections:read). */
+    public Map<String, Object> pinterestSections(Map<String, Object> query) {
+        return t.request("GET", "/composer/pinterest/sections", query, null);
+    }
+
+    /** GET /composer/pinterest/sections (scope: connections:read). */
+    public Map<String, Object> pinterestSections() {
+        return pinterestSections(null);
+    }
+
     /** GET /composer/reddit/flairs (scope: connections:read). */
     public Map<String, Object> redditFlairs(Map<String, Object> query) {
         return t.request("GET", "/composer/reddit/flairs", query, null);

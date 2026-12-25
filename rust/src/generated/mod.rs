@@ -81,6 +81,11 @@ impl Client {
         PostTemplates { c: self }
     }
 
+    /// The `prompt_templates` resource group.
+    pub fn prompt_templates(&self) -> PromptTemplates<'_> {
+        PromptTemplates { c: self }
+    }
+
     /// The `schedule` resource group.
     pub fn schedule(&self) -> Schedule<'_> {
         Schedule { c: self }
@@ -175,6 +180,11 @@ impl<'a> Composer<'a> {
     /// GET /composer/pinterest/boards — requires API-key scope `connections:read`.
     pub async fn pinterest_boards(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/composer/pinterest/boards", query, None).await
+    }
+
+    /// GET /composer/pinterest/sections — requires API-key scope `connections:read`.
+    pub async fn pinterest_sections(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, "/composer/pinterest/sections", query, None).await
     }
 
     /// GET /composer/reddit/flairs — requires API-key scope `connections:read`.
@@ -726,6 +736,34 @@ impl<'a> PostTemplates<'a> {
     /// PATCH /post-templates/:id — requires API-key scope `posts:write`.
     pub async fn update(&self, id: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::PATCH, &format!("/post-templates/{}", enc(id)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+}
+
+/// The `prompt_templates` resource group.
+#[derive(Debug, Clone, Copy)]
+pub struct PromptTemplates<'a> {
+    c: &'a Client,
+}
+
+impl<'a> PromptTemplates<'a> {
+    /// POST /prompt-templates — requires API-key scope `posts:write`.
+    pub async fn create(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/prompt-templates", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
+    /// DELETE /prompt-templates/:id — requires API-key scope `posts:write`.
+    pub async fn delete(&self, id: &str, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::DELETE, &format!("/prompt-templates/{}", enc(id)), query, None).await
+    }
+
+    /// GET /prompt-templates — requires API-key scope `posts:read`.
+    pub async fn list(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, "/prompt-templates", query, None).await
+    }
+
+    /// PATCH /prompt-templates/:id — requires API-key scope `posts:write`.
+    pub async fn update(&self, id: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::PATCH, &format!("/prompt-templates/{}", enc(id)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 }
 

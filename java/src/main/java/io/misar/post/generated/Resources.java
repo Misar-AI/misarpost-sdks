@@ -23,6 +23,7 @@ public class Resources {
     public final PostsResource posts;
     public final PostTagsResource postTags;
     public final PostTemplatesResource postTemplates;
+    public final PromptTemplatesResource promptTemplates;
     public final ScheduleResource schedule;
     public final TrendpulseResource trendpulse;
     public final VideoResource video;
@@ -44,6 +45,7 @@ public class Resources {
         this.posts = new PostsResource(t);
         this.postTags = new PostTagsResource(t);
         this.postTemplates = new PostTemplatesResource(t);
+        this.promptTemplates = new PromptTemplatesResource(t);
         this.schedule = new ScheduleResource(t);
         this.trendpulse = new TrendpulseResource(t);
         this.video = new VideoResource(t);
