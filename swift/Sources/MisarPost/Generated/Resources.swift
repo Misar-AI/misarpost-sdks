@@ -315,36 +315,6 @@ public struct GrowthResource {
     }
 }
 
-/// The `listings` resource group.
-public struct ListingsResource {
-    let t: Transport
-
-    /// POST /listings/:slug/kit — requires API-key scope `listings:write`.
-    public func kit(_ slug: String, query: [String: String]? = nil) async throws -> [String: Any] {
-        return try await t.request("POST", "/listings/\(Transport.enc(slug))/kit", query: query)
-    }
-
-    /// GET /listings — requires API-key scope `listings:read`.
-    public func list(query: [String: String]? = nil) async throws -> [String: Any] {
-        return try await t.request("GET", "/listings", query: query)
-    }
-
-    /// GET /listings/profile — requires API-key scope `listings:read`.
-    public func listProfile(query: [String: String]? = nil) async throws -> [String: Any] {
-        return try await t.request("GET", "/listings/profile", query: query)
-    }
-
-    /// PATCH /listings/:slug — requires API-key scope `listings:write`.
-    public func update(_ slug: String, body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
-        return try await t.request("PATCH", "/listings/\(Transport.enc(slug))", query: query, body: body)
-    }
-
-    /// PUT /listings/profile — requires API-key scope `listings:write`.
-    public func updateProfile(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
-        return try await t.request("PUT", "/listings/profile", query: query, body: body)
-    }
-}
-
 /// The `media` resource group.
 public struct MediaResource {
     let t: Transport
@@ -776,7 +746,6 @@ open class Resources {
     public let drafts: DraftsResource
     public let generate: GenerateResource
     public let growth: GrowthResource
-    public let listings: ListingsResource
     public let media: MediaResource
     public let notifications: NotificationsResource
     public let personaforge: PersonaforgeResource
@@ -798,7 +767,6 @@ open class Resources {
         drafts = DraftsResource(t: t)
         generate = GenerateResource(t: t)
         growth = GrowthResource(t: t)
-        listings = ListingsResource(t: t)
         media = MediaResource(t: t)
         notifications = NotificationsResource(t: t)
         personaforge = PersonaforgeResource(t: t)

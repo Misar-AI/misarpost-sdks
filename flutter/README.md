@@ -5,7 +5,7 @@
 [![pub](https://img.shields.io/pub/v/misarpost_flutter)](https://pub.dev/packages/misarpost_flutter)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**20 resource groups · 132 methods · `http` + `crypto` only**
+**19 resource groups · 127 methods · `http` + `crypto` only**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -49,7 +49,6 @@ final post = MisarPostClient(apiKey);
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
 | `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `ink`, `localCheck`, `localSave`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
 | `post.growth` | `createShowcase`, `domainBoost`, `listShowcase`, `nextOpportunity`, `opportunities`, `overview`, `playbooks`, `rolloutPlan`, `showcaseVerify`, `urlAudit`, `verifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
-| `post.listings` | `kit`, `list`, `listProfile`, `update`, `updateProfile` | `listings:write`, `listings:read` |
 | `post.media` | `delete`, `list`, `update` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `readAll`, `update` | `notifications:read`, `notifications:write` |
 | `post.personaforge` | `approveReplies`, `bio`, `createCompetitors`, `createPersona`, `createReplies`, `createVoice`, `deletePersona`, `generate`, `getPersona`, `getVoice`, `listCompetitors`, `listPersonas`, `listReplies`, `personaStatus`, `updatePersona` | `personas:write`, `generate:write`, `personas:read` |
@@ -184,11 +183,6 @@ final ok = verifyWebhookSignature(secret, rawBodyBytes, request.headers[webhookS
 | `post.growth.showcaseVerify(…)` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `post.growth.urlAudit(…)` | `POST /growth/url-audit` | `analytics:read` |
 | `post.growth.verifyBacklinks(…)` | `POST /growth/verify-backlinks` | `analytics:read` |
-| `post.listings.kit(…)` | `POST /listings/:slug/kit` | `listings:write` |
-| `post.listings.list(…)` | `GET /listings` | `listings:read` |
-| `post.listings.listProfile(…)` | `GET /listings/profile` | `listings:read` |
-| `post.listings.update(…)` | `PATCH /listings/:slug` | `listings:write` |
-| `post.listings.updateProfile(…)` | `PUT /listings/profile` | `listings:write` |
 | `post.media.delete(…)` | `DELETE /media/:id` | `media:write` |
 | `post.media.list(…)` | `GET /media` | `media:read` |
 | `post.media.update(…)` | `PATCH /media/:id` | `media:write` |

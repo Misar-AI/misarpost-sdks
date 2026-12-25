@@ -46,11 +46,6 @@ impl Client {
         Growth { c: self }
     }
 
-    /// The `listings` resource group.
-    pub fn listings(&self) -> Listings<'_> {
-        Listings { c: self }
-    }
-
     /// The `media` resource group.
     pub fn media(&self) -> Media<'_> {
         Media { c: self }
@@ -440,39 +435,6 @@ impl<'a> Growth<'a> {
     /// POST /growth/verify-backlinks — requires API-key scope `analytics:read`.
     pub async fn verify_backlinks(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::POST, "/growth/verify-backlinks", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
-    }
-}
-
-/// The `listings` resource group.
-#[derive(Debug, Clone, Copy)]
-pub struct Listings<'a> {
-    c: &'a Client,
-}
-
-impl<'a> Listings<'a> {
-    /// POST /listings/:slug/kit — requires API-key scope `listings:write`.
-    pub async fn kit(&self, slug: &str, query: Option<&Query>) -> Result<Value> {
-        self.c.request(Method::POST, &format!("/listings/{}/kit", enc(slug)), query, None).await
-    }
-
-    /// GET /listings — requires API-key scope `listings:read`.
-    pub async fn list(&self, query: Option<&Query>) -> Result<Value> {
-        self.c.request(Method::GET, "/listings", query, None).await
-    }
-
-    /// GET /listings/profile — requires API-key scope `listings:read`.
-    pub async fn list_profile(&self, query: Option<&Query>) -> Result<Value> {
-        self.c.request(Method::GET, "/listings/profile", query, None).await
-    }
-
-    /// PATCH /listings/:slug — requires API-key scope `listings:write`.
-    pub async fn update(&self, slug: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
-        self.c.request(Method::PATCH, &format!("/listings/{}", enc(slug)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
-    }
-
-    /// PUT /listings/profile — requires API-key scope `listings:write`.
-    pub async fn update_profile(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
-        self.c.request(Method::PUT, "/listings/profile", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 }
 

@@ -393,44 +393,6 @@ public sealed class GrowthResource
     }
 }
 
-/// <summary>The <c>listings</c> resource group.</summary>
-public sealed class ListingsResource
-{
-    private readonly Transport _t;
-
-    public ListingsResource(Transport t) => _t = t;
-
-    /// <summary>POST /listings/:slug/kit (scope: listings:write).</summary>
-    public Task<JsonElement> Kit(string slug, IDictionary<string, string>? query = null, CancellationToken ct = default)
-    {
-        return _t.RequestAsync("POST", $"/listings/{Transport.Enc(slug)}/kit", query, null, ct);
-    }
-
-    /// <summary>GET /listings (scope: listings:read).</summary>
-    public Task<JsonElement> List(IDictionary<string, string>? query = null, CancellationToken ct = default)
-    {
-        return _t.RequestAsync("GET", $"/listings", query, null, ct);
-    }
-
-    /// <summary>GET /listings/profile (scope: listings:read).</summary>
-    public Task<JsonElement> ListProfile(IDictionary<string, string>? query = null, CancellationToken ct = default)
-    {
-        return _t.RequestAsync("GET", $"/listings/profile", query, null, ct);
-    }
-
-    /// <summary>PATCH /listings/:slug (scope: listings:write).</summary>
-    public Task<JsonElement> Update(string slug, object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
-    {
-        return _t.RequestAsync("PATCH", $"/listings/{Transport.Enc(slug)}", query, body ?? new Dictionary<string, object>(), ct);
-    }
-
-    /// <summary>PUT /listings/profile (scope: listings:write).</summary>
-    public Task<JsonElement> UpdateProfile(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
-    {
-        return _t.RequestAsync("PUT", $"/listings/profile", query, body ?? new Dictionary<string, object>(), ct);
-    }
-}
-
 /// <summary>The <c>media</c> resource group.</summary>
 public sealed class MediaResource
 {
@@ -971,7 +933,6 @@ public abstract class Resources
     public DraftsResource Drafts { get; }
     public GenerateResource Generate { get; }
     public GrowthResource Growth { get; }
-    public ListingsResource Listings { get; }
     public MediaResource Media { get; }
     public NotificationsResource Notifications { get; }
     public PersonaforgeResource Personaforge { get; }
@@ -994,7 +955,6 @@ public abstract class Resources
         Drafts = new DraftsResource(t);
         Generate = new GenerateResource(t);
         Growth = new GrowthResource(t);
-        Listings = new ListingsResource(t);
         Media = new MediaResource(t);
         Notifications = new NotificationsResource(t);
         Personaforge = new PersonaforgeResource(t);

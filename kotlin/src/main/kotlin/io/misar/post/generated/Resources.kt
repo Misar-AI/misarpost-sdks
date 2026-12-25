@@ -248,29 +248,6 @@ class GrowthResource(private val t: Transport) {
         t.request("POST", "/growth/verify-backlinks", query, body)
 }
 
-/** The `listings` resource group. */
-class ListingsResource(private val t: Transport) {
-    /** POST /listings/:slug/kit — requires API-key scope `listings:write`. */
-    suspend fun kit(slug: String, query: Map<String, Any?>? = null): Map<String, Any?> =
-        t.request("POST", "/listings/${Transport.enc(slug)}/kit", query, null)
-
-    /** GET /listings — requires API-key scope `listings:read`. */
-    suspend fun list(query: Map<String, Any?>? = null): Map<String, Any?> =
-        t.request("GET", "/listings", query, null)
-
-    /** GET /listings/profile — requires API-key scope `listings:read`. */
-    suspend fun listProfile(query: Map<String, Any?>? = null): Map<String, Any?> =
-        t.request("GET", "/listings/profile", query, null)
-
-    /** PATCH /listings/:slug — requires API-key scope `listings:write`. */
-    suspend fun update(slug: String, body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
-        t.request("PATCH", "/listings/${Transport.enc(slug)}", query, body)
-
-    /** PUT /listings/profile — requires API-key scope `listings:write`. */
-    suspend fun updateProfile(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
-        t.request("PUT", "/listings/profile", query, body)
-}
-
 /** The `media` resource group. */
 class MediaResource(private val t: Transport) {
     /** DELETE /media/:id — requires API-key scope `media:write`. */
@@ -604,7 +581,6 @@ open class Resources(t: Transport) {
     val drafts = DraftsResource(t)
     val generate = GenerateResource(t)
     val growth = GrowthResource(t)
-    val listings = ListingsResource(t)
     val media = MediaResource(t)
     val notifications = NotificationsResource(t)
     val personaforge = PersonaforgeResource(t)

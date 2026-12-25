@@ -6,7 +6,7 @@
 [![docs.rs](https://img.shields.io/docsrs/misarpost)](https://docs.rs/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**20 resource groups · 132 methods · rustls, no OpenSSL**
+**19 resource groups · 127 methods · rustls, no OpenSSL**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -52,7 +52,6 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 | `client.drafts()` | `create`, `list` | `posts:write`, `posts:read` |
 | `client.generate()` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `ink`, `local_check`, `local_save`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
 | `client.growth()` | `create_showcase`, `domain_boost`, `list_showcase`, `next_opportunity`, `opportunities`, `overview`, `playbooks`, `rollout_plan`, `showcase_verify`, `url_audit`, `verify_backlinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
-| `client.listings()` | `kit`, `list`, `list_profile`, `update`, `update_profile` | `listings:write`, `listings:read` |
 | `client.media()` | `delete`, `list`, `update` | `media:write`, `media:read` |
 | `client.notifications()` | `list`, `read_all`, `update` | `notifications:read`, `notifications:write` |
 | `client.personaforge()` | `approve_replies`, `bio`, `create_competitors`, `create_persona`, `create_replies`, `create_voice`, `delete_persona`, `generate`, `get_persona`, `get_voice`, `list_competitors`, `list_personas`, `list_replies`, `persona_status`, `update_persona` | `personas:write`, `generate:write`, `personas:read` |
@@ -200,11 +199,6 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 | `client.growth().showcase_verify(…)` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `client.growth().url_audit(…)` | `POST /growth/url-audit` | `analytics:read` |
 | `client.growth().verify_backlinks(…)` | `POST /growth/verify-backlinks` | `analytics:read` |
-| `client.listings().kit(…)` | `POST /listings/:slug/kit` | `listings:write` |
-| `client.listings().list(…)` | `GET /listings` | `listings:read` |
-| `client.listings().list_profile(…)` | `GET /listings/profile` | `listings:read` |
-| `client.listings().update(…)` | `PATCH /listings/:slug` | `listings:write` |
-| `client.listings().update_profile(…)` | `PUT /listings/profile` | `listings:write` |
 | `client.media().delete(…)` | `DELETE /media/:id` | `media:write` |
 | `client.media().list(…)` | `GET /media` | `media:read` |
 | `client.media().update(…)` | `PATCH /media/:id` | `media:write` |

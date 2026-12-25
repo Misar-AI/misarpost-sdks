@@ -274,33 +274,6 @@ class GrowthResource {
       _t.request('POST', '/growth/verify-backlinks', query: query, body: body ?? const <String, dynamic>{});
 }
 
-/// The `listings` resource group.
-class ListingsResource {
-  final Transport _t;
-
-  ListingsResource(this._t);
-
-  /// POST /listings/:slug/kit — requires API-key scope `listings:write`.
-  Future<Map<String, dynamic>> kit(String slug, {Map<String, dynamic>? query}) =>
-      _t.request('POST', '/listings/${Transport.enc(slug)}/kit', query: query);
-
-  /// GET /listings — requires API-key scope `listings:read`.
-  Future<Map<String, dynamic>> list({Map<String, dynamic>? query}) =>
-      _t.request('GET', '/listings', query: query);
-
-  /// GET /listings/profile — requires API-key scope `listings:read`.
-  Future<Map<String, dynamic>> listProfile({Map<String, dynamic>? query}) =>
-      _t.request('GET', '/listings/profile', query: query);
-
-  /// PATCH /listings/:slug — requires API-key scope `listings:write`.
-  Future<Map<String, dynamic>> update(String slug, {Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
-      _t.request('PATCH', '/listings/${Transport.enc(slug)}', query: query, body: body ?? const <String, dynamic>{});
-
-  /// PUT /listings/profile — requires API-key scope `listings:write`.
-  Future<Map<String, dynamic>> updateProfile({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
-      _t.request('PUT', '/listings/profile', query: query, body: body ?? const <String, dynamic>{});
-}
-
 /// The `media` resource group.
 class MediaResource {
   final Transport _t;
@@ -682,7 +655,6 @@ class Resources {
   final DraftsResource drafts;
   final GenerateResource generate;
   final GrowthResource growth;
-  final ListingsResource listings;
   final MediaResource media;
   final NotificationsResource notifications;
   final PersonaforgeResource personaforge;
@@ -704,7 +676,6 @@ class Resources {
         drafts = DraftsResource(t),
         generate = GenerateResource(t),
         growth = GrowthResource(t),
-        listings = ListingsResource(t),
         media = MediaResource(t),
         notifications = NotificationsResource(t),
         personaforge = PersonaforgeResource(t),

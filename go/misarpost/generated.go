@@ -16,7 +16,6 @@ type resources struct {
 	Drafts          *DraftsService
 	Generate        *GenerateService
 	Growth          *GrowthService
-	Listings        *ListingsService
 	Media           *MediaService
 	Notifications   *NotificationsService
 	Personaforge    *PersonaforgeService
@@ -40,7 +39,6 @@ func newResources(c *Client) resources {
 		Drafts:          &DraftsService{c: c},
 		Generate:        &GenerateService{c: c},
 		Growth:          &GrowthService{c: c},
-		Listings:        &ListingsService{c: c},
 		Media:           &MediaService{c: c},
 		Notifications:   &NotificationsService{c: c},
 		Personaforge:    &PersonaforgeService{c: c},
@@ -371,36 +369,6 @@ func (s *GrowthService) UrlAudit(ctx context.Context, body map[string]any, query
 // VerifyBacklinks calls POST /growth/verify-backlinks (scope: analytics:read).
 func (s *GrowthService) VerifyBacklinks(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "POST", "/growth/verify-backlinks", query, bodyOrEmpty(body))
-}
-
-// ListingsService is the `listings` resource group.
-type ListingsService struct {
-	c *Client
-}
-
-// Kit calls POST /listings/:slug/kit (scope: listings:write).
-func (s *ListingsService) Kit(ctx context.Context, slug string, query map[string]string) (map[string]any, error) {
-	return s.c.Do(ctx, "POST", "/listings/"+enc(slug)+"/kit", query, nil)
-}
-
-// List calls GET /listings (scope: listings:read).
-func (s *ListingsService) List(ctx context.Context, query map[string]string) (map[string]any, error) {
-	return s.c.Do(ctx, "GET", "/listings", query, nil)
-}
-
-// ListProfile calls GET /listings/profile (scope: listings:read).
-func (s *ListingsService) ListProfile(ctx context.Context, query map[string]string) (map[string]any, error) {
-	return s.c.Do(ctx, "GET", "/listings/profile", query, nil)
-}
-
-// Update calls PATCH /listings/:slug (scope: listings:write).
-func (s *ListingsService) Update(ctx context.Context, slug string, body map[string]any, query map[string]string) (map[string]any, error) {
-	return s.c.Do(ctx, "PATCH", "/listings/"+enc(slug), query, bodyOrEmpty(body))
-}
-
-// UpdateProfile calls PUT /listings/profile (scope: listings:write).
-func (s *ListingsService) UpdateProfile(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
-	return s.c.Do(ctx, "PUT", "/listings/profile", query, bodyOrEmpty(body))
 }
 
 // MediaService is the `media` resource group.

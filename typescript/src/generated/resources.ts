@@ -308,35 +308,6 @@ export class GrowthResource {
   }
 }
 
-export class ListingsResource {
-  constructor(private readonly t: Transport) {}
-
-  /** POST /listings/:slug/kit — requires API-key scope `listings:write`. */
-  kit<T = unknown>(slug: string, query?: QueryParams, options?: RequestOptions): Promise<T> {
-    return this.t.request<T>("POST", `/listings/${enc(slug)}/kit`, { query: query, options });
-  }
-
-  /** GET /listings — requires API-key scope `listings:read`. */
-  list<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
-    return this.t.request<T>("GET", `/listings`, { query: query, options });
-  }
-
-  /** GET /listings/profile — requires API-key scope `listings:read`. */
-  listProfile<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
-    return this.t.request<T>("GET", `/listings/profile`, { query: query, options });
-  }
-
-  /** PATCH /listings/:slug — requires API-key scope `listings:write`. */
-  update<T = unknown>(slug: string, body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
-    return this.t.request<T>("PATCH", `/listings/${enc(slug)}`, { query: query, body, options });
-  }
-
-  /** PUT /listings/profile — requires API-key scope `listings:write`. */
-  updateProfile<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
-    return this.t.request<T>("PUT", `/listings/profile`, { query: query, body, options });
-  }
-}
-
 export class MediaResource {
   constructor(private readonly t: Transport) {}
 
@@ -754,7 +725,6 @@ export class GeneratedResources {
   readonly drafts: DraftsResource;
   readonly generate: GenerateResource;
   readonly growth: GrowthResource;
-  readonly listings: ListingsResource;
   readonly media: MediaResource;
   readonly notifications: NotificationsResource;
   readonly personaforge: PersonaforgeResource;
@@ -776,7 +746,6 @@ export class GeneratedResources {
     this.drafts = new DraftsResource(t);
     this.generate = new GenerateResource(t);
     this.growth = new GrowthResource(t);
-    this.listings = new ListingsResource(t);
     this.media = new MediaResource(t);
     this.notifications = new NotificationsResource(t);
     this.personaforge = new PersonaforgeResource(t);

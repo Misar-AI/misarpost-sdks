@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**20 resource groups · 132 commands · zero dependencies**
+**19 resource groups · 127 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -106,11 +106,6 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost growth showcase-verify <id>` | `POST /growth/showcase/:id/verify` | `posts:write` |
 | `misarpost growth url-audit --body '{…}'` | `POST /growth/url-audit` | `analytics:read` |
 | `misarpost growth verify-backlinks --body '{…}'` | `POST /growth/verify-backlinks` | `analytics:read` |
-| `misarpost listings kit <slug>` | `POST /listings/:slug/kit` | `listings:write` |
-| `misarpost listings list` | `GET /listings` | `listings:read` |
-| `misarpost listings list-profile` | `GET /listings/profile` | `listings:read` |
-| `misarpost listings update <slug> --body '{…}'` | `PATCH /listings/:slug` | `listings:write` |
-| `misarpost listings update-profile --body '{…}'` | `PUT /listings/profile` | `listings:write` |
 | `misarpost media delete <id>` | `DELETE /media/:id` | `media:write` |
 | `misarpost media list` | `GET /media` | `media:read` |
 | `misarpost media update <id> --body '{…}'` | `PATCH /media/:id` | `media:write` |
