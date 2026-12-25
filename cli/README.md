@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@misarpost/cli)](https://www.npmjs.com/package/@misarpost/cli)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 125 commands · zero dependencies**
+**19 resource groups · 127 commands · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -68,6 +68,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost connections channel-access` | `GET /channel-access/me` | `connections:read` |
 | `misarpost connections list` | `GET /connections` | `connections:read` |
 | `misarpost connections plugs <accountId>` | `GET /connections/:accountId/plugs` | `connections:read` |
+| `misarpost connections region <accountId> --body '{…}'` | `PATCH /connections/:accountId/region` | `connections:write` |
 | `misarpost connections update-plugs <accountId> --body '{…}'` | `PATCH /connections/:accountId/plugs` | `connections:write` |
 | `misarpost connections wordpress-taxonomies <accountId>` | `GET /connections/:accountId/wordpress-taxonomies` | `connections:read` |
 | `misarpost contentripple delete-history --body '{…}'` | `DELETE /contentripple/history` | `posts:write` |
@@ -111,6 +112,7 @@ Every command, its HTTP route and the scope a key needs:
 | `misarpost listings update-profile --body '{…}'` | `PUT /listings/profile` | `listings:write` |
 | `misarpost media delete <id>` | `DELETE /media/:id` | `media:write` |
 | `misarpost media list` | `GET /media` | `media:read` |
+| `misarpost media update <id> --body '{…}'` | `PATCH /media/:id` | `media:write` |
 | `misarpost notifications list` | `GET /notifications` | `notifications:read` |
 | `misarpost notifications read-all` | `POST /notifications/read-all` | `notifications:write` |
 | `misarpost notifications update <id>` | `PATCH /notifications/:id` | `notifications:write` |

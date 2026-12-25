@@ -48,6 +48,21 @@ public final class ConnectionsResource {
         return plugs(accountId, null);
     }
 
+    /** PATCH /connections/:accountId/region (scope: connections:write). */
+    public Map<String, Object> region(String accountId, Map<String, Object> body, Map<String, Object> query) {
+        return t.request("PATCH", "/connections/" + Transport.enc(accountId) + "/region", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** PATCH /connections/:accountId/region (scope: connections:write). */
+    public Map<String, Object> region(String accountId, Map<String, Object> body) {
+        return region(accountId, body, null);
+    }
+
+    /** PATCH /connections/:accountId/region (scope: connections:write), with an empty body. */
+    public Map<String, Object> region(String accountId) {
+        return region(accountId, null, null);
+    }
+
     /** PATCH /connections/:accountId/plugs (scope: connections:write). */
     public Map<String, Object> updatePlugs(String accountId, Map<String, Object> body, Map<String, Object> query) {
         return t.request("PATCH", "/connections/" + Transport.enc(accountId) + "/plugs", query, body == null ? new LinkedHashMap<>() : body);

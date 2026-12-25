@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 125 async methods · System.Text.Json, no other dependencies**
+**19 resource groups · 127 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -50,13 +50,13 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 | --- | --- | --- |
 | `post.Analytics` | `Stats`, `Trends` | `analytics:read` |
 | `post.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SkoolGroups`, `SlackChannels`, `WhopForums` | `connections:read` |
-| `post.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
+| `post.Connections` | `ChannelAccess`, `List`, `Plugs`, `Region`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
 | `post.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write`, `posts:read` |
 | `post.Growth` | `CreateShowcase`, `DomainBoost`, `ListShowcase`, `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks`, `RolloutPlan`, `ShowcaseVerify`, `UrlAudit`, `VerifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `post.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
-| `post.Media` | `Delete`, `List` | `media:write`, `media:read` |
+| `post.Media` | `Delete`, `List`, `Update` | `media:write`, `media:read` |
 | `post.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
 | `post.Personaforge` | `ApproveReplies`, `Bio`, `CreateCompetitors`, `CreatePersona`, `CreateReplies`, `CreateVoice`, `DeletePersona`, `Generate`, `GetPersona`, `GetVoice`, `ListCompetitors`, `ListPersonas`, `ListReplies`, `PersonaStatus`, `UpdatePersona` | `personas:write`, `generate:write`, `personas:read` |
 | `post.Posts` | `Calendar`, `Cancel`, `Delete`, `Get`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
@@ -156,6 +156,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Connections.ChannelAccess(…)` | `GET /channel-access/me` | `connections:read` |
 | `post.Connections.List(…)` | `GET /connections` | `connections:read` |
 | `post.Connections.Plugs(…)` | `GET /connections/:accountId/plugs` | `connections:read` |
+| `post.Connections.Region(…)` | `PATCH /connections/:accountId/region` | `connections:write` |
 | `post.Connections.UpdatePlugs(…)` | `PATCH /connections/:accountId/plugs` | `connections:write` |
 | `post.Connections.WordpressTaxonomies(…)` | `GET /connections/:accountId/wordpress-taxonomies` | `connections:read` |
 | `post.Contentripple.DeleteHistory(…)` | `DELETE /contentripple/history` | `posts:write` |
@@ -199,6 +200,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 | `post.Listings.UpdateProfile(…)` | `PUT /listings/profile` | `listings:write` |
 | `post.Media.Delete(…)` | `DELETE /media/:id` | `media:write` |
 | `post.Media.List(…)` | `GET /media` | `media:read` |
+| `post.Media.Update(…)` | `PATCH /media/:id` | `media:write` |
 | `post.Notifications.List(…)` | `GET /notifications` | `notifications:read` |
 | `post.Notifications.ReadAll(…)` | `POST /notifications/read-all` | `notifications:write` |
 | `post.Notifications.Update(…)` | `PATCH /notifications/:id` | `notifications:write` |

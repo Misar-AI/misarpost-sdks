@@ -52,6 +52,18 @@ final class ConnectionsResource
     }
 
     /**
+     * PATCH /connections/:accountId/region (scope: connections:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function region(string $accountId, array $body = [], array $query = []): array
+    {
+        return $this->t->request('PATCH', '/connections/' . Transport::enc($accountId) . '/region', $query, $body);
+    }
+
+    /**
      * PATCH /connections/:accountId/plugs (scope: connections:write).
      *
      * @param array<string, mixed> $body

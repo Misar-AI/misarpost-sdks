@@ -166,6 +166,14 @@ class ConnectionsResource:
         """GET /connections/:accountId/plugs (scope: connections:read) — async."""
         return await self._t.arequest("GET", f"/connections/{enc(account_id)}/plugs", params=query)
 
+    def region(self, account_id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /connections/:accountId/region (scope: connections:write)."""
+        return self._t.request("PATCH", f"/connections/{enc(account_id)}/region", params=query, json=body if body is not None else {})
+
+    async def aregion(self, account_id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /connections/:accountId/region (scope: connections:write) — async."""
+        return await self._t.arequest("PATCH", f"/connections/{enc(account_id)}/region", params=query, json=body if body is not None else {})
+
     def update_plugs(self, account_id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """PATCH /connections/:accountId/plugs (scope: connections:write)."""
         return self._t.request("PATCH", f"/connections/{enc(account_id)}/plugs", params=query, json=body if body is not None else {})
@@ -551,6 +559,14 @@ class MediaResource:
     async def alist(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /media (scope: media:read) — async."""
         return await self._t.arequest("GET", f"/media", params=query)
+
+    def update(self, id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /media/:id (scope: media:write)."""
+        return self._t.request("PATCH", f"/media/{enc(id)}", params=query, json=body if body is not None else {})
+
+    async def aupdate(self, id: str, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """PATCH /media/:id (scope: media:write) — async."""
+        return await self._t.arequest("PATCH", f"/media/{enc(id)}", params=query, json=body if body is not None else {})
 
 
 class NotificationsResource:

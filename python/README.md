@@ -6,7 +6,7 @@
 [![python](https://img.shields.io/pypi/pyversions/misarpost)](https://pypi.org/project/misarpost/)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 125 methods · 125 async mirrors**
+**19 resource groups · 127 methods · 127 async mirrors**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -54,13 +54,13 @@ Every group the client exposes, every method on it, and the scope a key needs. E
 | --- | --- | --- |
 | `post.analytics` | `stats`, `trends` | `analytics:read` |
 | `post.composer` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `medium_publications`, `pinterest_boards`, `reddit_flairs`, `skool_groups`, `slack_channels`, `whop_forums` | `connections:read` |
-| `post.connections` | `channel_access`, `list`, `plugs`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
+| `post.connections` | `channel_access`, `list`, `plugs`, `region`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
 | `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `image_local`, `ink`, `local_check`, `local_save`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
 | `post.growth` | `create_showcase`, `domain_boost`, `list_showcase`, `next_opportunity`, `opportunities`, `overview`, `playbooks`, `rollout_plan`, `showcase_verify`, `url_audit`, `verify_backlinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `post.listings` | `kit`, `list`, `list_profile`, `update`, `update_profile` | `listings:write`, `listings:read` |
-| `post.media` | `delete`, `list` | `media:write`, `media:read` |
+| `post.media` | `delete`, `list`, `update` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `read_all`, `update` | `notifications:read`, `notifications:write` |
 | `post.personaforge` | `approve_replies`, `bio`, `create_competitors`, `create_persona`, `create_replies`, `create_voice`, `delete_persona`, `generate`, `get_persona`, `get_voice`, `list_competitors`, `list_personas`, `list_replies`, `persona_status`, `update_persona` | `personas:write`, `generate:write`, `personas:read` |
 | `post.posts` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry`, `revert`, `revert_batch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
@@ -163,6 +163,7 @@ ok = verify_webhook_signature(secret, raw_body, request.headers.get("X-MisarPost
 | `post.connections.channel_access()` | `GET /channel-access/me` | `connections:read` |
 | `post.connections.list()` | `GET /connections` | `connections:read` |
 | `post.connections.plugs()` | `GET /connections/:accountId/plugs` | `connections:read` |
+| `post.connections.region()` | `PATCH /connections/:accountId/region` | `connections:write` |
 | `post.connections.update_plugs()` | `PATCH /connections/:accountId/plugs` | `connections:write` |
 | `post.connections.wordpress_taxonomies()` | `GET /connections/:accountId/wordpress-taxonomies` | `connections:read` |
 | `post.contentripple.delete_history()` | `DELETE /contentripple/history` | `posts:write` |
@@ -206,6 +207,7 @@ ok = verify_webhook_signature(secret, raw_body, request.headers.get("X-MisarPost
 | `post.listings.update_profile()` | `PUT /listings/profile` | `listings:write` |
 | `post.media.delete()` | `DELETE /media/:id` | `media:write` |
 | `post.media.list()` | `GET /media` | `media:read` |
+| `post.media.update()` | `PATCH /media/:id` | `media:write` |
 | `post.notifications.list()` | `GET /notifications` | `notifications:read` |
 | `post.notifications.read_all()` | `POST /notifications/read-all` | `notifications:write` |
 | `post.notifications.update()` | `PATCH /notifications/:id` | `notifications:write` |

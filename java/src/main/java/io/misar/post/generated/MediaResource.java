@@ -37,4 +37,19 @@ public final class MediaResource {
     public Map<String, Object> list() {
         return list(null);
     }
+
+    /** PATCH /media/:id (scope: media:write). */
+    public Map<String, Object> update(String id, Map<String, Object> body, Map<String, Object> query) {
+        return t.request("PATCH", "/media/" + Transport.enc(id), query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** PATCH /media/:id (scope: media:write). */
+    public Map<String, Object> update(String id, Map<String, Object> body) {
+        return update(id, body, null);
+    }
+
+    /** PATCH /media/:id (scope: media:write), with an empty body. */
+    public Map<String, Object> update(String id) {
+        return update(id, null, null);
+    }
 }

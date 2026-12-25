@@ -252,6 +252,21 @@
   {
     "resource": "connections",
     "resourceKebab": "connections",
+    "method": "region",
+    "command": "region",
+    "verb": "PATCH",
+    "path": "/connections/:accountId/region",
+    "pathParams": [
+      "accountId"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "connections:write"
+  },
+  {
+    "resource": "connections",
+    "resourceKebab": "connections",
     "method": "updatePlugs",
     "command": "update-plugs",
     "verb": "PATCH",
@@ -830,6 +845,21 @@
     ],
     "hasBody": false,
     "scope": "media:read"
+  },
+  {
+    "resource": "media",
+    "resourceKebab": "media",
+    "method": "update",
+    "command": "update",
+    "verb": "PATCH",
+    "path": "/media/:id",
+    "pathParams": [
+      "id"
+    ],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "media:write"
   },
   {
     "resource": "notifications",

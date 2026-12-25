@@ -93,6 +93,10 @@ class ConnectionsResource {
   Future<Map<String, dynamic>> plugs(String accountId, {Map<String, dynamic>? query}) =>
       _t.request('GET', '/connections/${Transport.enc(accountId)}/plugs', query: query);
 
+  /// PATCH /connections/:accountId/region — requires API-key scope `connections:write`.
+  Future<Map<String, dynamic>> region(String accountId, {Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('PATCH', '/connections/${Transport.enc(accountId)}/region', query: query, body: body ?? const <String, dynamic>{});
+
   /// PATCH /connections/:accountId/plugs — requires API-key scope `connections:write`.
   Future<Map<String, dynamic>> updatePlugs(String accountId, {Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
       _t.request('PATCH', '/connections/${Transport.enc(accountId)}/plugs', query: query, body: body ?? const <String, dynamic>{});
@@ -306,6 +310,10 @@ class MediaResource {
   /// GET /media — requires API-key scope `media:read`.
   Future<Map<String, dynamic>> list({Map<String, dynamic>? query}) =>
       _t.request('GET', '/media', query: query);
+
+  /// PATCH /media/:id — requires API-key scope `media:write`.
+  Future<Map<String, dynamic>> update(String id, {Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('PATCH', '/media/${Transport.enc(id)}', query: query, body: body ?? const <String, dynamic>{});
 }
 
 /// The `notifications` resource group.

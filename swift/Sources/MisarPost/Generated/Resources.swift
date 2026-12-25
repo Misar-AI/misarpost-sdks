@@ -104,6 +104,11 @@ public struct ConnectionsResource {
         return try await t.request("GET", "/connections/\(Transport.enc(accountId))/plugs", query: query)
     }
 
+    /// PATCH /connections/:accountId/region — requires API-key scope `connections:write`.
+    public func region(_ accountId: String, body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("PATCH", "/connections/\(Transport.enc(accountId))/region", query: query, body: body)
+    }
+
     /// PATCH /connections/:accountId/plugs — requires API-key scope `connections:write`.
     public func updatePlugs(_ accountId: String, body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("PATCH", "/connections/\(Transport.enc(accountId))/plugs", query: query, body: body)
@@ -347,6 +352,11 @@ public struct MediaResource {
     /// GET /media — requires API-key scope `media:read`.
     public func list(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/media", query: query)
+    }
+
+    /// PATCH /media/:id — requires API-key scope `media:write`.
+    public func update(_ id: String, body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("PATCH", "/media/\(Transport.enc(id))", query: query, body: body)
     }
 }
 

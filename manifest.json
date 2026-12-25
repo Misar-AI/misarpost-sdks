@@ -265,6 +265,19 @@
           "auth": "api_key"
         },
         {
+          "name": "region",
+          "verb": "PATCH",
+          "path": "/connections/:accountId/region",
+          "pathParams": [
+            "accountId"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "connections:write",
+          "auth": "api_key"
+        },
+        {
           "name": "updatePlugs",
           "verb": "PATCH",
           "path": "/connections/:accountId/plugs",
@@ -782,6 +795,19 @@
           ],
           "hasBody": false,
           "scope": "media:read",
+          "auth": "api_key"
+        },
+        {
+          "name": "update",
+          "verb": "PATCH",
+          "path": "/media/:id",
+          "pathParams": [
+            "id"
+          ],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "media:write",
           "auth": "api_key"
         }
       ]

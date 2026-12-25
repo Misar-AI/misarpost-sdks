@@ -101,6 +101,11 @@ export class ConnectionsResource {
     return this.t.request<T>("GET", `/connections/${enc(accountId)}/plugs`, { query: query, options });
   }
 
+  /** PATCH /connections/:accountId/region — requires API-key scope `connections:write`. */
+  region<T = unknown>(accountId: string, body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("PATCH", `/connections/${enc(accountId)}/region`, { query: query, body, options });
+  }
+
   /** PATCH /connections/:accountId/plugs — requires API-key scope `connections:write`. */
   updatePlugs<T = unknown>(accountId: string, body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("PATCH", `/connections/${enc(accountId)}/plugs`, { query: query, body, options });
@@ -338,6 +343,11 @@ export class MediaResource {
   /** GET /media — requires API-key scope `media:read`. */
   list<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/media`, { query: query, options });
+  }
+
+  /** PATCH /media/:id — requires API-key scope `media:write`. */
+  update<T = unknown>(id: string, body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("PATCH", `/media/${enc(id)}`, { query: query, body, options });
   }
 }
 

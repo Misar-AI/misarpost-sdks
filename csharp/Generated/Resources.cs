@@ -132,6 +132,12 @@ public sealed class ConnectionsResource
         return _t.RequestAsync("GET", $"/connections/{Transport.Enc(accountId)}/plugs", query, null, ct);
     }
 
+    /// <summary>PATCH /connections/:accountId/region (scope: connections:write).</summary>
+    public Task<JsonElement> Region(string accountId, object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("PATCH", $"/connections/{Transport.Enc(accountId)}/region", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
     /// <summary>PATCH /connections/:accountId/plugs (scope: connections:write).</summary>
     public Task<JsonElement> UpdatePlugs(string accountId, object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
@@ -436,6 +442,12 @@ public sealed class MediaResource
     public Task<JsonElement> List(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {
         return _t.RequestAsync("GET", $"/media", query, null, ct);
+    }
+
+    /// <summary>PATCH /media/:id (scope: media:write).</summary>
+    public Task<JsonElement> Update(string id, object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("PATCH", $"/media/{Transport.Enc(id)}", query, body ?? new Dictionary<string, object>(), ct);
     }
 }
 

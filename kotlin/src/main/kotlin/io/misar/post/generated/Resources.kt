@@ -83,6 +83,10 @@ class ConnectionsResource(private val t: Transport) {
     suspend fun plugs(accountId: String, query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/connections/${Transport.enc(accountId)}/plugs", query, null)
 
+    /** PATCH /connections/:accountId/region — requires API-key scope `connections:write`. */
+    suspend fun region(accountId: String, body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("PATCH", "/connections/${Transport.enc(accountId)}/region", query, body)
+
     /** PATCH /connections/:accountId/plugs — requires API-key scope `connections:write`. */
     suspend fun updatePlugs(accountId: String, body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("PATCH", "/connections/${Transport.enc(accountId)}/plugs", query, body)
@@ -272,6 +276,10 @@ class MediaResource(private val t: Transport) {
     /** GET /media — requires API-key scope `media:read`. */
     suspend fun list(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/media", query, null)
+
+    /** PATCH /media/:id — requires API-key scope `media:write`. */
+    suspend fun update(id: String, body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("PATCH", "/media/${Transport.enc(id)}", query, body)
 }
 
 /** The `notifications` resource group. */

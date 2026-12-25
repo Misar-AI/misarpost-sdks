@@ -111,6 +111,11 @@ module MisarPost
         @transport.request("GET", "/connections/#{Transport.enc(account_id)}/plugs", query: query)
       end
 
+      # PATCH /connections/:accountId/region (scope: connections:write)
+      def region(account_id, body = {}, query: nil, **fields)
+        @transport.request("PATCH", "/connections/#{Transport.enc(account_id)}/region", query: query, body: Transport.body(body, fields))
+      end
+
       # PATCH /connections/:accountId/plugs (scope: connections:write)
       def update_plugs(account_id, body = {}, query: nil, **fields)
         @transport.request("PATCH", "/connections/#{Transport.enc(account_id)}/plugs", query: query, body: Transport.body(body, fields))
@@ -366,6 +371,11 @@ module MisarPost
       # GET /media (scope: media:read)
       def list(query: nil)
         @transport.request("GET", "/media", query: query)
+      end
+
+      # PATCH /media/:id (scope: media:write)
+      def update(id, body = {}, query: nil, **fields)
+        @transport.request("PATCH", "/media/#{Transport.enc(id)}", query: query, body: Transport.body(body, fields))
       end
     end
 

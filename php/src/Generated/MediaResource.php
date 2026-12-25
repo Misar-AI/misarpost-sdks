@@ -39,4 +39,16 @@ final class MediaResource
     {
         return $this->t->request('GET', '/media', $query);
     }
+
+    /**
+     * PATCH /media/:id (scope: media:write).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function update(string $id, array $body = [], array $query = []): array
+    {
+        return $this->t->request('PATCH', '/media/' . Transport::enc($id), $query, $body);
+    }
 }

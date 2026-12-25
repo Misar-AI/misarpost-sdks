@@ -161,6 +161,11 @@ func (s *ConnectionsService) Plugs(ctx context.Context, accountId string, query 
 	return s.c.Do(ctx, "GET", "/connections/"+enc(accountId)+"/plugs", query, nil)
 }
 
+// Region calls PATCH /connections/:accountId/region (scope: connections:write).
+func (s *ConnectionsService) Region(ctx context.Context, accountId string, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "PATCH", "/connections/"+enc(accountId)+"/region", query, bodyOrEmpty(body))
+}
+
 // UpdatePlugs calls PATCH /connections/:accountId/plugs (scope: connections:write).
 func (s *ConnectionsService) UpdatePlugs(ctx context.Context, accountId string, body map[string]any, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "PATCH", "/connections/"+enc(accountId)+"/plugs", query, bodyOrEmpty(body))
@@ -404,6 +409,11 @@ func (s *MediaService) Delete(ctx context.Context, id string, query map[string]s
 // List calls GET /media (scope: media:read).
 func (s *MediaService) List(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/media", query, nil)
+}
+
+// Update calls PATCH /media/:id (scope: media:write).
+func (s *MediaService) Update(ctx context.Context, id string, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "PATCH", "/media/"+enc(id), query, bodyOrEmpty(body))
 }
 
 // NotificationsService is the `notifications` resource group.

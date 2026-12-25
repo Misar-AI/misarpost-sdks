@@ -5,7 +5,7 @@
 [![pub](https://img.shields.io/pub/v/misarpost)](https://pub.dev/packages/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 125 methods · `http` + `crypto` only**
+**19 resource groups · 127 methods · `http` + `crypto` only**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -42,13 +42,13 @@ final post = MisarPostClient(apiKey);
 | --- | --- | --- |
 | `post.analytics` | `stats`, `trends` | `analytics:read` |
 | `post.composer` | `discordChannels`, `hashnodePublications`, `hashnodeTags`, `lemmyCommunities`, `listmonkLists`, `listmonkTemplates`, `mediumPublications`, `pinterestBoards`, `redditFlairs`, `skoolGroups`, `slackChannels`, `whopForums` | `connections:read` |
-| `post.connections` | `channelAccess`, `list`, `plugs`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
+| `post.connections` | `channelAccess`, `list`, `plugs`, `region`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `post.drafts` | `create`, `list` | `posts:write`, `posts:read` |
 | `post.generate` | `adapt`, `audio`, `create`, `enhance`, `hashtags`, `image`, `imageLocal`, `ink`, `localCheck`, `localSave`, `models`, `optimize`, `plan` | `generate:write`, `posts:read` |
 | `post.growth` | `createShowcase`, `domainBoost`, `listShowcase`, `nextOpportunity`, `opportunities`, `overview`, `playbooks`, `rolloutPlan`, `showcaseVerify`, `urlAudit`, `verifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `post.listings` | `kit`, `list`, `listProfile`, `update`, `updateProfile` | `listings:write`, `listings:read` |
-| `post.media` | `delete`, `list` | `media:write`, `media:read` |
+| `post.media` | `delete`, `list`, `update` | `media:write`, `media:read` |
 | `post.notifications` | `list`, `readAll`, `update` | `notifications:read`, `notifications:write` |
 | `post.personaforge` | `approveReplies`, `bio`, `createCompetitors`, `createPersona`, `createReplies`, `createVoice`, `deletePersona`, `generate`, `getPersona`, `getVoice`, `listCompetitors`, `listPersonas`, `listReplies`, `personaStatus`, `updatePersona` | `personas:write`, `generate:write`, `personas:read` |
 | `post.posts` | `calendar`, `cancel`, `delete`, `get`, `list`, `reply`, `retry`, `revert`, `revertBatch`, `schedule`, `share`, `unshare`, `update` | `posts:read`, `posts:write`, `schedule:write` |
@@ -143,6 +143,7 @@ final ok = verifyWebhookSignature(secret, rawBodyBytes, request.headers[webhookS
 | `post.connections.channelAccess(…)` | `GET /channel-access/me` | `connections:read` |
 | `post.connections.list(…)` | `GET /connections` | `connections:read` |
 | `post.connections.plugs(…)` | `GET /connections/:accountId/plugs` | `connections:read` |
+| `post.connections.region(…)` | `PATCH /connections/:accountId/region` | `connections:write` |
 | `post.connections.updatePlugs(…)` | `PATCH /connections/:accountId/plugs` | `connections:write` |
 | `post.connections.wordpressTaxonomies(…)` | `GET /connections/:accountId/wordpress-taxonomies` | `connections:read` |
 | `post.contentripple.deleteHistory(…)` | `DELETE /contentripple/history` | `posts:write` |
@@ -186,6 +187,7 @@ final ok = verifyWebhookSignature(secret, rawBodyBytes, request.headers[webhookS
 | `post.listings.updateProfile(…)` | `PUT /listings/profile` | `listings:write` |
 | `post.media.delete(…)` | `DELETE /media/:id` | `media:write` |
 | `post.media.list(…)` | `GET /media` | `media:read` |
+| `post.media.update(…)` | `PATCH /media/:id` | `media:write` |
 | `post.notifications.list(…)` | `GET /notifications` | `notifications:read` |
 | `post.notifications.readAll(…)` | `POST /notifications/read-all` | `notifications:write` |
 | `post.notifications.update(…)` | `PATCH /notifications/:id` | `notifications:write` |

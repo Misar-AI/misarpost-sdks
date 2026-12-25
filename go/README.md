@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 125 methods · zero dependencies**
+**19 resource groups · 127 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -44,13 +44,13 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | --- | --- | --- |
 | `client.Analytics` | `Stats`, `Trends` | `analytics:read` |
 | `client.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SkoolGroups`, `SlackChannels`, `WhopForums` | `connections:read` |
-| `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
+| `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `Region`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
 | `client.Generate` | `Adapt`, `Audio`, `Create`, `Enhance`, `Hashtags`, `Image`, `ImageLocal`, `Ink`, `LocalCheck`, `LocalSave`, `Models`, `Optimize`, `Plan` | `generate:write`, `posts:read` |
 | `client.Growth` | `CreateShowcase`, `DomainBoost`, `ListShowcase`, `NextOpportunity`, `Opportunities`, `Overview`, `Playbooks`, `RolloutPlan`, `ShowcaseVerify`, `UrlAudit`, `VerifyBacklinks` | `posts:write`, `generate:write`, `posts:read`, `analytics:read` |
 | `client.Listings` | `Kit`, `List`, `ListProfile`, `Update`, `UpdateProfile` | `listings:write`, `listings:read` |
-| `client.Media` | `Delete`, `List` | `media:write`, `media:read` |
+| `client.Media` | `Delete`, `List`, `Update` | `media:write`, `media:read` |
 | `client.Notifications` | `List`, `ReadAll`, `Update` | `notifications:read`, `notifications:write` |
 | `client.Personaforge` | `ApproveReplies`, `Bio`, `CreateCompetitors`, `CreatePersona`, `CreateReplies`, `CreateVoice`, `DeletePersona`, `Generate`, `GetPersona`, `GetVoice`, `ListCompetitors`, `ListPersonas`, `ListReplies`, `PersonaStatus`, `UpdatePersona` | `personas:write`, `generate:write`, `personas:read` |
 | `client.Posts` | `Calendar`, `Cancel`, `Delete`, `Get`, `List`, `Reply`, `Retry`, `Revert`, `RevertBatch`, `Schedule`, `Share`, `Unshare`, `Update` | `posts:read`, `posts:write`, `schedule:write` |
@@ -153,6 +153,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Connections.ChannelAccess(ctx, …)` | `GET /channel-access/me` | `connections:read` |
 | `client.Connections.List(ctx, …)` | `GET /connections` | `connections:read` |
 | `client.Connections.Plugs(ctx, …)` | `GET /connections/:accountId/plugs` | `connections:read` |
+| `client.Connections.Region(ctx, …)` | `PATCH /connections/:accountId/region` | `connections:write` |
 | `client.Connections.UpdatePlugs(ctx, …)` | `PATCH /connections/:accountId/plugs` | `connections:write` |
 | `client.Connections.WordpressTaxonomies(ctx, …)` | `GET /connections/:accountId/wordpress-taxonomies` | `connections:read` |
 | `client.Contentripple.DeleteHistory(ctx, …)` | `DELETE /contentripple/history` | `posts:write` |
@@ -196,6 +197,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Listings.UpdateProfile(ctx, …)` | `PUT /listings/profile` | `listings:write` |
 | `client.Media.Delete(ctx, …)` | `DELETE /media/:id` | `media:write` |
 | `client.Media.List(ctx, …)` | `GET /media` | `media:read` |
+| `client.Media.Update(ctx, …)` | `PATCH /media/:id` | `media:write` |
 | `client.Notifications.List(ctx, …)` | `GET /notifications` | `notifications:read` |
 | `client.Notifications.ReadAll(ctx, …)` | `POST /notifications/read-all` | `notifications:write` |
 | `client.Notifications.Update(ctx, …)` | `PATCH /notifications/:id` | `notifications:write` |

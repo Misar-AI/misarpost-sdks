@@ -215,6 +215,11 @@ impl<'a> Connections<'a> {
         self.c.request(Method::GET, &format!("/connections/{}/plugs", enc(account_id)), query, None).await
     }
 
+    /// PATCH /connections/:accountId/region — requires API-key scope `connections:write`.
+    pub async fn region(&self, account_id: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::PATCH, &format!("/connections/{}/region", enc(account_id)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
     /// PATCH /connections/:accountId/plugs — requires API-key scope `connections:write`.
     pub async fn update_plugs(&self, account_id: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::PATCH, &format!("/connections/{}/plugs", enc(account_id)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
@@ -476,6 +481,11 @@ impl<'a> Media<'a> {
     /// GET /media — requires API-key scope `media:read`.
     pub async fn list(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/media", query, None).await
+    }
+
+    /// PATCH /media/:id — requires API-key scope `media:write`.
+    pub async fn update(&self, id: &str, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::PATCH, &format!("/media/{}", enc(id)), query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
     }
 }
 
