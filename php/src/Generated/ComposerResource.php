@@ -85,6 +85,18 @@ final class ComposerResource
     }
 
     /**
+     * POST /composer/media-check (scope: connections:read).
+     *
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function mediaCheck(array $body = [], array $query = []): array
+    {
+        return $this->t->request('POST', '/composer/media-check', $query, $body);
+    }
+
+    /**
      * GET /composer/medium/publications (scope: connections:read).
      *
      * @param array<string, mixed> $query

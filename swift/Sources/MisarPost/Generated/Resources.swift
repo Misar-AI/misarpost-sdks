@@ -54,6 +54,11 @@ public struct ComposerResource {
         return try await t.request("GET", "/composer/listmonk/templates", query: query)
     }
 
+    /// POST /composer/media-check — requires API-key scope `connections:read`.
+    public func mediaCheck(body: [String: Any] = [:], query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("POST", "/composer/media-check", query: query, body: body)
+    }
+
     /// GET /composer/medium/publications — requires API-key scope `connections:read`.
     public func mediumPublications(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/composer/medium/publications", query: query)

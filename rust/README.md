@@ -6,7 +6,7 @@
 [![docs.rs](https://img.shields.io/docsrs/misarpost)](https://docs.rs/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · rustls, no OpenSSL**
+**19 resource groups · 128 methods · rustls, no OpenSSL**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -46,7 +46,7 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `client.analytics()` | `stats`, `trends` | `analytics:read` |
-| `client.composer()` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `medium_publications`, `pinterest_boards`, `reddit_flairs`, `skool_groups`, `slack_channels`, `whop_forums` | `connections:read` |
+| `client.composer()` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `reddit_flairs`, `skool_groups`, `slack_channels`, `whop_forums` | `connections:read` |
 | `client.connections()` | `channel_access`, `list`, `plugs`, `region`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `client.contentripple()` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.drafts()` | `create`, `list` | `posts:write`, `posts:read` |
@@ -152,6 +152,7 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 | `client.composer().lemmy_communities(…)` | `GET /composer/lemmy/communities` | `connections:read` |
 | `client.composer().listmonk_lists(…)` | `GET /composer/listmonk/lists` | `connections:read` |
 | `client.composer().listmonk_templates(…)` | `GET /composer/listmonk/templates` | `connections:read` |
+| `client.composer().media_check(…)` | `POST /composer/media-check` | `connections:read` |
 | `client.composer().medium_publications(…)` | `GET /composer/medium/publications` | `connections:read` |
 | `client.composer().pinterest_boards(…)` | `GET /composer/pinterest/boards` | `connections:read` |
 | `client.composer().reddit_flairs(…)` | `GET /composer/reddit/flairs` | `connections:read` |

@@ -118,6 +118,19 @@
   {
     "resource": "composer",
     "resourceKebab": "composer",
+    "method": "mediaCheck",
+    "command": "media-check",
+    "verb": "POST",
+    "path": "/composer/media-check",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [],
+    "hasBody": true,
+    "scope": "connections:read"
+  },
+  {
+    "resource": "composer",
+    "resourceKebab": "composer",
     "method": "mediumPublications",
     "command": "medium-publications",
     "verb": "GET",

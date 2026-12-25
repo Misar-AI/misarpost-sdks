@@ -78,6 +78,21 @@ public final class ComposerResource {
         return listmonkTemplates(null);
     }
 
+    /** POST /composer/media-check (scope: connections:read). */
+    public Map<String, Object> mediaCheck(Map<String, Object> body, Map<String, Object> query) {
+        return t.request("POST", "/composer/media-check", query, body == null ? new LinkedHashMap<>() : body);
+    }
+
+    /** POST /composer/media-check (scope: connections:read). */
+    public Map<String, Object> mediaCheck(Map<String, Object> body) {
+        return mediaCheck(body, null);
+    }
+
+    /** POST /composer/media-check (scope: connections:read), with an empty body. */
+    public Map<String, Object> mediaCheck() {
+        return mediaCheck(null, null);
+    }
+
     /** GET /composer/medium/publications (scope: connections:read). */
     public Map<String, Object> mediumPublications(Map<String, Object> query) {
         return t.request("GET", "/composer/medium/publications", query, null);

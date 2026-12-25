@@ -70,6 +70,12 @@ public sealed class ComposerResource
         return _t.RequestAsync("GET", $"/composer/listmonk/templates", query, null, ct);
     }
 
+    /// <summary>POST /composer/media-check (scope: connections:read).</summary>
+    public Task<JsonElement> MediaCheck(object? body = null, IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("POST", $"/composer/media-check", query, body ?? new Dictionary<string, object>(), ct);
+    }
+
     /// <summary>GET /composer/medium/publications (scope: connections:read).</summary>
     public Task<JsonElement> MediumPublications(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {

@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · zero dependencies**
+**19 resource groups · 128 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -43,7 +43,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 | Resource | Methods | Scopes |
 | --- | --- | --- |
 | `client.Analytics` | `Stats`, `Trends` | `analytics:read` |
-| `client.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SkoolGroups`, `SlackChannels`, `WhopForums` | `connections:read` |
+| `client.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediaCheck`, `MediumPublications`, `PinterestBoards`, `RedditFlairs`, `SkoolGroups`, `SlackChannels`, `WhopForums` | `connections:read` |
 | `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `Region`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
 | `client.Drafts` | `Create`, `List` | `posts:write`, `posts:read` |
@@ -144,6 +144,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 | `client.Composer.LemmyCommunities(ctx, …)` | `GET /composer/lemmy/communities` | `connections:read` |
 | `client.Composer.ListmonkLists(ctx, …)` | `GET /composer/listmonk/lists` | `connections:read` |
 | `client.Composer.ListmonkTemplates(ctx, …)` | `GET /composer/listmonk/templates` | `connections:read` |
+| `client.Composer.MediaCheck(ctx, …)` | `POST /composer/media-check` | `connections:read` |
 | `client.Composer.MediumPublications(ctx, …)` | `GET /composer/medium/publications` | `connections:read` |
 | `client.Composer.PinterestBoards(ctx, …)` | `GET /composer/pinterest/boards` | `connections:read` |
 | `client.Composer.RedditFlairs(ctx, …)` | `GET /composer/reddit/flairs` | `connections:read` |

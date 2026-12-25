@@ -52,6 +52,11 @@ export class ComposerResource {
     return this.t.request<T>("GET", `/composer/listmonk/templates`, { query: query, options });
   }
 
+  /** POST /composer/media-check — requires API-key scope `connections:read`. */
+  mediaCheck<T = unknown>(body: JsonObject = {}, query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("POST", `/composer/media-check`, { query: query, body, options });
+  }
+
   /** GET /composer/medium/publications — requires API-key scope `connections:read`. */
   mediumPublications<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/composer/medium/publications`, { query: query, options });

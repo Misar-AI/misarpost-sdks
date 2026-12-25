@@ -50,6 +50,10 @@ class ComposerResource {
   Future<Map<String, dynamic>> listmonkTemplates({Map<String, dynamic>? query}) =>
       _t.request('GET', '/composer/listmonk/templates', query: query);
 
+  /// POST /composer/media-check — requires API-key scope `connections:read`.
+  Future<Map<String, dynamic>> mediaCheck({Map<String, dynamic>? body, Map<String, dynamic>? query}) =>
+      _t.request('POST', '/composer/media-check', query: query, body: body ?? const <String, dynamic>{});
+
   /// GET /composer/medium/publications — requires API-key scope `connections:read`.
   Future<Map<String, dynamic>> mediumPublications({Map<String, dynamic>? query}) =>
       _t.request('GET', '/composer/medium/publications', query: query);

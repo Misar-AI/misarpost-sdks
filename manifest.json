@@ -145,6 +145,17 @@
           "auth": "api_key"
         },
         {
+          "name": "mediaCheck",
+          "verb": "POST",
+          "path": "/composer/media-check",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [],
+          "hasBody": true,
+          "scope": "connections:read",
+          "auth": "api_key"
+        },
+        {
           "name": "mediumPublications",
           "verb": "GET",
           "path": "/composer/medium/publications",

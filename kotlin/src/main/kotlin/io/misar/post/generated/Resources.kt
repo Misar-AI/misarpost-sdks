@@ -44,6 +44,10 @@ class ComposerResource(private val t: Transport) {
     suspend fun listmonkTemplates(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/composer/listmonk/templates", query, null)
 
+    /** POST /composer/media-check — requires API-key scope `connections:read`. */
+    suspend fun mediaCheck(body: Map<String, Any?> = emptyMap(), query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("POST", "/composer/media-check", query, body)
+
     /** GET /composer/medium/publications — requires API-key scope `connections:read`. */
     suspend fun mediumPublications(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/composer/medium/publications", query, null)

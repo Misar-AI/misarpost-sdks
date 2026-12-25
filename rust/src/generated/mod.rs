@@ -162,6 +162,11 @@ impl<'a> Composer<'a> {
         self.c.request(Method::GET, "/composer/listmonk/templates", query, None).await
     }
 
+    /// POST /composer/media-check — requires API-key scope `connections:read`.
+    pub async fn media_check(&self, body: Option<Value>, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::POST, "/composer/media-check", query, Some(body.unwrap_or_else(|| Value::Object(Default::default())))).await
+    }
+
     /// GET /composer/medium/publications — requires API-key scope `connections:read`.
     pub async fn medium_publications(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/composer/medium/publications", query, None).await

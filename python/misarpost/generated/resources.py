@@ -87,6 +87,14 @@ class ComposerResource:
         """GET /composer/listmonk/templates (scope: connections:read) — async."""
         return await self._t.arequest("GET", f"/composer/listmonk/templates", params=query)
 
+    def media_check(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /composer/media-check (scope: connections:read)."""
+        return self._t.request("POST", f"/composer/media-check", params=query, json=body if body is not None else {})
+
+    async def amedia_check(self, body: Optional[Dict[str, Any]] = None, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """POST /composer/media-check (scope: connections:read) — async."""
+        return await self._t.arequest("POST", f"/composer/media-check", params=query, json=body if body is not None else {})
+
     def medium_publications(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /composer/medium/publications (scope: connections:read)."""
         return self._t.request("GET", f"/composer/medium/publications", params=query)

@@ -111,6 +111,11 @@ func (s *ComposerService) ListmonkTemplates(ctx context.Context, query map[strin
 	return s.c.Do(ctx, "GET", "/composer/listmonk/templates", query, nil)
 }
 
+// MediaCheck calls POST /composer/media-check (scope: connections:read).
+func (s *ComposerService) MediaCheck(ctx context.Context, body map[string]any, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "POST", "/composer/media-check", query, bodyOrEmpty(body))
+}
+
 // MediumPublications calls GET /composer/medium/publications (scope: connections:read).
 func (s *ComposerService) MediumPublications(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/composer/medium/publications", query, nil)

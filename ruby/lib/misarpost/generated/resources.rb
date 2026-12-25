@@ -59,6 +59,11 @@ module MisarPost
         @transport.request("GET", "/composer/listmonk/templates", query: query)
       end
 
+      # POST /composer/media-check (scope: connections:read)
+      def media_check(body = {}, query: nil, **fields)
+        @transport.request("POST", "/composer/media-check", query: query, body: Transport.body(body, fields))
+      end
+
       # GET /composer/medium/publications (scope: connections:read)
       def medium_publications(query: nil)
         @transport.request("GET", "/composer/medium/publications", query: query)
