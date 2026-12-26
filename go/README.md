@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/Misar-AI/misarpost-sdks/go.svg)](https://pkg.go.dev/github.com/Misar-AI/misarpost-sdks/go/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · zero dependencies**
+**19 resource groups · 128 methods · zero dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -42,7 +42,7 @@ client, err := misarpost.NewClient(os.Getenv("MISARPOST_API_KEY"))
 
 | Resource | Methods | Scopes |
 | --- | --- | --- |
-| `client.Analytics` | `Stats`, `Trends` | `analytics:read` |
+| `client.Analytics` | `Channels`, `Stats`, `Trends` | `analytics:read` |
 | `client.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediaCheck`, `MediumPublications`, `PinterestBoards`, `PinterestSections`, `RedditFlairs`, `SlackChannels`, `WhopForums` | `connections:read` |
 | `client.Connections` | `ChannelAccess`, `List`, `Plugs`, `Region`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `client.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
@@ -136,6 +136,7 @@ ok := misarpost.VerifyWebhookSignature(secret, rawBody, r.Header.Get(misarpost.W
 
 | Call | HTTP | Scope |
 | --- | --- | --- |
+| `client.Analytics.Channels(ctx, …)` | `GET /analytics/channels` | `analytics:read` |
 | `client.Analytics.Stats(ctx, …)` | `GET /stats` | `analytics:read` |
 | `client.Analytics.Trends(ctx, …)` | `GET /analytics/trends` | `analytics:read` |
 | `client.Composer.DiscordChannels(ctx, …)` | `GET /composer/discord/channels` | `connections:read` |

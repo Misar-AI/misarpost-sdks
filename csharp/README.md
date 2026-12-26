@@ -5,7 +5,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MisarPost)](https://www.nuget.org/packages/MisarPost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 async methods · System.Text.Json, no other dependencies**
+**19 resource groups · 128 async methods · System.Text.Json, no other dependencies**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -48,7 +48,7 @@ var post = new MisarPostClient(Environment.GetEnvironmentVariable("MISARPOST_API
 
 | Resource | Methods | Scopes |
 | --- | --- | --- |
-| `post.Analytics` | `Stats`, `Trends` | `analytics:read` |
+| `post.Analytics` | `Channels`, `Stats`, `Trends` | `analytics:read` |
 | `post.Composer` | `DiscordChannels`, `HashnodePublications`, `HashnodeTags`, `LemmyCommunities`, `ListmonkLists`, `ListmonkTemplates`, `MediaCheck`, `MediumPublications`, `PinterestBoards`, `PinterestSections`, `RedditFlairs`, `SlackChannels`, `WhopForums` | `connections:read` |
 | `post.Connections` | `ChannelAccess`, `List`, `Plugs`, `Region`, `UpdatePlugs`, `WordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.Contentripple` | `DeleteHistory`, `Feed`, `History`, `Parse`, `Repurpose`, `Schedule`, `UpdateVariants`, `Usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
@@ -139,6 +139,7 @@ var ok = Webhooks.VerifyWebhookSignature(secret, rawBody, Request.Headers[Webhoo
 
 | Call | HTTP | Scope |
 | --- | --- | --- |
+| `post.Analytics.Channels(…)` | `GET /analytics/channels` | `analytics:read` |
 | `post.Analytics.Stats(…)` | `GET /stats` | `analytics:read` |
 | `post.Analytics.Trends(…)` | `GET /analytics/trends` | `analytics:read` |
 | `post.Composer.DiscordChannels(…)` | `GET /composer/discord/channels` | `connections:read` |

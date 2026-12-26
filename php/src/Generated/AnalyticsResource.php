@@ -19,6 +19,17 @@ final class AnalyticsResource
     }
 
     /**
+     * GET /analytics/channels (scope: analytics:read).
+     *
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    public function channels(array $query = []): array
+    {
+        return $this->t->request('GET', '/analytics/channels', $query);
+    }
+
+    /**
      * GET /stats (scope: analytics:read).
      *
      * @param array<string, mixed> $query

@@ -14,6 +14,12 @@ public sealed class AnalyticsResource
 
     public AnalyticsResource(Transport t) => _t = t;
 
+    /// <summary>GET /analytics/channels (scope: analytics:read).</summary>
+    public Task<JsonElement> Channels(IDictionary<string, string>? query = null, CancellationToken ct = default)
+    {
+        return _t.RequestAsync("GET", $"/analytics/channels", query, null, ct);
+    }
+
     /// <summary>GET /stats (scope: analytics:read).</summary>
     public Task<JsonElement> Stats(IDictionary<string, string>? query = null, CancellationToken ct = default)
     {

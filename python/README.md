@@ -6,7 +6,7 @@
 [![python](https://img.shields.io/pypi/pyversions/misarpost)](https://pypi.org/project/misarpost/)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · 127 async mirrors**
+**19 resource groups · 128 methods · 128 async mirrors**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -52,7 +52,7 @@ Every group the client exposes, every method on it, and the scope a key needs. E
 
 | Resource | Methods | Scopes |
 | --- | --- | --- |
-| `post.analytics` | `stats`, `trends` | `analytics:read` |
+| `post.analytics` | `channels`, `stats`, `trends` | `analytics:read` |
 | `post.composer` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `pinterest_sections`, `reddit_flairs`, `slack_channels`, `whop_forums` | `connections:read` |
 | `post.connections` | `channel_access`, `list`, `plugs`, `region`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
@@ -146,6 +146,7 @@ ok = verify_webhook_signature(secret, raw_body, request.headers.get("X-MisarPost
 
 | Call | HTTP | Scope |
 | --- | --- | --- |
+| `post.analytics.channels()` | `GET /analytics/channels` | `analytics:read` |
 | `post.analytics.stats()` | `GET /stats` | `analytics:read` |
 | `post.analytics.trends()` | `GET /analytics/trends` | `analytics:read` |
 | `post.composer.discord_channels()` | `GET /composer/discord/channels` | `connections:read` |

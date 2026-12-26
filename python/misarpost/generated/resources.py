@@ -16,6 +16,14 @@ class AnalyticsResource:
     def __init__(self, transport: Transport) -> None:
         self._t = transport
 
+    def channels(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /analytics/channels (scope: analytics:read)."""
+        return self._t.request("GET", f"/analytics/channels", params=query)
+
+    async def achannels(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """GET /analytics/channels (scope: analytics:read) — async."""
+        return await self._t.arequest("GET", f"/analytics/channels", params=query)
+
     def stats(self, query: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """GET /stats (scope: analytics:read)."""
         return self._t.request("GET", f"/stats", params=query)

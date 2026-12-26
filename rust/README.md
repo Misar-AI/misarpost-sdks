@@ -6,7 +6,7 @@
 [![docs.rs](https://img.shields.io/docsrs/misarpost)](https://docs.rs/misarpost)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · rustls, no OpenSSL**
+**19 resource groups · 128 methods · rustls, no OpenSSL**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -45,7 +45,7 @@ let client = misarpost::Client::new(std::env::var("MISARPOST_API_KEY")?)?;
 
 | Resource | Methods | Scopes |
 | --- | --- | --- |
-| `client.analytics()` | `stats`, `trends` | `analytics:read` |
+| `client.analytics()` | `channels`, `stats`, `trends` | `analytics:read` |
 | `client.composer()` | `discord_channels`, `hashnode_publications`, `hashnode_tags`, `lemmy_communities`, `listmonk_lists`, `listmonk_templates`, `media_check`, `medium_publications`, `pinterest_boards`, `pinterest_sections`, `reddit_flairs`, `slack_channels`, `whop_forums` | `connections:read` |
 | `client.connections()` | `channel_access`, `list`, `plugs`, `region`, `update_plugs`, `wordpress_taxonomies` | `connections:read`, `connections:write` |
 | `client.contentripple()` | `delete_history`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `update_variants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
@@ -144,6 +144,7 @@ let ok = misarpost::verify_webhook_signature(&secret, &raw_body, signature_heade
 
 | Call | HTTP | Scope |
 | --- | --- | --- |
+| `client.analytics().channels(…)` | `GET /analytics/channels` | `analytics:read` |
 | `client.analytics().stats(…)` | `GET /stats` | `analytics:read` |
 | `client.analytics().trends(…)` | `GET /analytics/trends` | `analytics:read` |
 | `client.composer().discord_channels(…)` | `GET /composer/discord/channels` | `connections:read` |

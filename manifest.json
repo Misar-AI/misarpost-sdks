@@ -39,6 +39,19 @@
     "analytics": {
       "methods": [
         {
+          "name": "channels",
+          "verb": "GET",
+          "path": "/analytics/channels",
+          "pathParams": [],
+          "requiredQuery": [],
+          "queryParams": [
+            "days"
+          ],
+          "hasBody": false,
+          "scope": "analytics:read",
+          "auth": "api_key"
+        },
+        {
           "name": "stats",
           "verb": "GET",
           "path": "/stats",

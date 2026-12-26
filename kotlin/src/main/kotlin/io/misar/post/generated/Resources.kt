@@ -9,6 +9,10 @@ import io.misar.post.Transport
 
 /** The `analytics` resource group. */
 class AnalyticsResource(private val t: Transport) {
+    /** GET /analytics/channels — requires API-key scope `analytics:read`. */
+    suspend fun channels(query: Map<String, Any?>? = null): Map<String, Any?> =
+        t.request("GET", "/analytics/channels", query, null)
+
     /** GET /stats — requires API-key scope `analytics:read`. */
     suspend fun stats(query: Map<String, Any?>? = null): Map<String, Any?> =
         t.request("GET", "/stats", query, null)

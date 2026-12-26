@@ -11,6 +11,10 @@ class AnalyticsResource {
 
   AnalyticsResource(this._t);
 
+  /// GET /analytics/channels — requires API-key scope `analytics:read`.
+  Future<Map<String, dynamic>> channels({Map<String, dynamic>? query}) =>
+      _t.request('GET', '/analytics/channels', query: query);
+
   /// GET /stats — requires API-key scope `analytics:read`.
   Future<Map<String, dynamic>> stats({Map<String, dynamic>? query}) =>
       _t.request('GET', '/stats', query: query);

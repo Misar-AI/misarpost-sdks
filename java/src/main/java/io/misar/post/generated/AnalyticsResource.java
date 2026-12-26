@@ -18,6 +18,16 @@ public final class AnalyticsResource {
         this.t = t;
     }
 
+    /** GET /analytics/channels (scope: analytics:read). */
+    public Map<String, Object> channels(Map<String, Object> query) {
+        return t.request("GET", "/analytics/channels", query, null);
+    }
+
+    /** GET /analytics/channels (scope: analytics:read). */
+    public Map<String, Object> channels() {
+        return channels(null);
+    }
+
     /** GET /stats (scope: analytics:read). */
     public Map<String, Object> stats(Map<String, Object> query) {
         return t.request("GET", "/stats", query, null);

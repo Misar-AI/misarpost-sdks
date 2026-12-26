@@ -2,6 +2,21 @@
   {
     "resource": "analytics",
     "resourceKebab": "analytics",
+    "method": "channels",
+    "command": "channels",
+    "verb": "GET",
+    "path": "/analytics/channels",
+    "pathParams": [],
+    "requiredQuery": [],
+    "queryParams": [
+      "days"
+    ],
+    "hasBody": false,
+    "scope": "analytics:read"
+  },
+  {
+    "resource": "analytics",
+    "resourceKebab": "analytics",
     "method": "stats",
     "command": "stats",
     "verb": "GET",

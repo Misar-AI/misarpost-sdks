@@ -9,6 +9,11 @@ import Foundation
 public struct AnalyticsResource {
     let t: Transport
 
+    /// GET /analytics/channels — requires API-key scope `analytics:read`.
+    public func channels(query: [String: String]? = nil) async throws -> [String: Any] {
+        return try await t.request("GET", "/analytics/channels", query: query)
+    }
+
     /// GET /stats — requires API-key scope `analytics:read`.
     public func stats(query: [String: String]? = nil) async throws -> [String: Any] {
         return try await t.request("GET", "/stats", query: query)

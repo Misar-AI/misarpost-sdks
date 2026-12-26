@@ -66,6 +66,11 @@ type AnalyticsService struct {
 	c *Client
 }
 
+// Channels calls GET /analytics/channels (scope: analytics:read).
+func (s *AnalyticsService) Channels(ctx context.Context, query map[string]string) (map[string]any, error) {
+	return s.c.Do(ctx, "GET", "/analytics/channels", query, nil)
+}
+
 // Stats calls GET /stats (scope: analytics:read).
 func (s *AnalyticsService) Stats(ctx context.Context, query map[string]string) (map[string]any, error) {
 	return s.c.Do(ctx, "GET", "/stats", query, nil)

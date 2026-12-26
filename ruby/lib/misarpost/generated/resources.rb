@@ -12,6 +12,11 @@ module MisarPost
         @transport = transport
       end
 
+      # GET /analytics/channels (scope: analytics:read)
+      def channels(query: nil)
+        @transport.request("GET", "/analytics/channels", query: query)
+      end
+
       # GET /stats (scope: analytics:read)
       def stats(query: nil)
         @transport.request("GET", "/stats", query: query)

@@ -114,6 +114,11 @@ pub struct Analytics<'a> {
 }
 
 impl<'a> Analytics<'a> {
+    /// GET /analytics/channels — requires API-key scope `analytics:read`.
+    pub async fn channels(&self, query: Option<&Query>) -> Result<Value> {
+        self.c.request(Method::GET, "/analytics/channels", query, None).await
+    }
+
     /// GET /stats — requires API-key scope `analytics:read`.
     pub async fn stats(&self, query: Option<&Query>) -> Result<Value> {
         self.c.request(Method::GET, "/stats", query, None).await

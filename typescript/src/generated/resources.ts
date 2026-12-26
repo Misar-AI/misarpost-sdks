@@ -8,6 +8,11 @@ import { enc, type JsonObject, type QueryParams, type RequestOptions, type Trans
 export class AnalyticsResource {
   constructor(private readonly t: Transport) {}
 
+  /** GET /analytics/channels — requires API-key scope `analytics:read`. */
+  channels<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
+    return this.t.request<T>("GET", `/analytics/channels`, { query: query, options });
+  }
+
   /** GET /stats — requires API-key scope `analytics:read`. */
   stats<T = unknown>(query?: QueryParams, options?: RequestOptions): Promise<T> {
     return this.t.request<T>("GET", `/stats`, { query: query, options });

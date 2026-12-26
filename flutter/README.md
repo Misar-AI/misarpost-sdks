@@ -5,7 +5,7 @@
 [![pub](https://img.shields.io/pub/v/misarpost_flutter)](https://pub.dev/packages/misarpost_flutter)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-**19 resource groups · 127 methods · `http` + `crypto` only**
+**19 resource groups · 128 methods · `http` + `crypto` only**
 
 MisarPost is the AI social command center: publish to X, LinkedIn, Instagram, Threads, Bluesky, TikTok and more from one API, repurpose long-form content with ContentRipple, research trends with TrendPulse and write in your own voice with PersonaForge.
 
@@ -42,7 +42,7 @@ final post = MisarPostClient(apiKey);
 
 | Resource | Methods | Scopes |
 | --- | --- | --- |
-| `post.analytics` | `stats`, `trends` | `analytics:read` |
+| `post.analytics` | `channels`, `stats`, `trends` | `analytics:read` |
 | `post.composer` | `discordChannels`, `hashnodePublications`, `hashnodeTags`, `lemmyCommunities`, `listmonkLists`, `listmonkTemplates`, `mediaCheck`, `mediumPublications`, `pinterestBoards`, `pinterestSections`, `redditFlairs`, `slackChannels`, `whopForums` | `connections:read` |
 | `post.connections` | `channelAccess`, `list`, `plugs`, `region`, `updatePlugs`, `wordpressTaxonomies` | `connections:read`, `connections:write` |
 | `post.contentripple` | `deleteHistory`, `feed`, `history`, `parse`, `repurpose`, `schedule`, `updateVariants`, `usage` | `posts:write`, `generate:write`, `posts:read`, `schedule:write` |
@@ -128,6 +128,7 @@ final ok = verifyWebhookSignature(secret, rawBodyBytes, request.headers[webhookS
 
 | Call | HTTP | Scope |
 | --- | --- | --- |
+| `post.analytics.channels(…)` | `GET /analytics/channels` | `analytics:read` |
 | `post.analytics.stats(…)` | `GET /stats` | `analytics:read` |
 | `post.analytics.trends(…)` | `GET /analytics/trends` | `analytics:read` |
 | `post.composer.discordChannels(…)` | `GET /composer/discord/channels` | `connections:read` |
